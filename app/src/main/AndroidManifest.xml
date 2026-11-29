@@ -29,6 +29,10 @@
         <activity
             android:name=".activities.MapPickerActivity"
             android:exported="false" />
+        <activity android:name=".activities.RouteResultsActivity" />
+        <activity
+            android:name=".activities.JourneyMapActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

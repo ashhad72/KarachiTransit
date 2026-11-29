@@ -15,10 +15,15 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 
 import cmd.scdproject.app.activities.MapPickerActivity;
+import cmd.scdproject.app.activities.RouteResultsActivity;
 import cmd.scdproject.app.database.DatabaseInitializer;
 import cmd.scdproject.app.database.RouteDataImporter;
 import cmd.scdproject.app.database.TransitDatabase;
+import cmd.scdproject.app.repository.RouteSearchRepository;
+import cmd.scdproject.app.routing.RouteOption;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
@@ -40,6 +45,7 @@ public class MainActivity extends AppCompatActivity {
     private Double destinationLongitude;
 
     private boolean selectingStartLocation = true;
+    private boolean routesReady = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,7 +67,6 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton btnFindRoutes =
                 findViewById(R.id.btnFindRoutes);
 
-        // Receive selected coordinates from MapPickerActivity
         mapPickerLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -106,17 +111,14 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
 
-        // Open map when starting location is selected
-        etStartingLocation.setOnClickListener(v -> {
-            openMapPicker(true);
-        });
+        etStartingLocation.setOnClickListener(v ->
+                openMapPicker(true)
+        );
 
-        // Open map when destination is selected
-        etDestination.setOnClickListener(v -> {
-            openMapPicker(false);
-        });
+        etDestination.setOnClickListener(v ->
+                openMapPicker(false)
+        );
 
-        // Swap starting point and destination
         btnSwapLocations.setOnClickListener(v -> {
 
             String startingPoint =
@@ -138,7 +140,6 @@ public class MainActivity extends AppCompatActivity {
             destinationLongitude = tempLon;
         });
 
-        // Current GPS location will be implemented separately
         btnCurrentLocation.setOnClickListener(v -> {
 
             Toast.makeText(
@@ -148,7 +149,6 @@ public class MainActivity extends AppCompatActivity {
             ).show();
         });
 
-        // Validate both selected locations
         btnFindRoutes.setOnClickListener(v -> {
 
             if (startLatitude == null || startLongitude == null) {
@@ -182,7 +182,18 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            showSelectedLocations();
+            if (!routesReady) {
+
+                Toast.makeText(
+                        this,
+                        "Please wait. Bus route data is still loading.",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                return;
+            }
+
+            findRoutes();
         });
 
         importRouteData();
@@ -202,7 +213,6 @@ public class MainActivity extends AppCompatActivity {
                 isStartingLocation ? "START" : "DESTINATION"
         );
 
-        // Pass the previously selected location when reopening the map
         Double latitude = isStartingLocation
                 ? startLatitude
                 : destinationLatitude;
@@ -219,37 +229,63 @@ public class MainActivity extends AppCompatActivity {
         mapPickerLauncher.launch(intent);
     }
 
-    private void showSelectedLocations() {
-
-        Log.d(TAG, "========== SELECTED JOURNEY ==========");
-
-        Log.d(
-                TAG,
-                "START LATITUDE: " + startLatitude
-        );
-
-        Log.d(
-                TAG,
-                "START LONGITUDE: " + startLongitude
-        );
-
-        Log.d(
-                TAG,
-                "DESTINATION LATITUDE: " + destinationLatitude
-        );
-
-        Log.d(
-                TAG,
-                "DESTINATION LONGITUDE: " + destinationLongitude
-        );
+    private void findRoutes() {
 
         Toast.makeText(
                 this,
-                "Both locations selected successfully!",
-                Toast.LENGTH_LONG
+                "Searching for suitable bus routes...",
+                Toast.LENGTH_SHORT
         ).show();
 
-        // These coordinates will be passed to the journey planner next.
+        new Thread(() -> {
+
+            try {
+
+                RouteSearchRepository repository =
+                        new RouteSearchRepository(database);
+
+                List<RouteOption> routes =
+                        repository.findDirectRoutes(
+                                startLatitude,
+                                startLongitude,
+                                destinationLatitude,
+                                destinationLongitude,
+                                5
+                        );
+
+                Log.d(TAG, "Route search completed.");
+                Log.d(TAG, "Routes found: " + routes.size());
+
+                runOnUiThread(() -> {
+
+                    Intent intent = new Intent(
+                            MainActivity.this,
+                            RouteResultsActivity.class
+                    );
+
+                    intent.putExtra(
+                            "ROUTE_OPTIONS",
+                            new ArrayList<>(routes)
+                    );
+
+                    startActivity(intent);
+                });
+
+            } catch (Exception e) {
+
+                Log.e(TAG, "Route search failed", e);
+
+                runOnUiThread(() ->
+
+                        Toast.makeText(
+                                MainActivity.this,
+                                "Route search failed: " + e.getMessage(),
+                                Toast.LENGTH_LONG
+                        ).show()
+                );
+            }
+
+        }).start();
     }
 
     private void importRouteData() {
@@ -260,6 +296,8 @@ public class MainActivity extends AppCompatActivity {
 
                     if (success) {
 
+                        routesReady = true;
+
                         Log.d(TAG, message);
                         Log.d(TAG, "Routes: " + routes);
                         Log.d(TAG, "Stops: " + stops);
@@ -267,7 +305,15 @@ public class MainActivity extends AppCompatActivity {
 
                     } else {
 
+                        routesReady = false;
+
                         Log.e(TAG, "Import failed: " + message);
+
+                        Toast.makeText(
+                                this,
+                                "Could not load bus route data.",
+                                Toast.LENGTH_LONG
+                        ).show();
                     }
                 }
         );
