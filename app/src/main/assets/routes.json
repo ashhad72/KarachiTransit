@@ -1,0 +1,3936 @@
+[
+  {
+    "routeId": "route_01",
+    "system": "Karachi Breeze (BRT)",
+    "routeCode": "GREEN",
+    "routeName": "Abdullah Chowk (Surjani Town) - Numaish",
+    "mode": "brt",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 22,
+    "extractedStopCount": 22,
+    "stopConfidence": null,
+    "sourcePages": [
+      3
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Abdullah Chowk (Surjani Town)",
+        "latitude": 25.02355,
+        "longitude": 67.063646,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "KDA Flats (KDA Chowrangi)",
+        "latitude": 25.017359,
+        "longitude": 67.064002,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Karimi Chowrangi",
+        "latitude": 25.011084,
+        "longitude": 67.064375,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Surjani Chowrangi (4K Chowrangi)",
+        "latitude": 25.005032,
+        "longitude": 67.064732,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "2 Minute Chowrangi",
+        "latitude": 24.998514,
+        "longitude": 67.065136,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Road 2400 (Aisha Complex)",
+        "latitude": 24.991787,
+        "longitude": 67.065569,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Power House Chowrangi",
+        "latitude": 24.984011,
+        "longitude": 67.066074,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Road 4200 (Saleem Centre)",
+        "latitude": 24.977929,
+        "longitude": 67.066523,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "U.P. More",
+        "latitude": 24.973482,
+        "longitude": 67.066738,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Nagan Chowrangi",
+        "latitude": 24.966413,
+        "longitude": 67.066994,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Erum Shopping Mall (Shadman No. 2)",
+        "latitude": 24.958528,
+        "longitude": 67.061544,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Jummah Bazaar (Bayani Center)",
+        "latitude": 24.950363,
+        "longitude": 67.054377,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Five Star Chowrangi",
+        "latitude": 24.945573,
+        "longitude": 67.05011,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Hyderi",
+        "latitude": 24.937223,
+        "longitude": 67.042694,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Board Office",
+        "latitude": 24.92662,
+        "longitude": 67.033248,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Annu Bhai Park (Baqai)",
+        "latitude": 24.916922,
+        "longitude": 67.031291,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Enquiry Office (Model Park)",
+        "latitude": 24.905817,
+        "longitude": 67.030942,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Nazimabad No. 1",
+        "latitude": 24.899756,
+        "longitude": 67.030409,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Sanitary Market (Gulbahar)",
+        "latitude": 24.894783,
+        "longitude": 67.030704,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Lasbela Chowk",
+        "latitude": 24.885755,
+        "longitude": 67.034534,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Patel Para (Guru Mandir)",
+        "latitude": 24.881269,
+        "longitude": 67.03812,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Numaish",
+        "latitude": 24.872181,
+        "longitude": 67.035523,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_02",
+    "system": "Karachi Breeze (BRT)",
+    "routeCode": "ORANGE",
+    "routeName": "Orangi Town (TMO) - Board Office - Nagan Chowrangi",
+    "mode": "brt",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 10,
+    "extractedStopCount": 10,
+    "stopConfidence": null,
+    "sourcePages": [
+      4
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "TMO Office (Orangi Town)                      ■■■",
+        "latitude": 24.950245,
+        "longitude": 66.993948,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Pone Panch Chowrangi                          —",
+        "latitude": 24.937835,
+        "longitude": 67.005993,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Abdullah College (Abdullah Chowrangi)         —",
+        "latitude": 24.928699,
+        "longitude": 67.025396,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Jinnah University                             —",
+        "latitude": 24.926898,
+        "longitude": 67.030081,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Board Office (AO Chowk) interchange           ■■■",
+        "latitude": 24.92662,
+        "longitude": 67.033248,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Hyderi                                        ■■■",
+        "latitude": 24.937223,
+        "longitude": 67.042694,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Five Star Chowrangi                           ■■■",
+        "latitude": 24.945573,
+        "longitude": 67.05011,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Jummah Bazaar (Bayani Center)                 ■■■",
+        "latitude": 24.950363,
+        "longitude": 67.054377,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Erum Shopping Mall (Shadman No. 2)            ■■■",
+        "latitude": 24.958528,
+        "longitude": 67.061544,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Nagan Chowrangi                               ■■■",
+        "latitude": 24.966413,
+        "longitude": 67.066994,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_03",
+    "system": "Peoples Bus Service",
+    "routeCode": "R1",
+    "routeName": "Khokhrapar - Dockyard",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 25,
+    "extractedStopCount": 25,
+    "stopConfidence": null,
+    "sourcePages": [
+      5
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Khokhrapar                                   —",
+        "latitude": 24.903373,
+        "longitude": 67.208845,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Saudabad Chowrangi                           —",
+        "latitude": 24.90083,
+        "longitude": 67.201309,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Model Colony                                 ■■■■",
+        "latitude": 24.902604,
+        "longitude": 67.19092,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "RCD Ground                                   —",
+        "latitude": 24.899449,
+        "longitude": 67.197458,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Kalaboard                                    —",
+        "latitude": 24.882327,
+        "longitude": 67.182328,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Malir Halt                                   ■■■■",
+        "latitude": 24.884427,
+        "longitude": 67.174553,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Colony Gate                                  —",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Natha Khan Bridge                            —",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Drigh Road Station                           ■■■",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "PAF Base Faisal                              ■■ ■",
+        "latitude": 24.880897,
+        "longitude": 67.117168,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Karsaz                                       ■■■■",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Lal Kothi                                    —",
+        "latitude": 24.86215,
+        "longitude": 67.069064,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Nursery                                      —",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "FTC                                          —",
+        "latitude": 24.858705,
+        "longitude": 67.050093,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Regent Plaza                                 —",
+        "latitude": 24.854851,
+        "longitude": 67.039915,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Metropole                                    —",
+        "latitude": 24.851552,
+        "longitude": 67.031196,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Fawwara Chowk                                —",
+        "latitude": 24.853725,
+        "longitude": 67.028432,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Arts Council                                 —",
+        "latitude": 24.852914,
+        "longitude": 67.021185,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Press Club                                   —",
+        "latitude": 24.856251,
+        "longitude": 67.01953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Shaheen Complex                              —",
+        "latitude": 24.850852,
+        "longitude": 67.01952,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "I.I. Chundrigar Road                         —",
+        "latitude": 24.850221,
+        "longitude": 67.012329,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Tower                                        —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "ICI Flyover                                  —",
+        "latitude": 24.849608,
+        "longitude": 66.988719,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 24,
+        "name": "Fisheries                                    —",
+        "latitude": 24.846253,
+        "longitude": 66.97721,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 25,
+        "name": "Dockyard                                     —",
+        "latitude": 24.833299,
+        "longitude": 66.971925,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_04",
+    "system": "Peoples Bus Service",
+    "routeCode": "R2",
+    "routeName": "Power House Chowrangi - Korangi Crossing",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 19,
+    "extractedStopCount": 19,
+    "stopConfidence": null,
+    "sourcePages": [
+      6
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Power House Chowrangi                         —",
+        "latitude": 24.985712,
+        "longitude": 67.065683,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "UP Mor                                        ■■",
+        "latitude": 24.972253,
+        "longitude": 67.066678,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Nagan Chowrangi                               —",
+        "latitude": 24.965857,
+        "longitude": 67.066642,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Shafiq Mor                                    —",
+        "latitude": 24.957265,
+        "longitude": 67.076203,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Sohrab Goth                                   —",
+        "latitude": 24.945051,
+        "longitude": 67.085713,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Gulshan Chowrangi                             ■■■",
+        "latitude": 24.924388,
+        "longitude": 67.091563,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "NIPA                                          —",
+        "latitude": 24.917822,
+        "longitude": 67.097137,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Johar Mor                                     —",
+        "latitude": 24.904667,
+        "longitude": 67.113586,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "COD                                           —",
+        "latitude": 24.909075,
+        "longitude": 67.120498,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Drigh Road Station                            ■■■",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Natha Khan Bridge                             —",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Colony Gate                                   —",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Shah Faisal Colony                            ■■■",
+        "latitude": 24.881096,
+        "longitude": 67.145214,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Singer Chowrangi                              —",
+        "latitude": 24.847085,
+        "longitude": 67.15963,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Khaddi Stop                                   —",
+        "latitude": 24.840631,
+        "longitude": 67.161379,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Korangi No. 5                                 ■■■",
+        "latitude": 24.826576,
+        "longitude": 67.132888,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Nasir Jump                                    —",
+        "latitude": 24.820463,
+        "longitude": 67.125114,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Indus Hospital                                —",
+        "latitude": 24.816587,
+        "longitude": 67.11146,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Korangi Crossing                              —",
+        "latitude": 24.817025,
+        "longitude": 67.107953,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_05",
+    "system": "Peoples Bus Service",
+    "routeCode": "R3",
+    "routeName": "Power House Chowrangi - Nasir Jump",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 21,
+    "extractedStopCount": 21,
+    "stopConfidence": null,
+    "sourcePages": [
+      7
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Power House Chowrangi                         —",
+        "latitude": 24.985712,
+        "longitude": 67.065683,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "UP Mor                                        ■■",
+        "latitude": 24.972253,
+        "longitude": 67.066678,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Nagan Chowrangi                               —",
+        "latitude": 24.965857,
+        "longitude": 67.066642,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Sakhi Hasan                                   —",
+        "latitude": 24.954877,
+        "longitude": 67.058054,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Five Star Chowrangi                           —",
+        "latitude": 24.942723,
+        "longitude": 67.047606,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "KDA Chowrangi                                 —",
+        "latitude": 24.931405,
+        "longitude": 67.037512,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Board Office                                  —",
+        "latitude": 24.92662,
+        "longitude": 67.033248,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Nazimabad Petrol Pump                         ■■■",
+        "latitude": 24.916754,
+        "longitude": 67.033426,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Nazimabad Eidgah Ground                       —",
+        "latitude": 24.911563,
+        "longitude": 67.029845,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Liaquatabad No. 10                            ■■■",
+        "latitude": 24.904136,
+        "longitude": 67.053271,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Essa Nagri                                    ■■■",
+        "latitude": 24.90253,
+        "longitude": 67.066384,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Civic Centre                                  —",
+        "latitude": 24.900681,
+        "longitude": 67.073157,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "National Stadium                              —",
+        "latitude": 24.892804,
+        "longitude": 67.082938,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Karsaz                                        ■■■",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Nursery                                       —",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "FTC                                           —",
+        "latitude": 24.857802,
+        "longitude": 67.050555,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Kala Pul                                      —",
+        "latitude": 24.850382,
+        "longitude": 67.053626,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Akhtar Colony                                 —",
+        "latitude": 24.834537,
+        "longitude": 67.07255,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "KPT Interchange                               —",
+        "latitude": 24.831314,
+        "longitude": 67.079999,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Shan Chowrangi                                —",
+        "latitude": 24.838914,
+        "longitude": 67.121141,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Nasir Jump                                    —",
+        "latitude": 24.820463,
+        "longitude": 67.125114,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_06",
+    "system": "Peoples Bus Service",
+    "routeCode": "R4",
+    "routeName": "Power House Chowrangi - Keamari",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 25,
+    "extractedStopCount": 25,
+    "stopConfidence": null,
+    "sourcePages": [
+      8
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Power House Chowrangi                         —",
+        "latitude": 24.985712,
+        "longitude": 67.065683,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "UP Mor                                        ■■",
+        "latitude": 24.972253,
+        "longitude": 67.066678,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Nagan Chowrangi                               —",
+        "latitude": 24.965857,
+        "longitude": 67.066642,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Shafiq Mor                                    —",
+        "latitude": 24.957265,
+        "longitude": 67.076203,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Sohrab Goth                                   —",
+        "latitude": 24.945051,
+        "longitude": 67.085713,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Water Pump                                    —",
+        "latitude": 24.936888,
+        "longitude": 67.075982,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Ayesha Manzil                                 —",
+        "latitude": 24.927679,
+        "longitude": 67.064016,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Karimabad                                     —",
+        "latitude": 24.919553,
+        "longitude": 67.055681,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Liaquatabad No. 10                            ■■■",
+        "latitude": 24.904136,
+        "longitude": 67.053271,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Lalukhet                                      —",
+        "latitude": 24.899762,
+        "longitude": 67.044809,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Teen Hatti                                    —",
+        "latitude": 24.892254,
+        "longitude": 67.043495,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Jahangir Road                                 —",
+        "latitude": 24.888177,
+        "longitude": 67.038606,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Guru Mandir                                   —",
+        "latitude": 24.88136,
+        "longitude": 67.038008,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Numaish                                       —",
+        "latitude": 24.873017,
+        "longitude": 67.036194,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Taj Complex                                   —",
+        "latitude": 24.868511,
+        "longitude": 67.031199,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Mobile Market                                 —",
+        "latitude": 24.863345,
+        "longitude": 67.02542,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Urdu Bazar                                    —",
+        "latitude": 24.859037,
+        "longitude": 67.016994,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Sindh High Court                              —",
+        "latitude": 24.856195,
+        "longitude": 67.021158,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Civil Hospital                                —",
+        "latitude": 24.859315,
+        "longitude": 67.010401,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "City Court                                    —",
+        "latitude": 24.85593,
+        "longitude": 67.005774,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Light House                                   —",
+        "latitude": 24.854438,
+        "longitude": 67.007072,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Bolton Market                                 —",
+        "latitude": 24.85074,
+        "longitude": 67.000143,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "Tower                                         —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 24,
+        "name": "Jackson Market                                ■■■",
+        "latitude": 24.823979,
+        "longitude": 66.978456,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 25,
+        "name": "Keamari                                       ■■■",
+        "latitude": 24.821889,
+        "longitude": 66.984053,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_07",
+    "system": "Peoples Bus Service",
+    "routeCode": "R8",
+    "routeName": "Yousuf Goth - Tower",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 14,
+    "extractedStopCount": 14,
+    "stopConfidence": null,
+    "sourcePages": [
+      9
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Yousuf Goth                                  —",
+        "latitude": 24.956935,
+        "longitude": 66.925435,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Naval Colony                                 —",
+        "latitude": 24.944208,
+        "longitude": 66.93383,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Saeedabad                                    —",
+        "latitude": 24.923672,
+        "longitude": 66.945714,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Baldia                                       —",
+        "latitude": 24.905843,
+        "longitude": 66.962194,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Ittehad Town                                 —",
+        "latitude": 24.900153,
+        "longitude": 66.968947,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Mauch Goth                                   —",
+        "latitude": 24.894238,
+        "longitude": 66.975206,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Sher Shah                                    —",
+        "latitude": 24.889438,
+        "longitude": 66.983087,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Gulbai                                       —",
+        "latitude": 24.876587,
+        "longitude": 66.969813,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Agra Taj Colony                              ■■■■",
+        "latitude": 24.870768,
+        "longitude": 66.982051,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Daryabad                                     —",
+        "latitude": 24.866056,
+        "longitude": 66.984338,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Dua Restaurant                               —",
+        "latitude": 24.859065,
+        "longitude": 66.991199,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "ICI Bridge                                   —",
+        "latitude": 24.851857,
+        "longitude": 66.988031,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Jinnah Bridge                                —",
+        "latitude": 24.845946,
+        "longitude": 66.992946,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Tower                                        —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_08",
+    "system": "Peoples Bus Service",
+    "routeCode": "R9",
+    "routeName": "Gulshan-e-Hadeed - Tower",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 35,
+    "extractedStopCount": 35,
+    "stopConfidence": null,
+    "sourcePages": [
+      10,
+      11
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Gulshan-e-Hadeed                               —",
+        "latitude": 24.869716,
+        "longitude": 67.360165,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Allah Wali Chowrangi                           —",
+        "latitude": 24.864346,
+        "longitude": 67.349908,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Steel Town                                     —",
+        "latitude": 24.86002,
+        "longitude": 67.336187,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Steel Mill Mor                                 —",
+        "latitude": 24.86166,
+        "longitude": 67.324723,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Port Qasim Chowrangi                           —",
+        "latitude": 24.866274,
+        "longitude": 67.300176,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Razzakabad                                     —",
+        "latitude": 24.864182,
+        "longitude": 67.292654,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Abdullah Goth                                  ■■",
+        "latitude": 24.864376,
+        "longitude": 67.284839,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Chowkundi Mor                                  —",
+        "latitude": 24.859557,
+        "longitude": 67.272819,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "FAST University                                —",
+        "latitude": 24.856921,
+        "longitude": 67.264637,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Bhains Colony Mor                              —",
+        "latitude": 24.855901,
+        "longitude": 67.258487,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Manzil Pump                                    —",
+        "latitude": 24.85498,
+        "longitude": 67.228943,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Quaidabad                                      —",
+        "latitude": 24.855128,
+        "longitude": 67.211744,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Murghi Khana                                   —",
+        "latitude": 24.86044,
+        "longitude": 67.208927,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Prince Aly Boys School                         —",
+        "latitude": 24.86879,
+        "longitude": 67.199905,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "NADRA Center Malir                             ■■",
+        "latitude": 24.877305,
+        "longitude": 67.190242,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Malir Session Court                            —",
+        "latitude": 24.873758,
+        "longitude": 67.194319,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Malir 15                                       —",
+        "latitude": 24.879024,
+        "longitude": 67.188264,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Kalaboard                                      —",
+        "latitude": 24.882327,
+        "longitude": 67.182328,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Malir Halt                                     ■■",
+        "latitude": 24.884427,
+        "longitude": 67.174553,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Colony Gate                                    —",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Natha Khan Bridge                              —",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Drigh Road Station                             ■■",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "PAF Base Faisal                             ■■ ■■",
+        "latitude": 24.880897,
+        "longitude": 67.117168,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 24,
+        "name": "Karsaz                                      ■■■■■",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 25,
+        "name": "Lal Kothi                                   —",
+        "latitude": 24.86215,
+        "longitude": 67.069064,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 26,
+        "name": "Nursery                                     —",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 27,
+        "name": "FTC                                         —",
+        "latitude": 24.858705,
+        "longitude": 67.050093,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 28,
+        "name": "Regent Plaza                                —",
+        "latitude": 24.854851,
+        "longitude": 67.039915,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 29,
+        "name": "Metropole                                   —",
+        "latitude": 24.851552,
+        "longitude": 67.031196,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 30,
+        "name": "Fawwara Chowk                               —",
+        "latitude": 24.853725,
+        "longitude": 67.028432,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 31,
+        "name": "Arts Council                                —",
+        "latitude": 24.852914,
+        "longitude": 67.021185,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 32,
+        "name": "Press Club                                  —",
+        "latitude": 24.856251,
+        "longitude": 67.01953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 33,
+        "name": "Shaheen Complex                             —",
+        "latitude": 24.850852,
+        "longitude": 67.01952,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 34,
+        "name": "I.I. Chundrigar Road                        —",
+        "latitude": 24.850221,
+        "longitude": 67.012329,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 35,
+        "name": "Tower                                       —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_09",
+    "system": "Peoples Bus Service",
+    "routeCode": "R10",
+    "routeName": "Numaish - Ibrahim Hyderi",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 23,
+    "extractedStopCount": 23,
+    "stopConfidence": null,
+    "sourcePages": [
+      12
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Numaish                                      —",
+        "latitude": 24.873017,
+        "longitude": 67.036194,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Taj Complex                                  —",
+        "latitude": 24.868511,
+        "longitude": 67.031199,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Mobile Market                                —",
+        "latitude": 24.863345,
+        "longitude": 67.02542,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Zaibunnisa Street                            —",
+        "latitude": 24.862103,
+        "longitude": 67.026604,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Zainab Market                                —",
+        "latitude": 24.855704,
+        "longitude": 67.028272,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Metropole                                    —",
+        "latitude": 24.851552,
+        "longitude": 67.031196,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Frere Hall                                   —",
+        "latitude": 24.84752,
+        "longitude": 67.033088,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Teen Talwar                                  3 ■■",
+        "latitude": 24.833818,
+        "longitude": 67.033666,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Do Talwar                                    —",
+        "latitude": 24.821338,
+        "longitude": 67.034114,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Pak Tower                                    —",
+        "latitude": 24.815678,
+        "longitude": 67.029804,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Abdullah Shah Ghazi                          —",
+        "latitude": 24.811617,
+        "longitude": 67.032001,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Dolmen Mall Clifton                          —",
+        "latitude": 24.80235,
+        "longitude": 67.030535,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Clock Tower DHA                              —",
+        "latitude": 24.778511,
+        "longitude": 67.054249,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "26th Street                                  —",
+        "latitude": 24.790398,
+        "longitude": 67.065915,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Masjid-e-Ayesha                              —",
+        "latitude": 24.802132,
+        "longitude": 67.07751,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Khayaban-e-Ittehad                           —",
+        "latitude": 24.802819,
+        "longitude": 67.077629,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Rahat Park                                   —",
+        "latitude": 24.815431,
+        "longitude": 67.075455,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Akhtar Colony                                —",
+        "latitude": 24.834537,
+        "longitude": 67.07255,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "KPT Interchange                              —",
+        "latitude": 24.831314,
+        "longitude": 67.079999,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Korangi Crossing                             —",
+        "latitude": 24.817025,
+        "longitude": 67.107953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "CBM University                               —",
+        "latitude": 24.812161,
+        "longitude": 67.117155,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "PARCO                                        —",
+        "latitude": 24.804131,
+        "longitude": 67.135649,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "Ibrahim Hyderi                               —",
+        "latitude": 24.797538,
+        "longitude": 67.135893,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_10",
+    "system": "Peoples Bus Service",
+    "routeCode": "R11",
+    "routeName": "Miran Naka - Ziauddin Hospital Clifton",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 19,
+    "extractedStopCount": 19,
+    "stopConfidence": null,
+    "sourcePages": [
+      13
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Miran Naka",
+        "latitude": 24.879484,
+        "longitude": 66.995648,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Gulistan Colony",
+        "latitude": 24.875531,
+        "longitude": 66.991205,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Bihar Colony",
+        "latitude": 24.873192,
+        "longitude": 66.987171,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Agra Taj Colony",
+        "latitude": 24.876354,
+        "longitude": 66.988103,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Daryabad",
+        "latitude": 24.866056,
+        "longitude": 66.984338,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Jinnah Bridge",
+        "latitude": 24.845946,
+        "longitude": 66.992946,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "KPT",
+        "latitude": 24.845261,
+        "longitude": 66.993729,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Bahria Complex",
+        "latitude": 24.844952,
+        "longitude": 66.995086,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "M.T. Khan Road",
+        "latitude": 24.845026,
+        "longitude": 66.992971,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "PIDC",
+        "latitude": 24.846516,
+        "longitude": 67.024844,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Submarine Chowk",
+        "latitude": 24.829045,
+        "longitude": 67.041961,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Bahria Complex 3",
+        "latitude": 24.844258,
+        "longitude": 67.003371,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Punjab Chowrangi",
+        "latitude": 24.83027,
+        "longitude": 67.045651,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Gizri",
+        "latitude": 24.826953,
+        "longitude": 67.042717,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Khadda Market",
+        "latitude": 24.813476,
+        "longitude": 67.049954,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Khayaban-e-Shamsheer",
+        "latitude": 24.817415,
+        "longitude": 67.052067,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Abdullah Shah Ghazi",
+        "latitude": 24.811617,
+        "longitude": 67.032001,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Bilawal Chowrangi",
+        "latitude": 24.815522,
+        "longitude": 67.020545,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Ziauddin Hospital Clifton",
+        "latitude": 24.817,
+        "longitude": 67.006739,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_11",
+    "system": "Peoples Bus Service",
+    "routeCode": "R12",
+    "routeName": "Memon Goth - Lucky Star Saddar",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 27,
+    "extractedStopCount": 27,
+    "stopConfidence": null,
+    "sourcePages": [
+      14,
+      15
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Memon Goth                                      —",
+        "latitude": 24.910415,
+        "longitude": 67.224853,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Naddi Kinara                                    —",
+        "latitude": 24.910817,
+        "longitude": 67.224352,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Khokhrapar                                      —",
+        "latitude": 24.903373,
+        "longitude": 67.208845,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Saudabad Chowrangi                              —",
+        "latitude": 24.90083,
+        "longitude": 67.201309,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "RCD Ground                                      —",
+        "latitude": 24.900419,
+        "longitude": 67.196375,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Kalaboard                                       —",
+        "latitude": 24.882327,
+        "longitude": 67.182328,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Malir 15                                        —",
+        "latitude": 24.879024,
+        "longitude": 67.188264,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Malir Mandir                                    —",
+        "latitude": 24.875471,
+        "longitude": 67.193331,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Malir Session Court                             ■",
+        "latitude": 24.877305,
+        "longitude": 67.190242,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Murghi Khana                                    —",
+        "latitude": 24.86044,
+        "longitude": 67.208927,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Quaidabad                                       —",
+        "latitude": 24.855128,
+        "longitude": 67.211744,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Dawood Chowrangi                                —",
+        "latitude": 24.850384,
+        "longitude": 67.207191,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "89 Chowrangi                                    —",
+        "latitude": 24.846765,
+        "longitude": 67.205914,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Babar Market                                    —",
+        "latitude": 24.841708,
+        "longitude": 67.191155,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Nasir Jump                                      —",
+        "latitude": 24.820463,
+        "longitude": 67.125114,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Indus Hospital                                  —",
+        "latitude": 24.816587,
+        "longitude": 67.11146,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Korangi Crossing                                —",
+        "latitude": 24.817025,
+        "longitude": 67.107953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Qayyumabad                                      —",
+        "latitude": 24.829419,
+        "longitude": 67.080768,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Defence Mor                                     —",
+        "latitude": 24.833695,
+        "longitude": 67.073686,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "National Medical Centre                         —",
+        "latitude": 24.846636,
+        "longitude": 67.055843,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Kala Pul                                        —",
+        "latitude": 24.850382,
+        "longitude": 67.053626,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Gora Qabristan                                  —",
+        "latitude": 24.855567,
+        "longitude": 67.049874,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "FTC                                             —",
+        "latitude": 24.857492,
+        "longitude": 67.050553,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 24,
+        "name": "Jutt Land                                   —",
+        "latitude": 24.864902,
+        "longitude": 67.039414,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 25,
+        "name": "Lines Area                                  —",
+        "latitude": 24.865128,
+        "longitude": 67.035435,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 26,
+        "name": "Army Public School                          —",
+        "latitude": 24.860078,
+        "longitude": 67.038602,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 27,
+        "name": "Lucky Star Saddar                           —",
+        "latitude": 24.857065,
+        "longitude": 67.033165,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_12",
+    "system": "Peoples Bus Service",
+    "routeCode": "R13",
+    "routeName": "Hawksbay - Tower",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 11,
+    "extractedStopCount": 11,
+    "stopConfidence": null,
+    "sourcePages": [
+      16
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Hawksbay                                     —",
+        "latitude": 24.876167,
+        "longitude": 66.904093,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Mauripur                                     —",
+        "latitude": 24.868554,
+        "longitude": 66.918065,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Pakistan Marine Academy                      —",
+        "latitude": 24.866937,
+        "longitude": 66.932657,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Mauripur Truck Adda                          —",
+        "latitude": 24.869642,
+        "longitude": 66.953507,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Gulbai                                       —",
+        "latitude": 24.876587,
+        "longitude": 66.969813,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Agra Taj Colony                              ■■■■",
+        "latitude": 24.870768,
+        "longitude": 66.982051,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Daryabad                                     —",
+        "latitude": 24.866056,
+        "longitude": 66.984338,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Dua Restaurant                               —",
+        "latitude": 24.859065,
+        "longitude": 66.991199,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "ICI Bridge                                   —",
+        "latitude": 24.851857,
+        "longitude": 66.988031,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Jinnah Bridge                                —",
+        "latitude": 24.845946,
+        "longitude": 66.992946,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Tower                                        —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_13",
+    "system": "Peoples Bus Service",
+    "routeCode": "R14",
+    "routeName": "Gulshan-e-Maymar - Tower",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 17,
+    "extractedStopCount": 17,
+    "stopConfidence": null,
+    "sourcePages": [
+      17
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Gulshan-e-Maymar                             —",
+        "latitude": 25.022141,
+        "longitude": 67.132004,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Nawaz Sharif Park                            —",
+        "latitude": 25.019357,
+        "longitude": 67.125092,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Maymar Extension                             —",
+        "latitude": 25.016572,
+        "longitude": 67.11818,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Maymar Mor                                   —",
+        "latitude": 25.013413,
+        "longitude": 67.117219,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Ahsanabad                                    ■■■■",
+        "latitude": 25.001066,
+        "longitude": 67.112643,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Jamali Pul                                   —",
+        "latitude": 24.974946,
+        "longitude": 67.101797,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Al-Asif Square                               —",
+        "latitude": 24.948826,
+        "longitude": 67.090951,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Sohrab Goth                                  —",
+        "latitude": 24.945051,
+        "longitude": 67.085713,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Ayesha Manzil                                —",
+        "latitude": 24.927679,
+        "longitude": 67.064016,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Lalukhet                                     —",
+        "latitude": 24.909967,
+        "longitude": 67.053755,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Teen Hatti                                   —",
+        "latitude": 24.892254,
+        "longitude": 67.043495,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Jahangir Road                                —",
+        "latitude": 24.888177,
+        "longitude": 67.038606,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Guru Mandir                                  —",
+        "latitude": 24.88136,
+        "longitude": 67.038008,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Numaish                                      —",
+        "latitude": 24.873017,
+        "longitude": 67.036194,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Taj Complex                                  —",
+        "latitude": 24.868511,
+        "longitude": 67.031199,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Sindh High Court                             —",
+        "latitude": 24.856195,
+        "longitude": 67.021158,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Tower                                        —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_14",
+    "system": "Peoples Bus Service",
+    "routeCode": "EV1",
+    "routeName": "CMH Malir Cantt - Dolmen Mall Clifton",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 23,
+    "extractedStopCount": 23,
+    "stopConfidence": null,
+    "sourcePages": [
+      18
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "CMH Malir Cantt                              —",
+        "latitude": 24.949481,
+        "longitude": 67.214321,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Cantt Bazar                                  —",
+        "latitude": 24.927556,
+        "longitude": 67.204743,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Check Post 2                                 —",
+        "latitude": 24.915136,
+        "longitude": 67.199102,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Tank Chowk                                   —",
+        "latitude": 24.912558,
+        "longitude": 67.185987,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Model Colony Mor                             —",
+        "latitude": 24.906833,
+        "longitude": 67.189418,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Jinnah Avenue                                ■■■■",
+        "latitude": 24.884629,
+        "longitude": 67.175468,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Malir Halt                                   ■■■■",
+        "latitude": 24.884427,
+        "longitude": 67.174553,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Airport                                      —",
+        "latitude": 24.886118,
+        "longitude": 67.144085,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Colony Gate                                  —",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Natha Khan Bridge                            —",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Drigh Road Station                           ■■■",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "PAF Base Faisal                              ■■ ■",
+        "latitude": 24.880897,
+        "longitude": 67.117168,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Karsaz                                       ■■■■",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Lal Kothi                                    —",
+        "latitude": 24.86215,
+        "longitude": 67.069064,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Nursery                                      —",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "FTC                                          —",
+        "latitude": 24.857802,
+        "longitude": 67.050555,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Kala Pul                                     —",
+        "latitude": 24.850382,
+        "longitude": 67.053626,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Gold Mart                                    —",
+        "latitude": 24.840588,
+        "longitude": 67.060802,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Akhtar Colony                                —",
+        "latitude": 24.834537,
+        "longitude": 67.07255,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Khayaban-e-Ittehad                           —",
+        "latitude": 24.802819,
+        "longitude": 67.077629,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Masjid-e-Ayesha                              —",
+        "latitude": 24.802132,
+        "longitude": 67.07751,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Clock Tower DHA                              —",
+        "latitude": 24.778511,
+        "longitude": 67.054249,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "Dolmen Mall Clifton                          —",
+        "latitude": 24.80235,
+        "longitude": 67.030535,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_15",
+    "system": "Peoples Bus Service",
+    "routeCode": "EV2",
+    "routeName": "Bahria Town - Malir Halt",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 11,
+    "extractedStopCount": 11,
+    "stopConfidence": null,
+    "sourcePages": [
+      19
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Bahria Town Karachi",
+        "latitude": 25.069488,
+        "longitude": 67.335494,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Usmania",
+        "latitude": 25.011687,
+        "longitude": 67.309793,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Dumba Goth",
+        "latitude": 24.976006,
+        "longitude": 67.269318,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Karachi Toll Plaza (M-9)",
+        "latitude": 24.982162,
+        "longitude": 67.227556,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Baqai University",
+        "latitude": 24.987676,
+        "longitude": 67.213885,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Malir Cantt Check Post 5",
+        "latitude": 24.948149,
+        "longitude": 67.183043,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Malir Cantt Check Post 6",
+        "latitude": 24.91266,
+        "longitude": 67.191746,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Tank Chowk",
+        "latitude": 24.912558,
+        "longitude": 67.185987,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Model Colony Mor",
+        "latitude": 24.906833,
+        "longitude": 67.189418,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Jinnah Avenue",
+        "latitude": 24.884629,
+        "longitude": 67.175468,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Malir Halt",
+        "latitude": 24.884427,
+        "longitude": 67.174553,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_16",
+    "system": "Peoples Bus Service",
+    "routeCode": "EV3",
+    "routeName": "Malir Cantt (Quaid-e-Azam Square) - Numaish",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 26,
+    "extractedStopCount": 26,
+    "stopConfidence": null,
+    "sourcePages": [
+      20,
+      21
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Quaid-e-Azam Square Malir Cantt",
+        "latitude": 24.930977,
+        "longitude": 67.205441,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "X-20",
+        "latitude": 24.931296,
+        "longitude": 67.204499,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Phase 2",
+        "latitude": 24.932741,
+        "longitude": 67.19093,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Askari 5",
+        "latitude": 24.942931,
+        "longitude": 67.183153,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Allahwala Chowk",
+        "latitude": 24.948133,
+        "longitude": 67.186255,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Malir Cantt Check Post 5",
+        "latitude": 24.948149,
+        "longitude": 67.183043,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Rim Jhim Tower",
+        "latitude": 24.940448,
+        "longitude": 67.159877,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Safoora Chowrangi",
+        "latitude": 24.939138,
+        "longitude": 67.156082,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Mausamiyat Chowrangi",
+        "latitude": 24.937483,
+        "longitude": 67.144508,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Kamran Chowrangi",
+        "latitude": 24.923719,
+        "longitude": 67.137763,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Darul Sehat Hospital",
+        "latitude": 24.914236,
+        "longitude": 67.127488,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Johar Chowrangi",
+        "latitude": 24.904729,
+        "longitude": 67.113671,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Johar Mor",
+        "latitude": 24.904729,
+        "longitude": 67.113671,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Millennium Mall",
+        "latitude": 24.900609,
+        "longitude": 67.115707,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Dalmia Road",
+        "latitude": 24.901654,
+        "longitude": 67.098461,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Bahria University",
+        "latitude": 24.893278,
+        "longitude": 67.088182,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "National Stadium",
+        "latitude": 24.892804,
+        "longitude": 67.082938,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Aga Khan Hospital",
+        "latitude": 24.892804,
+        "longitude": 67.075098,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Liaquat National Hospital",
+        "latitude": 24.890216,
+        "longitude": 67.068412,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "New Town",
+        "latitude": 24.889467,
+        "longitude": 67.060792,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "PIB Colony",
+        "latitude": 24.890952,
+        "longitude": 67.056849,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Jail Chowrangi",
+        "latitude": 24.884757,
+        "longitude": 67.057054,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "Dawood Engineering University",
+        "latitude": 24.878936,
+        "longitude": 67.047507,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 24,
+        "name": "Islamia College",
+        "latitude": 24.879782,
+        "longitude": 67.046158,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 25,
+        "name": "Peoples Secretariat Chowrangi",
+        "latitude": 24.877154,
+        "longitude": 67.043727,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 26,
+        "name": "Numaish",
+        "latitude": 24.873063,
+        "longitude": 67.036426,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_17",
+    "system": "Peoples Bus Service",
+    "routeCode": "EV4",
+    "routeName": "Bahria Town - Ayesha Manzil",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 11,
+    "extractedStopCount": 11,
+    "stopConfidence": null,
+    "sourcePages": [
+      22
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Bahria Town Karachi",
+        "latitude": 24.994019,
+        "longitude": 67.316888,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Usmania",
+        "latitude": 24.985167,
+        "longitude": 67.297041,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Dumba Goth",
+        "latitude": 24.976006,
+        "longitude": 67.269318,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Karachi Toll Plaza (M-9)",
+        "latitude": 24.982162,
+        "longitude": 67.227556,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "New Sabzi Mandi",
+        "latitude": 24.993403,
+        "longitude": 67.154325,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Maymar Mor",
+        "latitude": 24.985716,
+        "longitude": 67.130305,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Jamali Pul",
+        "latitude": 24.966328,
+        "longitude": 67.111628,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Al-Asif Square",
+        "latitude": 24.948826,
+        "longitude": 67.090951,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Sohrab Goth",
+        "latitude": 24.945051,
+        "longitude": 67.085713,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Water Pump",
+        "latitude": 24.936888,
+        "longitude": 67.075982,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Ayesha Manzil",
+        "latitude": 24.927679,
+        "longitude": 67.064016,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_18",
+    "system": "Peoples Bus Service",
+    "routeCode": "EV5",
+    "routeName": "DHA City - Sohrab Goth",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 12,
+    "extractedStopCount": 12,
+    "stopConfidence": null,
+    "sourcePages": [
+      23
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "DHA City Karachi",
+        "latitude": 25.040991,
+        "longitude": 67.446026,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Kathore",
+        "latitude": 25.007296,
+        "longitude": 67.356623,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Bahria Town Karachi",
+        "latitude": 24.994676,
+        "longitude": 67.324203,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Usmania",
+        "latitude": 24.983084,
+        "longitude": 67.29107,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Dumba Goth",
+        "latitude": 24.976275,
+        "longitude": 67.256999,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Karachi Toll Plaza (M-9)",
+        "latitude": 24.982162,
+        "longitude": 67.227556,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Baqai University",
+        "latitude": 24.987676,
+        "longitude": 67.213885,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "New Sabzi Mandi",
+        "latitude": 24.993403,
+        "longitude": 67.154325,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Maymar Mor",
+        "latitude": 24.985716,
+        "longitude": 67.130305,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Jamali Pul",
+        "latitude": 24.966328,
+        "longitude": 67.111628,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Al-Asif Square",
+        "latitude": 24.948826,
+        "longitude": 67.090951,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Sohrab Goth",
+        "latitude": 24.945051,
+        "longitude": 67.085713,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_19",
+    "system": "Peoples Bus Service",
+    "routeCode": "DD1",
+    "routeName": "Model Colony - Tower (Double Decker)",
+    "mode": "bus",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 16,
+    "extractedStopCount": 16,
+    "stopConfidence": null,
+    "sourcePages": [
+      24
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Model Colony                                 —",
+        "latitude": 24.906833,
+        "longitude": 67.189418,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Malir Halt                                   ■■■■",
+        "latitude": 24.884427,
+        "longitude": 67.174553,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Airport                                      —",
+        "latitude": 24.886118,
+        "longitude": 67.144085,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Colony Gate                                  —",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Natha Khan Bridge                            —",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Drigh Road Station                           ■■■",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "PAF Base Faisal                              ■■ ■",
+        "latitude": 24.880897,
+        "longitude": 67.117168,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Karsaz                                       ■■■■",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Baloch Colony                                —",
+        "latitude": 24.867295,
+        "longitude": 67.082761,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Nursery                                      —",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "FTC                                          —",
+        "latitude": 24.858705,
+        "longitude": 67.050093,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Regent Plaza                                 —",
+        "latitude": 24.854851,
+        "longitude": 67.039915,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Metropole                                    —",
+        "latitude": 24.851552,
+        "longitude": 67.031196,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Press Club                                   —",
+        "latitude": 24.856251,
+        "longitude": 67.01953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "I.I. Chundrigar Road                         —",
+        "latitude": 24.850221,
+        "longitude": 67.012329,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Tower                                        —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_20",
+    "system": "Pink Bus (Peoples Bus Service, women-only)",
+    "routeCode": "R1",
+    "routeName": "Khokhrapar - Dockyard (Pink)",
+    "mode": "bus",
+    "womenOnly": true,
+    "repositoryStatus": "operational",
+    "listedStopCount": 25,
+    "extractedStopCount": 25,
+    "stopConfidence": null,
+    "sourcePages": [
+      25
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Khokhrapar",
+        "latitude": 24.903373,
+        "longitude": 67.208845,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Saudabad Chowrangi",
+        "latitude": 24.90083,
+        "longitude": 67.201309,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Model Colony",
+        "latitude": 24.902604,
+        "longitude": 67.19092,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "RCD Ground",
+        "latitude": 24.899449,
+        "longitude": 67.197458,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Kalaboard",
+        "latitude": 24.882327,
+        "longitude": 67.182328,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Malir Halt",
+        "latitude": 24.884427,
+        "longitude": 67.174553,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Colony Gate",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Natha Khan Bridge",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Drigh Road Station",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "PAF Base Faisal",
+        "latitude": 24.880897,
+        "longitude": 67.117168,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Karsaz",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Lal Kothi",
+        "latitude": 24.86215,
+        "longitude": 67.069064,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Nursery",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "FTC",
+        "latitude": 24.858705,
+        "longitude": 67.050093,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Regent Plaza",
+        "latitude": 24.854851,
+        "longitude": 67.039915,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Metropole",
+        "latitude": 24.851552,
+        "longitude": 67.031196,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Fawwara Chowk",
+        "latitude": 24.853725,
+        "longitude": 67.028432,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Arts Council",
+        "latitude": 24.852914,
+        "longitude": 67.021185,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Press Club",
+        "latitude": 24.856251,
+        "longitude": 67.01953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Shaheen Complex",
+        "latitude": 24.850852,
+        "longitude": 67.01952,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "I.I. Chundrigar Road",
+        "latitude": 24.850221,
+        "longitude": 67.012329,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Tower",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "ICI Flyover",
+        "latitude": 24.849608,
+        "longitude": 66.988719,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 24,
+        "name": "Fisheries",
+        "latitude": 24.846253,
+        "longitude": 66.97721,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 25,
+        "name": "Dockyard",
+        "latitude": 24.833299,
+        "longitude": 66.971925,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_21",
+    "system": "Pink Bus (Peoples Bus Service, women-only)",
+    "routeCode": "R2",
+    "routeName": "Power House Chowrangi - Korangi Crossing (Pink)",
+    "mode": "bus",
+    "womenOnly": true,
+    "repositoryStatus": "operational",
+    "listedStopCount": 19,
+    "extractedStopCount": 19,
+    "stopConfidence": null,
+    "sourcePages": [
+      26
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Power House Chowrangi",
+        "latitude": 24.985712,
+        "longitude": 67.065683,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "UP Mor",
+        "latitude": 24.972253,
+        "longitude": 67.066678,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Nagan Chowrangi",
+        "latitude": 24.965857,
+        "longitude": 67.066642,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Shafiq Mor",
+        "latitude": 24.957265,
+        "longitude": 67.076203,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Sohrab Goth",
+        "latitude": 24.945051,
+        "longitude": 67.085713,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Gulshan Chowrangi",
+        "latitude": 24.924388,
+        "longitude": 67.091563,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "NIPA",
+        "latitude": 24.917822,
+        "longitude": 67.097137,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Johar Mor",
+        "latitude": 24.904667,
+        "longitude": 67.113586,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "COD",
+        "latitude": 24.909075,
+        "longitude": 67.120498,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Drigh Road Station",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Natha Khan Bridge",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Colony Gate",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Shah Faisal Colony",
+        "latitude": 24.881096,
+        "longitude": 67.145214,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Singer Chowrangi",
+        "latitude": 24.847085,
+        "longitude": 67.15963,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Khaddi Stop",
+        "latitude": 24.840631,
+        "longitude": 67.161379,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Korangi No. 5",
+        "latitude": 24.826576,
+        "longitude": 67.132888,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Nasir Jump",
+        "latitude": 24.820463,
+        "longitude": 67.125114,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Indus Hospital",
+        "latitude": 24.816587,
+        "longitude": 67.11146,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Korangi Crossing",
+        "latitude": 24.817025,
+        "longitude": 67.107953,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_22",
+    "system": "Pink Bus (Peoples Bus Service, women-only)",
+    "routeCode": "R3",
+    "routeName": "Power House Chowrangi - Nasir Jump (Pink)",
+    "mode": "bus",
+    "womenOnly": true,
+    "repositoryStatus": "operational",
+    "listedStopCount": 21,
+    "extractedStopCount": 21,
+    "stopConfidence": null,
+    "sourcePages": [
+      27
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Power House Chowrangi",
+        "latitude": 24.985712,
+        "longitude": 67.065683,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "UP Mor",
+        "latitude": 24.972253,
+        "longitude": 67.066678,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Nagan Chowrangi",
+        "latitude": 24.965857,
+        "longitude": 67.066642,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Sakhi Hasan",
+        "latitude": 24.954877,
+        "longitude": 67.058054,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Five Star Chowrangi",
+        "latitude": 24.942723,
+        "longitude": 67.047606,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "KDA Chowrangi",
+        "latitude": 24.931405,
+        "longitude": 67.037512,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Board Office",
+        "latitude": 24.92662,
+        "longitude": 67.033248,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Nazimabad Petrol Pump",
+        "latitude": 24.916754,
+        "longitude": 67.033426,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Nazimabad Eidgah Ground",
+        "latitude": 24.911563,
+        "longitude": 67.029845,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Liaquatabad No. 10",
+        "latitude": 24.904136,
+        "longitude": 67.053271,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Essa Nagri",
+        "latitude": 24.90253,
+        "longitude": 67.066384,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Civic Centre",
+        "latitude": 24.900681,
+        "longitude": 67.073157,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "National Stadium",
+        "latitude": 24.892804,
+        "longitude": 67.082938,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Karsaz",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Nursery",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "FTC",
+        "latitude": 24.857802,
+        "longitude": 67.050555,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Kala Pul",
+        "latitude": 24.850382,
+        "longitude": 67.053626,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Akhtar Colony",
+        "latitude": 24.834537,
+        "longitude": 67.07255,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "KPT Interchange",
+        "latitude": 24.831314,
+        "longitude": 67.079999,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Shan Chowrangi",
+        "latitude": 24.838914,
+        "longitude": 67.121141,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Nasir Jump",
+        "latitude": 24.820463,
+        "longitude": 67.125114,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_23",
+    "system": "Pink Bus (Peoples Bus Service, women-only)",
+    "routeCode": "R9",
+    "routeName": "Gulshan-e-Hadeed - Tower (Pink)",
+    "mode": "bus",
+    "womenOnly": true,
+    "repositoryStatus": "operational",
+    "listedStopCount": 35,
+    "extractedStopCount": 35,
+    "stopConfidence": null,
+    "sourcePages": [
+      28,
+      29
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Gulshan-e-Hadeed",
+        "latitude": 24.869716,
+        "longitude": 67.360165,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Allah Wali Chowrangi",
+        "latitude": 24.864346,
+        "longitude": 67.349908,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Steel Town",
+        "latitude": 24.86002,
+        "longitude": 67.336187,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Steel Mill Mor",
+        "latitude": 24.86166,
+        "longitude": 67.324723,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Port Qasim Chowrangi",
+        "latitude": 24.866274,
+        "longitude": 67.300176,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Razzakabad",
+        "latitude": 24.864182,
+        "longitude": 67.292654,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Abdullah Goth",
+        "latitude": 24.864376,
+        "longitude": 67.284839,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Chowkundi Mor",
+        "latitude": 24.859557,
+        "longitude": 67.272819,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "FAST University",
+        "latitude": 24.856921,
+        "longitude": 67.264637,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Bhains Colony Mor",
+        "latitude": 24.855901,
+        "longitude": 67.258487,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Manzil Pump",
+        "latitude": 24.85498,
+        "longitude": 67.228943,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Quaidabad",
+        "latitude": 24.855128,
+        "longitude": 67.211744,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Murghi Khana",
+        "latitude": 24.86044,
+        "longitude": 67.208927,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "Prince Aly Boys School",
+        "latitude": 24.86879,
+        "longitude": 67.199905,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "NADRA Center Malir",
+        "latitude": 24.877305,
+        "longitude": 67.190242,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Malir Session Court",
+        "latitude": 24.873758,
+        "longitude": 67.194319,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Malir 15",
+        "latitude": 24.879024,
+        "longitude": 67.188264,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Kalaboard",
+        "latitude": 24.882327,
+        "longitude": 67.182328,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "Malir Halt",
+        "latitude": 24.884427,
+        "longitude": 67.174553,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Colony Gate",
+        "latitude": 24.88711,
+        "longitude": 67.150142,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "Natha Khan Bridge",
+        "latitude": 24.887074,
+        "longitude": 67.143363,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "Drigh Road Station",
+        "latitude": 24.887237,
+        "longitude": 67.127541,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "PAF Base Faisal",
+        "latitude": 24.880897,
+        "longitude": 67.117168,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 24,
+        "name": "Karsaz",
+        "latitude": 24.87616,
+        "longitude": 67.10106,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 25,
+        "name": "Lal Kothi                                   —",
+        "latitude": 24.86215,
+        "longitude": 67.069064,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 26,
+        "name": "Nursery                                     —",
+        "latitude": 24.860189,
+        "longitude": 67.062246,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 27,
+        "name": "FTC                                         —",
+        "latitude": 24.858705,
+        "longitude": 67.050093,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 28,
+        "name": "Regent Plaza                                —",
+        "latitude": 24.854851,
+        "longitude": 67.039915,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 29,
+        "name": "Metropole                                   —",
+        "latitude": 24.851552,
+        "longitude": 67.031196,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 30,
+        "name": "Fawwara Chowk                               —",
+        "latitude": 24.853725,
+        "longitude": 67.028432,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 31,
+        "name": "Arts Council                                —",
+        "latitude": 24.852914,
+        "longitude": 67.021185,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 32,
+        "name": "Press Club                                  —",
+        "latitude": 24.856251,
+        "longitude": 67.01953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 33,
+        "name": "Shaheen Complex                             —",
+        "latitude": 24.850852,
+        "longitude": 67.01952,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 34,
+        "name": "I.I. Chundrigar Road                        —",
+        "latitude": 24.850221,
+        "longitude": 67.012329,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 35,
+        "name": "Tower                                       —",
+        "latitude": 24.847935,
+        "longitude": 66.99537,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_24",
+    "system": "Pink Bus (Peoples Bus Service, women-only)",
+    "routeCode": "R10",
+    "routeName": "Numaish - Ibrahim Hyderi (Pink)",
+    "mode": "bus",
+    "womenOnly": true,
+    "repositoryStatus": "operational",
+    "listedStopCount": 23,
+    "extractedStopCount": 23,
+    "stopConfidence": null,
+    "sourcePages": [
+      30
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": [
+      {
+        "sequence": 1,
+        "name": "Numaish",
+        "latitude": 24.873017,
+        "longitude": 67.036194,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
+        "name": "Taj Complex",
+        "latitude": 24.868511,
+        "longitude": 67.031199,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 3,
+        "name": "Mobile Market",
+        "latitude": 24.863345,
+        "longitude": 67.02542,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Zaibunnisa Street",
+        "latitude": 24.862103,
+        "longitude": 67.026604,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 5,
+        "name": "Zainab Market",
+        "latitude": 24.855704,
+        "longitude": 67.028272,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 6,
+        "name": "Metropole",
+        "latitude": 24.851552,
+        "longitude": 67.031196,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 7,
+        "name": "Frere Hall",
+        "latitude": 24.84752,
+        "longitude": 67.033088,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 8,
+        "name": "Teen Talwar",
+        "latitude": 24.833818,
+        "longitude": 67.033666,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
+        "name": "Do Talwar",
+        "latitude": 24.821338,
+        "longitude": 67.034114,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 10,
+        "name": "Pak Tower",
+        "latitude": 24.815678,
+        "longitude": 67.029804,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 11,
+        "name": "Abdullah Shah Ghazi",
+        "latitude": 24.811617,
+        "longitude": 67.032001,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
+        "name": "Dolmen Mall Clifton",
+        "latitude": 24.80235,
+        "longitude": 67.030535,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 13,
+        "name": "Clock Tower DHA",
+        "latitude": 24.778511,
+        "longitude": 67.054249,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 14,
+        "name": "26th Street",
+        "latitude": 24.790398,
+        "longitude": 67.065915,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 15,
+        "name": "Masjid-e-Ayesha",
+        "latitude": 24.802132,
+        "longitude": 67.07751,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 16,
+        "name": "Khayaban-e-Ittehad",
+        "latitude": 24.802819,
+        "longitude": 67.077629,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 17,
+        "name": "Rahat Park",
+        "latitude": 24.815431,
+        "longitude": 67.075455,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 18,
+        "name": "Akhtar Colony",
+        "latitude": 24.834537,
+        "longitude": 67.07255,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
+        "name": "KPT Interchange",
+        "latitude": 24.831314,
+        "longitude": 67.079999,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 20,
+        "name": "Korangi Crossing",
+        "latitude": 24.817025,
+        "longitude": 67.107953,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 21,
+        "name": "CBM University",
+        "latitude": 24.812161,
+        "longitude": 67.117155,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 22,
+        "name": "PARCO",
+        "latitude": 24.804131,
+        "longitude": 67.135649,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 23,
+        "name": "Ibrahim Hyderi",
+        "latitude": 24.797538,
+        "longitude": 67.135893,
+        "coordinateStatus": "AVAILABLE"
+      }
+    ]
+  },
+  {
+    "routeId": "route_25",
+    "system": "Karachi Circular Railway",
+    "routeCode": "KCR-1UP",
+    "routeName": "KCR-1",
+    "mode": "metro_rail",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 0,
+    "extractedStopCount": 0,
+    "stopConfidence": null,
+    "sourcePages": [
+      31
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": []
+  },
+  {
+    "routeId": "route_26",
+    "system": "Karachi Circular Railway",
+    "routeCode": "KCR-2DN",
+    "routeName": "KCR-2",
+    "mode": "metro_rail",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 0,
+    "extractedStopCount": 0,
+    "stopConfidence": null,
+    "sourcePages": [
+      32
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": []
+  },
+  {
+    "routeId": "route_27",
+    "system": "Karachi Circular Railway",
+    "routeCode": "KCR-3DNDN",
+    "routeName": "KCR-3",
+    "mode": "metro_rail",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 0,
+    "extractedStopCount": 0,
+    "stopConfidence": null,
+    "sourcePages": [
+      33
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": []
+  },
+  {
+    "routeId": "route_28",
+    "system": "Karachi Circular Railway",
+    "routeCode": "KCR-4DN",
+    "routeName": "KCR-4",
+    "mode": "metro_rail",
+    "womenOnly": false,
+    "repositoryStatus": "operational",
+    "listedStopCount": 0,
+    "extractedStopCount": 0,
+    "stopConfidence": null,
+    "sourcePages": [
+      34
+    ],
+    "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
+    "stops": []
+  }
+]
