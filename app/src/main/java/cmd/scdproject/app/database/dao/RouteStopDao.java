@@ -12,6 +12,7 @@ import java.util.List;
 
 @Dao
 public interface RouteStopDao {
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insert(RouteStopEntity routeStop);
 
@@ -30,4 +31,6 @@ public interface RouteStopDao {
     @Query("SELECT COUNT(*) FROM route_stops")
     int getRouteStopCount();
 
+    @Query("DELETE FROM route_stops")
+    void deleteAll();
 }

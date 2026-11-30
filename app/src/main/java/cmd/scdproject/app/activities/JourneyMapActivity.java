@@ -25,6 +25,7 @@ import org.maplibre.android.style.sources.GeoJsonSource;
 import cmd.scdproject.app.R;
 import cmd.scdproject.app.routing.RouteOption;
 import cmd.scdproject.app.routing.ValhallaRoutingService;
+import cmd.scdproject.app.routing.OSRMRoutingService;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -91,9 +92,12 @@ public class JourneyMapActivity extends AppCompatActivity {
                 .getSerializableExtra("ROUTE_OPTION");
 
         if (routeOption == null) {
-            Toast.makeText(this,
+            Toast.makeText(
+                    this,
                     "Journey information is missing.",
-                    Toast.LENGTH_LONG).show();
+                    Toast.LENGTH_LONG
+            ).show();
+
             finish();
             return;
         }
@@ -146,6 +150,8 @@ public class JourneyMapActivity extends AppCompatActivity {
 
             ArrayList<String> errors = new ArrayList<>();
 
+            // WALKING ROUTE TO BUS STOP - VALHALLA
+
             try {
 
                 RouteOption.CoordinatePoint start =
@@ -167,6 +173,10 @@ public class JourneyMapActivity extends AppCompatActivity {
                         "pedestrian"
                 );
 
+                if (walkingToBus == null || walkingToBus.size() < 2) {
+                    throw new Exception("Invalid walking geometry.");
+                }
+
             } catch (Exception e) {
 
                 errors.add("Starting walking route unavailable");
@@ -178,6 +188,7 @@ public class JourneyMapActivity extends AppCompatActivity {
                 );
             }
 
+            // BUS ROUTE - OSRM
 
             try {
 
@@ -188,123 +199,50 @@ public class JourneyMapActivity extends AppCompatActivity {
                     throw new Exception("Bus stop coordinates are missing.");
                 }
 
-                android.util.Log.d(TAG,
-                        "========== BUS ROUTE DEBUG ==========");
-
-                android.util.Log.d(TAG,
-                        "Route: " + routeOption.routeName
-                                + " (" + routeOption.routeCode + ")");
-
-                android.util.Log.d(TAG,
-                        "Total stops: " + busStops.size());
-
-                android.util.Log.d(TAG,
-                        "Boarding stop: " + routeOption.boardingStop);
-
-                android.util.Log.d(TAG,
-                        "Drop-off stop: " + routeOption.destinationStop);
-
-                double totalStraightDistance = 0;
-
-                for (int i = 0; i < busStops.size(); i++) {
-
-                    RouteOption.CoordinatePoint point = busStops.get(i);
-
-                    android.util.Log.d(TAG,
-                            "Stop " + (i + 1)
-                                    + " | " + point.stopName
-                                    + " | Latitude: " + point.latitude
-                                    + " | Longitude: " + point.longitude);
-
-                    if (i > 0) {
-
-                        RouteOption.CoordinatePoint previous =
-                                busStops.get(i - 1);
-
-                        totalStraightDistance += calculateDistance(
-                                previous.latitude,
-                                previous.longitude,
-                                point.latitude,
-                                point.longitude
-                        );
-                    }
-                }
-
-                android.util.Log.d(TAG,
-                        "========== SINGLE BUS ROUTE REQUEST ==========");
-
-                android.util.Log.d(TAG,
-                        "Sending all " + busStops.size()
-                                + " stops in one Valhalla request.");
-
-                // Request the entire bus route at once.
-                busGeometry = ValhallaRoutingService.getRoute(
-                        busStops,
-                        "auto"
+                android.util.Log.d(
+                        TAG,
+                        "========== OSRM BUS ROUTE DEBUG =========="
                 );
+
+                android.util.Log.d(
+                        TAG,
+                        "Route: " + routeOption.routeName
+                                + " (" + routeOption.routeCode + ")"
+                );
+
+                android.util.Log.d(
+                        TAG,
+                        "Total stops: " + busStops.size()
+                );
+
+                android.util.Log.d(
+                        TAG,
+                        "Boarding stop: " + routeOption.boardingStop
+                );
+
+                android.util.Log.d(
+                        TAG,
+                        "Drop-off stop: " + routeOption.destinationStop
+                );
+
+                // Get the road geometry using OSRM.
+                busGeometry = OSRMRoutingService.getRoute(busStops);
 
                 if (busGeometry == null || busGeometry.size() < 2) {
                     throw new Exception(
-                            "Valhalla did not return valid bus route geometry."
+                            "OSRM did not return valid bus route geometry."
                     );
                 }
 
-                double totalRoadDistance = 0;
+                android.util.Log.d(
+                        TAG,
+                        "OSRM geometry points: " + busGeometry.size()
+                );
 
-                for (int i = 1; i < busGeometry.size(); i++) {
-
-                    RouteOption.CoordinatePoint previous =
-                            busGeometry.get(i - 1);
-
-                    RouteOption.CoordinatePoint current =
-                            busGeometry.get(i);
-
-                    totalRoadDistance += calculateDistance(
-                            previous.latitude,
-                            previous.longitude,
-                            current.latitude,
-                            current.longitude
-                    );
-                }
-
-                double detourRatio =
-                        totalStraightDistance > 0
-                                ? totalRoadDistance / totalStraightDistance
-                                : 0;
-
-                android.util.Log.d(TAG,
-                        String.format(
-                                Locale.US,
-                                "Total straight distance: %.3f km",
-                                totalStraightDistance
-                        ));
-
-                android.util.Log.d(TAG,
-                        String.format(
-                                Locale.US,
-                                "Total road distance: %.3f km",
-                                totalRoadDistance
-                        ));
-
-                android.util.Log.d(TAG,
-                        String.format(
-                                Locale.US,
-                                "Overall detour ratio: %.2f",
-                                detourRatio
-                        ));
-
-                android.util.Log.d(TAG,
-                        "Total geometry coordinates: " + busGeometry.size());
-
-                if (detourRatio > 2.0) {
-
-                    android.util.Log.w(TAG,
-                            "HIGH DETOUR DETECTED for route: "
-                                    + routeOption.routeName);
-                }
-
-                android.util.Log.d(TAG,
-                        "========== END BUS ROUTE DEBUG ==========");
+                android.util.Log.d(
+                        TAG,
+                        "========== END OSRM BUS ROUTE DEBUG =========="
+                );
 
             } catch (Exception e) {
 
@@ -312,10 +250,12 @@ public class JourneyMapActivity extends AppCompatActivity {
 
                 android.util.Log.e(
                         TAG,
-                        "Bus route failed",
+                        "OSRM bus route failed",
                         e
                 );
             }
+
+            // WALKING ROUTE FROM BUS STOP TO DESTINATION - VALHALLA
 
             try {
 
@@ -337,6 +277,10 @@ public class JourneyMapActivity extends AppCompatActivity {
                         Arrays.asList(dropoff, destination),
                         "pedestrian"
                 );
+
+                if (walkingFromBus == null || walkingFromBus.size() < 2) {
+                    throw new Exception("Invalid walking geometry.");
+                }
 
             } catch (Exception e) {
 
@@ -375,29 +319,6 @@ public class JourneyMapActivity extends AppCompatActivity {
             });
 
         }).start();
-    }
-
-    private double calculateDistance(
-            double lat1,
-            double lon1,
-            double lat2,
-            double lon2) {
-
-        final int EARTH_RADIUS_KM = 6371;
-
-        double latDistance = Math.toRadians(lat2 - lat1);
-        double lonDistance = Math.toRadians(lon2 - lon1);
-
-        double a =
-                Math.sin(latDistance / 2) * Math.sin(latDistance / 2)
-                        + Math.cos(Math.toRadians(lat1))
-                        * Math.cos(Math.toRadians(lat2))
-                        * Math.sin(lonDistance / 2)
-                        * Math.sin(lonDistance / 2);
-
-        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-        return EARTH_RADIUS_KM * c;
     }
 
     private void drawRoutesWhenReady() {
@@ -444,8 +365,11 @@ public class JourneyMapActivity extends AppCompatActivity {
 
         } catch (Exception e) {
 
-            android.util.Log.e(TAG,
-                    "Could not draw journey map", e);
+            android.util.Log.e(
+                    TAG,
+                    "Could not draw journey map",
+                    e
+            );
 
             Toast.makeText(
                     this,
@@ -668,8 +592,11 @@ public class JourneyMapActivity extends AppCompatActivity {
 
         } catch (Exception e) {
 
-            android.util.Log.e(TAG,
-                    "Could not adjust map camera", e);
+            android.util.Log.e(
+                    TAG,
+                    "Could not adjust map camera",
+                    e
+            );
         }
     }
 

@@ -13,6 +13,7 @@ import java.util.List;
 
 @Dao
 public interface BusStopDao {
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     long insert(BusStopEntity stop);
 
@@ -39,4 +40,7 @@ public interface BusStopDao {
 
     @Query("SELECT COUNT(*) FROM bus_stops")
     int getStopCount();
+
+    @Query("DELETE FROM bus_stops")
+    void deleteAll();
 }

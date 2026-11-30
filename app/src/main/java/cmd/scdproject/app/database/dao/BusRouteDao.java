@@ -13,6 +13,7 @@ import java.util.List;
 
 @Dao
 public interface BusRouteDao {
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     void insert(BusRouteEntity route);
 
@@ -36,4 +37,7 @@ public interface BusRouteDao {
 
     @Query("SELECT COUNT(*) FROM bus_routes")
     int getRouteCount();
+
+    @Query("DELETE FROM bus_routes")
+    void deleteAll();
 }

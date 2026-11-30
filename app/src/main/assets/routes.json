@@ -1991,45 +1991,38 @@
     "dataNote": "Extracted from the supplied PDF. Repository status is not independent confirmation of current service operation.",
     "stops": [
       {
-        "sequence": 1,
-        "name": "Gulshan-e-Maymar                             —",
-        "latitude": 25.022141,
-        "longitude": 67.132004,
-        "coordinateStatus": "AVAILABLE"
-      },
-      {
         "sequence": 2,
         "name": "Nawaz Sharif Park                            —",
-        "latitude": 25.019357,
-        "longitude": 67.125092,
+        "latitude": 25.021487,
+        "longitude": 67.127654,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 3,
         "name": "Maymar Extension                             —",
-        "latitude": 25.016572,
-        "longitude": 67.11818,
-        "coordinateStatus": "AVAILABLE"
-      },
-      {
-        "sequence": 4,
-        "name": "Maymar Mor                                   —",
-        "latitude": 25.013413,
-        "longitude": 67.117219,
+        "latitude": 25.015138,
+        "longitude": 67.120244,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 5,
         "name": "Ahsanabad                                    ■■■■",
-        "latitude": 25.001066,
-        "longitude": 67.112643,
+        "latitude": 25.001705,
+        "longitude": 67.124015,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 4,
+        "name": "Maymar Mor                                   —",
+        "latitude": 24.992367,
+        "longitude": 67.135580,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 6,
         "name": "Jamali Pul                                   —",
-        "latitude": 24.974946,
-        "longitude": 67.101797,
+        "latitude": 24.972619,
+        "longitude": 67.117701,
         "coordinateStatus": "AVAILABLE"
       },
       {
