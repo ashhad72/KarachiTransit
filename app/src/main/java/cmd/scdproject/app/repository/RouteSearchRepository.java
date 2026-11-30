@@ -9,6 +9,7 @@ import cmd.scdproject.app.routing.RouteOption;
 import cmd.scdproject.app.utils.DistanceUtils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -42,7 +43,6 @@ public class RouteSearchRepository {
         Map<Integer, Double> startDistances = new HashMap<>();
         Map<Integer, Double> destinationDistances = new HashMap<>();
 
-        // Calculate distance from every stop to both locations
         for (BusStopEntity stop : allStops) {
 
             stopMap.put(stop.stopId, stop);
@@ -72,103 +72,52 @@ public class RouteSearchRepository {
             List<RouteStopEntity> routeStops =
                     database.routeStopDao().getStopsForRoute(route.routeId);
 
+            if (routeStops.size() < 2) {
+                continue;
+            }
+
             RouteOption bestOption = null;
 
-            for (int i = 0; i < routeStops.size(); i++) {
+            // Check original route direction
+            RouteOption forwardOption = findBestOptionForDirection(
+                    route,
+                    routeStops,
+                    stopMap,
+                    startDistances,
+                    destinationDistances,
+                    startLatitude,
+                    startLongitude,
+                    destinationLatitude,
+                    destinationLongitude
+            );
 
-                RouteStopEntity boardingConnection = routeStops.get(i);
+            if (forwardOption != null) {
+                bestOption = forwardOption;
+            }
 
-                BusStopEntity boardingStop =
-                        stopMap.get(boardingConnection.stopId);
+            // Check reverse route direction
+            List<RouteStopEntity> reversedRouteStops =
+                    new ArrayList<>(routeStops);
 
-                if (boardingStop == null) {
-                    continue;
-                }
+            Collections.reverse(reversedRouteStops);
 
-                double walkingToBus =
-                        startDistances.get(boardingStop.stopId);
+            RouteOption reverseOption = findBestOptionForDirection(
+                    route,
+                    reversedRouteStops,
+                    stopMap,
+                    startDistances,
+                    destinationDistances,
+                    startLatitude,
+                    startLongitude,
+                    destinationLatitude,
+                    destinationLongitude
+            );
 
-                if (walkingToBus > MAX_WALKING_DISTANCE_KM) {
-                    continue;
-                }
+            if (reverseOption != null &&
+                    (bestOption == null ||
+                            isBetterOption(reverseOption, bestOption))) {
 
-                double busDistance = 0;
-
-                for (int j = i + 1; j < routeStops.size(); j++) {
-
-                    BusStopEntity previousStop =
-                            stopMap.get(routeStops.get(j - 1).stopId);
-
-                    BusStopEntity currentStop =
-                            stopMap.get(routeStops.get(j).stopId);
-
-                    if (previousStop == null || currentStop == null) {
-                        continue;
-                    }
-
-                    busDistance += DistanceUtils.calculateDistance(
-                            previousStop.latitude,
-                            previousStop.longitude,
-                            currentStop.latitude,
-                            currentStop.longitude
-                    );
-
-                    double walkingFromBus =
-                            destinationDistances.get(currentStop.stopId);
-
-                    if (walkingFromBus > MAX_WALKING_DISTANCE_KM) {
-                        continue;
-                    }
-
-
-                    ArrayList<RouteOption.CoordinatePoint> busStops =
-                            new ArrayList<>();
-
-                    for (int k = i; k <= j; k++) {
-
-                        BusStopEntity routeStop =
-                                stopMap.get(routeStops.get(k).stopId);
-
-                        if (routeStop != null) {
-
-                            busStops.add(
-                                    new RouteOption.CoordinatePoint(
-                                            routeStop.stopName,
-                                            routeStop.latitude,
-                                            routeStop.longitude
-                                    )
-                            );
-                        }
-                    }
-
-                    RouteOption option = new RouteOption(
-                            route.routeId,
-                            route.system,
-                            route.routeCode,
-                            route.routeName,
-                            boardingStop.stopName,
-                            currentStop.stopName,
-                            walkingToBus,
-                            walkingFromBus,
-                            busDistance,
-                            startLatitude,
-                            startLongitude,
-                            destinationLatitude,
-                            destinationLongitude,
-                            boardingStop.latitude,
-                            boardingStop.longitude,
-                            currentStop.latitude,
-                            currentStop.longitude,
-                            busStops
-                    );
-
-
-                    if (bestOption == null ||
-                            isBetterOption(option, bestOption)) {
-
-                        bestOption = option;
-                    }
-                }
+                bestOption = reverseOption;
             }
 
             if (bestOption != null) {
@@ -198,6 +147,117 @@ public class RouteSearchRepository {
         }
 
         return results;
+    }
+
+    private RouteOption findBestOptionForDirection(
+            BusRouteEntity route,
+            List<RouteStopEntity> routeStops,
+            Map<Integer, BusStopEntity> stopMap,
+            Map<Integer, Double> startDistances,
+            Map<Integer, Double> destinationDistances,
+            double startLatitude,
+            double startLongitude,
+            double destinationLatitude,
+            double destinationLongitude) {
+
+        RouteOption bestOption = null;
+
+        for (int i = 0; i < routeStops.size(); i++) {
+
+            RouteStopEntity boardingConnection = routeStops.get(i);
+
+            BusStopEntity boardingStop =
+                    stopMap.get(boardingConnection.stopId);
+
+            if (boardingStop == null) {
+                continue;
+            }
+
+            double walkingToBus =
+                    startDistances.get(boardingStop.stopId);
+
+            if (walkingToBus > MAX_WALKING_DISTANCE_KM) {
+                continue;
+            }
+
+            double busDistance = 0;
+
+            for (int j = i + 1; j < routeStops.size(); j++) {
+
+                BusStopEntity previousStop =
+                        stopMap.get(routeStops.get(j - 1).stopId);
+
+                BusStopEntity currentStop =
+                        stopMap.get(routeStops.get(j).stopId);
+
+                if (previousStop == null || currentStop == null) {
+                    continue;
+                }
+
+                busDistance += DistanceUtils.calculateDistance(
+                        previousStop.latitude,
+                        previousStop.longitude,
+                        currentStop.latitude,
+                        currentStop.longitude
+                );
+
+                double walkingFromBus =
+                        destinationDistances.get(currentStop.stopId);
+
+                if (walkingFromBus > MAX_WALKING_DISTANCE_KM) {
+                    continue;
+                }
+
+                ArrayList<RouteOption.CoordinatePoint> busStops =
+                        new ArrayList<>();
+
+                for (int k = i; k <= j; k++) {
+
+                    BusStopEntity routeStop =
+                            stopMap.get(routeStops.get(k).stopId);
+
+                    if (routeStop != null) {
+
+                        busStops.add(
+                                new RouteOption.CoordinatePoint(
+                                        routeStop.stopName,
+                                        routeStop.latitude,
+                                        routeStop.longitude
+                                )
+                        );
+                    }
+                }
+
+                RouteOption option = new RouteOption(
+                        route.routeId,
+                        route.system,
+                        route.routeCode,
+                        route.routeName,
+                        boardingStop.stopName,
+                        currentStop.stopName,
+                        walkingToBus,
+                        walkingFromBus,
+                        busDistance,
+                        startLatitude,
+                        startLongitude,
+                        destinationLatitude,
+                        destinationLongitude,
+                        boardingStop.latitude,
+                        boardingStop.longitude,
+                        currentStop.latitude,
+                        currentStop.longitude,
+                        busStops
+                );
+
+                if (bestOption == null ||
+                        isBetterOption(option, bestOption)) {
+
+                    bestOption = option;
+                }
+            }
+        }
+
+        return bestOption;
     }
 
     private boolean isBetterOption(
