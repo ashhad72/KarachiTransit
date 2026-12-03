@@ -3,6 +3,7 @@ package cmd.scdproject.app.repository;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Log;
 
 import cmd.scdproject.app.models.GeocodingResult;
 
@@ -21,23 +22,37 @@ import java.util.Locale;
 
 public class GeocodingRepository {
 
+    private static final String TAG = "KARACHI_TRANSIT";
+
     private final SharedPreferences preferences;
+
+    private long lastRequestTime = 0;
 
     public GeocodingRepository(Context context) {
         preferences = context.getApplicationContext()
                 .getSharedPreferences("geocoding_cache", Context.MODE_PRIVATE);
     }
 
-    public List<GeocodingResult> searchLocation(String location) throws Exception {
+    public List<GeocodingResult> searchLocation(String location)
+            throws Exception {
+
+        if (location == null || location.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
 
         String query = location.trim() + ", Karachi, Pakistan";
 
-        String cacheKey = query.toLowerCase(Locale.ROOT);
+        // Versioned key prevents old Photon-format cache entries being read.
+        String cacheKey = "nominatim_v2_" + query.toLowerCase(Locale.ROOT);
 
         String cachedResult = preferences.getString(cacheKey, null);
 
         if (cachedResult != null) {
-            return parseResults(new JSONArray(cachedResult));
+            try {
+                return parseResults(new JSONArray(cachedResult));
+            } catch (Exception e) {
+                preferences.edit().remove(cacheKey).apply();
+            }
         }
 
         String encodedQuery = URLEncoder.encode(
@@ -55,9 +70,34 @@ public class GeocodingRepository {
                         + "&viewbox=66.6,25.7,67.5,24.6"
                         + "&bounded=1";
 
+        JSONArray response = makeRequest(urlString);
+
+        List<GeocodingResult> results = parseResults(response);
+
+        if (!results.isEmpty()) {
+            preferences.edit()
+                    .putString(cacheKey, response.toString())
+                    .apply();
+        }
+
+        return results;
+    }
+
+    private synchronized JSONArray makeRequest(String urlString)
+            throws Exception {
+
         HttpURLConnection connection = null;
 
         try {
+            // Nominatim usage policy: maximum one request per second.
+            long currentTime = System.currentTimeMillis();
+            long elapsed = currentTime - lastRequestTime;
+
+            if (elapsed < 1000) {
+                Thread.sleep(1000 - elapsed);
+            }
+
+            lastRequestTime = System.currentTimeMillis();
 
             URL url = new URL(urlString);
 
@@ -65,11 +105,16 @@ public class GeocodingRepository {
 
             connection.setRequestMethod("GET");
             connection.setConnectTimeout(15000);
-            connection.setReadTimeout(15000);
+            connection.setReadTimeout(20000);
 
             connection.setRequestProperty(
                     "User-Agent",
-                    "KarachiTransit/1.0 (Android public transport student project)"
+                    "KarachiTransit/1.0 (Android student project)"
+            );
+
+            connection.setRequestProperty(
+                    "Accept",
+                    "application/json"
             );
 
             connection.setRequestProperty(
@@ -80,7 +125,9 @@ public class GeocodingRepository {
             int responseCode = connection.getResponseCode();
 
             if (responseCode != HttpURLConnection.HTTP_OK) {
-                throw new Exception("Location search failed. HTTP: " + responseCode);
+                throw new Exception(
+                        "Location search failed. HTTP: " + responseCode
+                );
             }
 
             StringBuilder response = new StringBuilder();
@@ -98,38 +145,44 @@ public class GeocodingRepository {
                 }
             }
 
-            JSONArray results = new JSONArray(response.toString());
-
-            preferences.edit()
-                    .putString(cacheKey, results.toString())
-                    .apply();
-
-            return parseResults(results);
+            return new JSONArray(response.toString());
 
         } finally {
-
             if (connection != null) {
                 connection.disconnect();
             }
         }
     }
 
-    private List<GeocodingResult> parseResults(JSONArray results)
+    private List<GeocodingResult> parseResults(JSONArray response)
             throws Exception {
 
         List<GeocodingResult> locations = new ArrayList<>();
 
-        for (int i = 0; i < results.length(); i++) {
+        for (int i = 0; i < response.length(); i++) {
 
-            JSONObject object = results.getJSONObject(i);
+            JSONObject result = response.getJSONObject(i);
 
-            String name = object.optString("display_name");
+            String displayName = result.optString("display_name", "");
 
-            double latitude = object.getDouble("lat");
-            double longitude = object.getDouble("lon");
+            String latitudeValue = result.optString("lat", "");
+            String longitudeValue = result.optString("lon", "");
+
+            if (displayName.isEmpty()
+                    || latitudeValue.isEmpty()
+                    || longitudeValue.isEmpty()) {
+                continue;
+            }
+
+            double latitude = Double.parseDouble(latitudeValue);
+            double longitude = Double.parseDouble(longitudeValue);
 
             locations.add(
-                    new GeocodingResult(name, latitude, longitude)
+                    new GeocodingResult(
+                            displayName,
+                            latitude,
+                            longitude
+                    )
             );
         }
 
