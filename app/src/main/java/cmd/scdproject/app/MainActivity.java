@@ -1,7 +1,10 @@
 
 package cmd.scdproject.app;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -17,41 +20,43 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 import cmd.scdproject.app.activities.MapPickerActivity;
 import cmd.scdproject.app.activities.RouteResultsActivity;
 import cmd.scdproject.app.database.DatabaseInitializer;
 import cmd.scdproject.app.database.RouteDataImporter;
 import cmd.scdproject.app.database.TransitDatabase;
+import cmd.scdproject.app.location.GPSLocationProvider;
 import cmd.scdproject.app.models.GeocodingResult;
-import cmd.scdproject.app.repository.GeocodingRepository;
+import cmd.scdproject.app.repository.OfflineLocationRepository;
 import cmd.scdproject.app.repository.RouteSearchRepository;
 import cmd.scdproject.app.routing.RouteOption;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "KARACHI_TRANSIT";
-
-    private static final long AUTOCOMPLETE_DELAY = 450;
+    private static final long AUTOCOMPLETE_DELAY = 300;
 
     private AutoCompleteTextView etStartingLocation;
     private AutoCompleteTextView etDestination;
 
     private TransitDatabase database;
     private RouteDataImporter importer;
-    private GeocodingRepository geocodingRepository;
+
+    private GPSLocationProvider gpsLocationProvider;
 
     private ActivityResultLauncher<Intent> mapPickerLauncher;
+    private ActivityResultLauncher<String[]> locationPermissionLauncher;
 
     private Double startLatitude;
     private Double startLongitude;
-
     private Double destinationLatitude;
     private Double destinationLongitude;
 
@@ -59,8 +64,7 @@ public class MainActivity extends AppCompatActivity {
     private boolean routesReady = false;
     private boolean updatingFields = false;
 
-    private final Handler handler =
-            new Handler(Looper.getMainLooper());
+    private final Handler handler = new Handler(Looper.getMainLooper());
 
     private Runnable startSearchRunnable;
     private Runnable destinationSearchRunnable;
@@ -68,11 +72,8 @@ public class MainActivity extends AppCompatActivity {
     private int startSearchVersion = 0;
     private int destinationSearchVersion = 0;
 
-    private final List<GeocodingResult> startSuggestions =
-            new ArrayList<>();
-
-    private final List<GeocodingResult> destinationSuggestions =
-            new ArrayList<>();
+    private final List<GeocodingResult> startSuggestions = new ArrayList<>();
+    private final List<GeocodingResult> destinationSuggestions = new ArrayList<>();
 
     private ArrayAdapter<String> startAdapter;
     private ArrayAdapter<String> destinationAdapter;
@@ -84,64 +85,36 @@ public class MainActivity extends AppCompatActivity {
 
         database = DatabaseInitializer.getDatabase(this);
         importer = new RouteDataImporter();
-        geocodingRepository = new GeocodingRepository(this);
 
-        etStartingLocation =
-                findViewById(R.id.etStartingLocation);
+        gpsLocationProvider = new GPSLocationProvider(this);
 
-        etDestination =
-                findViewById(R.id.etDestination);
+        etStartingLocation = findViewById(R.id.etStartingLocation);
+        etDestination = findViewById(R.id.etDestination);
 
-        ImageButton btnSwapLocations =
-                findViewById(R.id.btnSwapLocations);
+        ImageButton btnSwapLocations = findViewById(R.id.btnSwapLocations);
+        ImageButton btnCurrentLocation = findViewById(R.id.btnCurrentLocation);
+        ImageButton btnPickStartMap = findViewById(R.id.btnPickStartMap);
+        ImageButton btnPickDestinationMap = findViewById(R.id.btnPickDestinationMap);
+        MaterialButton btnFindRoutes = findViewById(R.id.btnFindRoutes);
 
-        ImageButton btnCurrentLocation =
-                findViewById(R.id.btnCurrentLocation);
-
-        ImageButton btnPickStartMap =
-                findViewById(R.id.btnPickStartMap);
-
-        ImageButton btnPickDestinationMap =
-                findViewById(R.id.btnPickDestinationMap);
-
-        MaterialButton btnFindRoutes =
-                findViewById(R.id.btnFindRoutes);
-
+        setupLocationPermissionLauncher();
         setupMapPicker();
         setupAutocomplete();
         addLocationTextWatchers();
 
-        btnPickStartMap.setOnClickListener(v ->
-                openMapPicker(true)
-        );
+        btnPickStartMap.setOnClickListener(v -> openMapPicker(true));
+        btnPickDestinationMap.setOnClickListener(v -> openMapPicker(false));
+        btnSwapLocations.setOnClickListener(v -> swapLocations());
 
-        btnPickDestinationMap.setOnClickListener(v ->
-                openMapPicker(false)
-        );
-
-        btnSwapLocations.setOnClickListener(v ->
-                swapLocations()
-        );
-
-        btnCurrentLocation.setOnClickListener(v ->
-
-                Toast.makeText(
-                        this,
-                        "GPS functionality will be added next.",
-                        Toast.LENGTH_SHORT
-                ).show()
-        );
+        btnCurrentLocation.setOnClickListener(v -> requestCurrentLocation());
 
         btnFindRoutes.setOnClickListener(v -> {
-
             if (!routesReady) {
-
                 Toast.makeText(
                         this,
                         "Please wait. Bus route data is still loading.",
                         Toast.LENGTH_SHORT
                 ).show();
-
                 return;
             }
 
@@ -151,8 +124,114 @@ public class MainActivity extends AppCompatActivity {
         importRouteData();
     }
 
-    private void setupAutocomplete() {
+    private void setupLocationPermissionLauncher() {
+        locationPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.RequestMultiplePermissions(),
+                permissions -> {
 
+                    boolean fineLocation = Boolean.TRUE.equals(
+                            permissions.get(Manifest.permission.ACCESS_FINE_LOCATION)
+                    );
+
+                    boolean coarseLocation = Boolean.TRUE.equals(
+                            permissions.get(Manifest.permission.ACCESS_COARSE_LOCATION)
+                    );
+
+                    if (fineLocation || coarseLocation) {
+                        getCurrentLocation();
+                    } else {
+                        Toast.makeText(
+                                this,
+                                "Location permission is required to use GPS.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
+    }
+
+    private void requestCurrentLocation() {
+
+        boolean fineLocation = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED;
+
+        boolean coarseLocation = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED;
+
+        if (fineLocation || coarseLocation) {
+            getCurrentLocation();
+        } else {
+            locationPermissionLauncher.launch(new String[]{
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            });
+        }
+    }
+
+    private void getCurrentLocation() {
+
+        Toast.makeText(
+                this,
+                "Getting your current location...",
+                Toast.LENGTH_SHORT
+        ).show();
+
+        gpsLocationProvider.getCurrentLocation(
+                new GPSLocationProvider.LocationCallback() {
+
+                    @Override
+                    public void onLocationSuccess(Location location) {
+
+                        runOnUiThread(() -> {
+
+                            startLatitude = location.getLatitude();
+                            startLongitude = location.getLongitude();
+
+                            String selectedText = String.format(
+                                    Locale.US,
+                                    "Current location: %.6f, %.6f",
+                                    startLatitude,
+                                    startLongitude
+                            );
+
+                            setFieldText(etStartingLocation, selectedText);
+
+                            etStartingLocation.dismissDropDown();
+
+                            Log.d(
+                                    TAG,
+                                    "GPS Location: " + startLatitude
+                                            + ", " + startLongitude
+                            );
+
+                            Toast.makeText(
+                                    MainActivity.this,
+                                    "Current location detected!",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                        });
+                    }
+
+                    @Override
+                    public void onLocationFailure(String message) {
+
+                        runOnUiThread(() ->
+                                Toast.makeText(
+                                        MainActivity.this,
+                                        message,
+                                        Toast.LENGTH_LONG
+                                ).show()
+                        );
+                    }
+                }
+        );
+    }
+
+    private void setupAutocomplete() {
         startAdapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_dropdown_item_1line,
@@ -171,162 +250,111 @@ public class MainActivity extends AppCompatActivity {
         etStartingLocation.setThreshold(3);
         etDestination.setThreshold(3);
 
-        etStartingLocation.setOnItemClickListener(
-                (parent, view, position, id) -> {
+        etStartingLocation.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedName = parent.getItemAtPosition(position).toString();
+            GeocodingResult selected = findSuggestionByName(startSuggestions, selectedName);
 
-                    if (position >= startSuggestions.size()) {
-                        return;
-                    }
+            if (selected == null) {
+                return;
+            }
 
-                    GeocodingResult selected =
-                            startSuggestions.get(position);
+            cancelAutocomplete(true);
+            startLatitude = selected.latitude;
+            startLongitude = selected.longitude;
 
-                    cancelAutocomplete(true);
+            setFieldText(etStartingLocation, selected.displayName);
+            etStartingLocation.dismissDropDown();
 
-                    startLatitude = selected.latitude;
-                    startLongitude = selected.longitude;
+            Log.d(TAG, "Starting location selected: " + selected.displayName
+                    + " | " + selected.latitude + ", " + selected.longitude);
+        });
 
-                    setFieldText(
-                            etStartingLocation,
-                            selected.displayName
-                    );
+        etDestination.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedName = parent.getItemAtPosition(position).toString();
+            GeocodingResult selected = findSuggestionByName(
+                    destinationSuggestions,
+                    selectedName
+            );
 
-                    etStartingLocation.dismissDropDown();
+            if (selected == null) {
+                return;
+            }
 
-                    Log.d(
-                            TAG,
-                            "Starting location selected: "
-                                    + selected.displayName
-                                    + " | "
-                                    + selected.latitude
-                                    + ", "
-                                    + selected.longitude
-                    );
-                }
-        );
+            cancelAutocomplete(false);
+            destinationLatitude = selected.latitude;
+            destinationLongitude = selected.longitude;
 
-        etDestination.setOnItemClickListener(
-                (parent, view, position, id) -> {
+            setFieldText(etDestination, selected.displayName);
+            etDestination.dismissDropDown();
 
-                    if (position >= destinationSuggestions.size()) {
-                        return;
-                    }
+            Log.d(TAG, "Destination selected: " + selected.displayName
+                    + " | " + selected.latitude + ", " + selected.longitude);
+        });
+    }
 
-                    GeocodingResult selected =
-                            destinationSuggestions.get(position);
+    private GeocodingResult findSuggestionByName(
+            List<GeocodingResult> suggestions,
+            String name
+    ) {
+        for (GeocodingResult result : suggestions) {
+            if (result.displayName.equals(name)) {
+                return result;
+            }
+        }
 
-                    cancelAutocomplete(false);
-
-                    destinationLatitude = selected.latitude;
-                    destinationLongitude = selected.longitude;
-
-                    setFieldText(
-                            etDestination,
-                            selected.displayName
-                    );
-
-                    etDestination.dismissDropDown();
-
-                    Log.d(
-                            TAG,
-                            "Destination selected: "
-                                    + selected.displayName
-                                    + " | "
-                                    + selected.latitude
-                                    + ", "
-                                    + selected.longitude
-                    );
-                }
-        );
+        return null;
     }
 
     private void addLocationTextWatchers() {
+        etStartingLocation.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
-        etStartingLocation.addTextChangedListener(
-                new TextWatcher() {
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
 
-                    @Override
-                    public void beforeTextChanged(
-                            CharSequence s,
-                            int start,
-                            int count,
-                            int after) {
-                    }
-
-                    @Override
-                    public void onTextChanged(
-                            CharSequence s,
-                            int start,
-                            int before,
-                            int count) {
-                    }
-
-                    @Override
-                    public void afterTextChanged(Editable editable) {
-
-                        if (updatingFields) {
-                            return;
-                        }
-
-                        startLatitude = null;
-                        startLongitude = null;
-
-                        scheduleAutocomplete(
-                                editable.toString(),
-                                true
-                        );
-                    }
+            @Override
+            public void afterTextChanged(Editable editable) {
+                if (updatingFields) {
+                    return;
                 }
-        );
 
-        etDestination.addTextChangedListener(
-                new TextWatcher() {
+                startLatitude = null;
+                startLongitude = null;
+                scheduleAutocomplete(editable.toString(), true);
+            }
+        });
 
-                    @Override
-                    public void beforeTextChanged(
-                            CharSequence s,
-                            int start,
-                            int count,
-                            int after) {
-                    }
+        etDestination.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
-                    @Override
-                    public void onTextChanged(
-                            CharSequence s,
-                            int start,
-                            int before,
-                            int count) {
-                    }
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
 
-                    @Override
-                    public void afterTextChanged(Editable editable) {
-
-                        if (updatingFields) {
-                            return;
-                        }
-
-                        destinationLatitude = null;
-                        destinationLongitude = null;
-
-                        scheduleAutocomplete(
-                                editable.toString(),
-                                false
-                        );
-                    }
+            @Override
+            public void afterTextChanged(Editable editable) {
+                if (updatingFields) {
+                    return;
                 }
-        );
+
+                destinationLatitude = null;
+                destinationLongitude = null;
+                scheduleAutocomplete(editable.toString(), false);
+            }
+        });
     }
 
-    private void scheduleAutocomplete(
-            String input,
-            boolean isStartingLocation) {
-
+    private void scheduleAutocomplete(String input, boolean isStartingLocation) {
         cancelAutocomplete(isStartingLocation);
 
         String query = input.trim();
 
         if (query.length() < 3) {
-
             clearSuggestions(isStartingLocation);
             return;
         }
@@ -336,50 +364,27 @@ public class MainActivity extends AppCompatActivity {
                 : destinationSearchVersion;
 
         Runnable searchRunnable = () -> {
+            List<GeocodingResult> results =
+                    OfflineLocationRepository.searchLocations(query);
 
-            new Thread(() -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
 
-                try {
+            int currentVersion = isStartingLocation
+                    ? startSearchVersion
+                    : destinationSearchVersion;
 
-                    List<GeocodingResult> results =
-                            geocodingRepository.searchLocation(query);
+            AutoCompleteTextView field = isStartingLocation
+                    ? etStartingLocation
+                    : etDestination;
 
-                    runOnUiThread(() -> {
+            if (version != currentVersion
+                    || !field.getText().toString().trim().equals(query)) {
+                return;
+            }
 
-                        if (isFinishing() || isDestroyed()) {
-                            return;
-                        }
-
-                        int currentVersion = isStartingLocation
-                                ? startSearchVersion
-                                : destinationSearchVersion;
-
-                        AutoCompleteTextView field = isStartingLocation
-                                ? etStartingLocation
-                                : etDestination;
-
-                        if (version != currentVersion
-                                || !field.getText().toString()
-                                .trim().equals(query)) {
-                            return;
-                        }
-
-                        updateSuggestions(
-                                results,
-                                isStartingLocation
-                        );
-                    });
-
-                } catch (Exception e) {
-
-                    Log.e(
-                            TAG,
-                            "Autocomplete search failed: " + query,
-                            e
-                    );
-                }
-
-            }).start();
+            updateSuggestions(results, isStartingLocation);
         };
 
         if (isStartingLocation) {
@@ -388,16 +393,13 @@ public class MainActivity extends AppCompatActivity {
             destinationSearchRunnable = searchRunnable;
         }
 
-        handler.postDelayed(
-                searchRunnable,
-                AUTOCOMPLETE_DELAY
-        );
+        handler.postDelayed(searchRunnable, AUTOCOMPLETE_DELAY);
     }
 
     private void updateSuggestions(
             List<GeocodingResult> results,
-            boolean isStartingLocation) {
-
+            boolean isStartingLocation
+    ) {
         AutoCompleteTextView field = isStartingLocation
                 ? etStartingLocation
                 : etDestination;
@@ -432,7 +434,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void clearSuggestions(boolean isStartingLocation) {
-
         AutoCompleteTextView field = isStartingLocation
                 ? etStartingLocation
                 : etDestination;
@@ -456,18 +457,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void cancelAutocomplete(boolean isStartingLocation) {
-
         if (isStartingLocation) {
-
             startSearchVersion++;
 
             if (startSearchRunnable != null) {
                 handler.removeCallbacks(startSearchRunnable);
                 startSearchRunnable = null;
             }
-
         } else {
-
             destinationSearchVersion++;
 
             if (destinationSearchRunnable != null) {
@@ -477,12 +474,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void setFieldText(
-            AutoCompleteTextView field,
-            String value) {
-
-        boolean isStartingLocation =
-                field == etStartingLocation;
+    private void setFieldText(AutoCompleteTextView field, String value) {
+        boolean isStartingLocation = field == etStartingLocation;
 
         cancelAutocomplete(isStartingLocation);
 
@@ -492,21 +485,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void swapLocations() {
-
-        String startingPoint =
-                etStartingLocation.getText().toString();
-
-        String destination =
-                etDestination.getText().toString();
+        String startingPoint = etStartingLocation.getText().toString();
+        String destination = etDestination.getText().toString();
 
         cancelAutocomplete(true);
         cancelAutocomplete(false);
 
         updatingFields = true;
-
         etStartingLocation.setText(destination, false);
         etDestination.setText(startingPoint, false);
-
         updatingFields = false;
 
         Double tempLat = startLatitude;
@@ -523,11 +510,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupMapPicker() {
-
         mapPickerLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
-
                     if (result.getResultCode() == RESULT_OK
                             && result.getData() != null) {
 
@@ -549,59 +534,35 @@ public class MainActivity extends AppCompatActivity {
                         );
 
                         if (selectingStartLocation) {
-
                             startLatitude = latitude;
                             startLongitude = longitude;
-
-                            setFieldText(
-                                    etStartingLocation,
-                                    selectedText
-                            );
-
+                            setFieldText(etStartingLocation, selectedText);
                         } else {
-
                             destinationLatitude = latitude;
                             destinationLongitude = longitude;
-
-                            setFieldText(
-                                    etDestination,
-                                    selectedText
-                            );
+                            setFieldText(etDestination, selectedText);
                         }
 
-                        Log.d(
-                                TAG,
-                                "Selected location: " + selectedText
-                        );
+                        Log.d(TAG, "Selected location: " + selectedText);
                     }
                 }
         );
     }
 
     private void openMapPicker(boolean isStartingLocation) {
-
         selectingStartLocation = isStartingLocation;
 
-        Intent intent = new Intent(
-                MainActivity.this,
-                MapPickerActivity.class
-        );
+        Intent intent = new Intent(MainActivity.this, MapPickerActivity.class);
 
         intent.putExtra(
                 "LOCATION_TYPE",
                 isStartingLocation ? "START" : "DESTINATION"
         );
 
-        Double latitude = isStartingLocation
-                ? startLatitude
-                : destinationLatitude;
-
-        Double longitude = isStartingLocation
-                ? startLongitude
-                : destinationLongitude;
+        Double latitude = isStartingLocation ? startLatitude : destinationLatitude;
+        Double longitude = isStartingLocation ? startLongitude : destinationLongitude;
 
         if (latitude != null && longitude != null) {
-
             intent.putExtra("INITIAL_LATITUDE", latitude);
             intent.putExtra("INITIAL_LONGITUDE", longitude);
         }
@@ -610,27 +571,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void resolveLocationsAndFindRoutes() {
-
         if (startLatitude == null || startLongitude == null) {
-
-            String location =
-                    etStartingLocation.getText().toString().trim();
+            String location = etStartingLocation.getText().toString().trim();
 
             if (location.isEmpty()) {
-
-                etStartingLocation.setError(
-                        "Enter a starting location"
-                );
-
+                etStartingLocation.setError("Enter a starting location");
                 return;
             }
 
-            searchAndSelectLocation(
-                    location,
-                    true,
-                    this::resolveDestination
-            );
-
+            searchAndSelectLocation(location, true, this::resolveDestination);
             return;
         }
 
@@ -638,28 +587,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void resolveDestination() {
-
-        if (destinationLatitude == null
-                || destinationLongitude == null) {
-
-            String location =
-                    etDestination.getText().toString().trim();
+        if (destinationLatitude == null || destinationLongitude == null) {
+            String location = etDestination.getText().toString().trim();
 
             if (location.isEmpty()) {
-
-                etDestination.setError(
-                        "Enter a destination"
-                );
-
+                etDestination.setError("Enter a destination");
                 return;
             }
 
-            searchAndSelectLocation(
-                    location,
-                    false,
-                    this::findRoutes
-            );
-
+            searchAndSelectLocation(location, false, this::findRoutes);
             return;
         }
 
@@ -669,71 +605,35 @@ public class MainActivity extends AppCompatActivity {
     private void searchAndSelectLocation(
             String location,
             boolean isStartingLocation,
-            Runnable onLocationSelected) {
+            Runnable onLocationSelected
+    ) {
+        List<GeocodingResult> results =
+                OfflineLocationRepository.searchLocations(location);
 
-        Toast.makeText(
-                this,
-                "Searching for " + location + "...",
-                Toast.LENGTH_SHORT
-        ).show();
+        if (results == null || results.isEmpty()) {
+            AutoCompleteTextView field = isStartingLocation
+                    ? etStartingLocation
+                    : etDestination;
 
-        new Thread(() -> {
+            field.setError("No matching location found.");
 
-            try {
+            Toast.makeText(
+                    MainActivity.this,
+                    "No matching location found in the saved Karachi stops.",
+                    Toast.LENGTH_LONG
+            ).show();
 
-                List<GeocodingResult> results =
-                        geocodingRepository.searchLocation(location);
+            return;
+        }
 
-                runOnUiThread(() -> {
-
-                    if (results == null || results.isEmpty()) {
-
-                        AutoCompleteTextView field = isStartingLocation
-                                ? etStartingLocation
-                                : etDestination;
-
-                        field.setError(
-                                "No matching location found."
-                        );
-
-                        Toast.makeText(
-                                MainActivity.this,
-                                "No matching location found in Karachi.",
-                                Toast.LENGTH_LONG
-                        ).show();
-
-                        return;
-                    }
-
-                    showLocationResults(
-                            results,
-                            isStartingLocation,
-                            onLocationSelected
-                    );
-                });
-
-            } catch (Exception e) {
-
-                Log.e(TAG, "Geocoding failed", e);
-
-                runOnUiThread(() ->
-
-                        Toast.makeText(
-                                MainActivity.this,
-                                "Location search failed: " + e.getMessage(),
-                                Toast.LENGTH_LONG
-                        ).show()
-                );
-            }
-
-        }).start();
+        showLocationResults(results, isStartingLocation, onLocationSelected);
     }
 
     private void showLocationResults(
             List<GeocodingResult> results,
             boolean isStartingLocation,
-            Runnable onLocationSelected) {
-
+            Runnable onLocationSelected
+    ) {
         String[] locationNames = new String[results.size()];
 
         for (int i = 0; i < results.size(); i++) {
@@ -747,36 +647,20 @@ public class MainActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setItems(locationNames, (dialog, which) -> {
-
                     GeocodingResult selected = results.get(which);
 
                     if (isStartingLocation) {
-
                         startLatitude = selected.latitude;
                         startLongitude = selected.longitude;
-
-                        setFieldText(
-                                etStartingLocation,
-                                selected.displayName
-                        );
-
+                        setFieldText(etStartingLocation, selected.displayName);
                     } else {
-
                         destinationLatitude = selected.latitude;
                         destinationLongitude = selected.longitude;
-
-                        setFieldText(
-                                etDestination,
-                                selected.displayName
-                        );
+                        setFieldText(etDestination, selected.displayName);
                     }
 
-                    Log.d(
-                            TAG,
-                            "Geocoded location: " + selected.displayName
-                                    + " | " + selected.latitude
-                                    + ", " + selected.longitude
-                    );
+                    Log.d(TAG, "Offline location selected: " + selected.displayName
+                            + " | " + selected.latitude + ", " + selected.longitude);
 
                     onLocationSelected.run();
                 })
@@ -785,10 +669,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void findRoutes() {
-
         if (startLatitude == null || startLongitude == null
-                || destinationLatitude == null
-                || destinationLongitude == null) {
+                || destinationLatitude == null || destinationLongitude == null) {
 
             Toast.makeText(
                     this,
@@ -818,45 +700,34 @@ public class MainActivity extends AppCompatActivity {
         ).show();
 
         new Thread(() -> {
-
             try {
+                RouteSearchRepository repository = new RouteSearchRepository(database);
 
-                RouteSearchRepository repository =
-                        new RouteSearchRepository(database);
-
-                List<RouteOption> routes =
-                        repository.findDirectRoutes(
-                                startLatitude,
-                                startLongitude,
-                                destinationLatitude,
-                                destinationLongitude,
-                                5
-                        );
+                List<RouteOption> routes = repository.findDirectRoutes(
+                        startLatitude,
+                        startLongitude,
+                        destinationLatitude,
+                        destinationLongitude,
+                        5
+                );
 
                 Log.d(TAG, "Route search completed.");
                 Log.d(TAG, "Routes found: " + routes.size());
 
                 runOnUiThread(() -> {
-
                     Intent intent = new Intent(
                             MainActivity.this,
                             RouteResultsActivity.class
                     );
 
-                    intent.putExtra(
-                            "ROUTE_OPTIONS",
-                            new ArrayList<>(routes)
-                    );
-
+                    intent.putExtra("ROUTE_OPTIONS", new ArrayList<>(routes));
                     startActivity(intent);
                 });
 
             } catch (Exception e) {
-
                 Log.e(TAG, "Route search failed", e);
 
                 runOnUiThread(() ->
-
                         Toast.makeText(
                                 MainActivity.this,
                                 "Route search failed: " + e.getMessage(),
@@ -864,27 +735,21 @@ public class MainActivity extends AppCompatActivity {
                         ).show()
                 );
             }
-
         }).start();
     }
 
     private void importRouteData() {
-
         importer.importRoutes(
                 this,
                 (success, message, routes, stops, routeStops) -> {
-
                     if (success) {
-
                         routesReady = true;
 
                         Log.d(TAG, message);
                         Log.d(TAG, "Routes: " + routes);
                         Log.d(TAG, "Stops: " + stops);
                         Log.d(TAG, "Connections: " + routeStops);
-
                     } else {
-
                         routesReady = false;
 
                         Log.e(TAG, "Import failed: " + message);
@@ -901,12 +766,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-
         cancelAutocomplete(true);
         cancelAutocomplete(false);
-
         handler.removeCallbacksAndMessages(null);
-
         super.onDestroy();
     }
 }

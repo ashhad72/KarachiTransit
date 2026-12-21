@@ -37,14 +37,27 @@ public class RouteResultsActivity extends AppCompatActivity {
         if (routes == null || routes.isEmpty()) {
 
             tvResultSummary.setText(
-                    "No direct bus routes were found for these locations."
+                    "No direct or connecting bus routes were found for these locations."
             );
 
             return;
         }
 
+        int directCount = 0;
+        int connectedCount = 0;
+
+        for (RouteOption route : routes) {
+            if (route.isConnected) {
+                connectedCount++;
+            } else {
+                directCount++;
+            }
+        }
+
         tvResultSummary.setText(
-                routes.size() + " direct route options found"
+                routes.size() + " journey options found\n"
+                        + directCount + " direct journeys · "
+                        + connectedCount + " connecting journeys"
         );
 
         for (int i = 0; i < routes.size(); i++) {
@@ -69,50 +82,129 @@ public class RouteResultsActivity extends AppCompatActivity {
         cardParams.bottomMargin = 18;
         card.setLayoutParams(cardParams);
 
-        String routeTitle = route.routeCode;
+        addText(
+                card,
+                "OPTION " + number,
+                12,
+                0xFF167D55,
+                true
+        );
 
-        if (routeTitle == null || routeTitle.trim().isEmpty()) {
-            routeTitle = route.routeName;
+        addText(
+                card,
+                route.isConnected
+                        ? "Connecting journey · 2 buses"
+                        : "Direct journey · 1 bus",
+                15,
+                route.isConnected ? 0xFFB36B00 : 0xFF167D55,
+                true
+        );
+
+        addText(
+                card,
+                "Journey details",
+                18,
+                0xFF202B25,
+                true
+        );
+
+        if (route.segments != null && !route.segments.isEmpty()) {
+
+            for (int i = 0; i < route.segments.size(); i++) {
+
+                RouteOption.RouteSegment segment = route.segments.get(i);
+
+                addText(
+                        card,
+                        "BUS " + (i + 1),
+                        13,
+                        0xFF167D55,
+                        true
+                );
+
+                String routeTitle = segment.routeCode;
+
+                if (routeTitle == null || routeTitle.trim().isEmpty()) {
+                    routeTitle = segment.routeName;
+                }
+
+                addText(
+                        card,
+                        routeTitle == null ? "Bus Route" : routeTitle,
+                        20,
+                        0xFF202B25,
+                        true
+                );
+
+                addText(
+                        card,
+                        segment.system == null ? "" : segment.system,
+                        13,
+                        0xFF68756D,
+                        false
+                );
+
+                addText(
+                        card,
+                        "BOARD AT\n" + segment.boardingStop,
+                        15,
+                        0xFF202B25,
+                        true
+                );
+
+                addText(
+                        card,
+                        "GET OFF AT\n" + segment.destinationStop,
+                        15,
+                        0xFF202B25,
+                        true
+                );
+
+                addText(
+                        card,
+                        "Bus distance: "
+                                + formatDistance(segment.busDistanceKm),
+                        14,
+                        0xFF68756D,
+                        false
+                );
+
+                if (i < route.segments.size() - 1) {
+
+                    addText(
+                            card,
+                            "↓ CHANGE BUS HERE ↓\n"
+                                    + route.transferStop,
+                            15,
+                            0xFFB36B00,
+                            true
+                    );
+                }
+            }
+
+        } else {
+
+            addText(
+                    card,
+                    "BOARD AT\n" + route.boardingStop,
+                    15,
+                    0xFF202B25,
+                    true
+            );
+
+            addText(
+                    card,
+                    "GET OFF AT\n" + route.destinationStop,
+                    15,
+                    0xFF202B25,
+                    true
+            );
         }
 
-        addText(card, "OPTION " + number, 12, 0xFF167D55, true);
-
         addText(
                 card,
-                routeTitle == null ? "Bus Route" : routeTitle,
-                21,
-                0xFF202B25,
-                true
-        );
-
-        addText(
-                card,
-                route.system == null ? "" : route.system,
-                13,
-                0xFF68756D,
-                false
-        );
-
-        addText(
-                card,
-                "BOARD AT\n" + route.boardingStop,
-                15,
-                0xFF202B25,
-                true
-        );
-
-        addText(
-                card,
-                "GET OFF AT\n" + route.destinationStop,
-                15,
-                0xFF202B25,
-                true
-        );
-
-        addText(
-                card,
-                "Walk to bus: " +
-                        formatDistance(route.walkingToBusKm),
+                "Walk to first bus: "
+                        + formatDistance(route.walkingToBusKm),
                 14,
                 0xFF68756D,
                 false
@@ -120,8 +212,8 @@ public class RouteResultsActivity extends AppCompatActivity {
 
         addText(
                 card,
-                "Bus journey: " +
-                        formatDistance(route.busDistanceKm),
+                "Walk after final bus: "
+                        + formatDistance(route.walkingFromBusKm),
                 14,
                 0xFF68756D,
                 false
@@ -129,8 +221,8 @@ public class RouteResultsActivity extends AppCompatActivity {
 
         addText(
                 card,
-                "Walk after bus: " +
-                        formatDistance(route.walkingFromBusKm),
+                "Total bus distance: "
+                        + formatDistance(route.busDistanceKm),
                 14,
                 0xFF68756D,
                 false
@@ -138,9 +230,9 @@ public class RouteResultsActivity extends AppCompatActivity {
 
         addText(
                 card,
-                "Total estimated distance: " +
-                        formatDistance(route.totalDistanceKm),
-                16,
+                "Total estimated distance: "
+                        + formatDistance(route.totalDistanceKm),
+                17,
                 0xFF167D55,
                 true
         );

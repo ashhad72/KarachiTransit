@@ -55,6 +55,8 @@ dependencies {
     // MapLibre
     implementation("org.maplibre.gl:android-sdk:13.7.1")
 
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
