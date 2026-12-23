@@ -108,11 +108,12 @@ public class RouteSearchRepository {
                 destinationLongitude
         );
 
-        Comparator<RouteOption> distanceComparator =
-                Comparator.comparingDouble(route -> route.totalDistanceKm);
+        // Use the same priorities when ranking individual candidates and
+        // when ordering the final list of journey options.
+        Comparator<RouteOption> journeyComparator = this::compareRouteOptions;
 
-        directResults.sort(distanceComparator);
-        connectedResults.sort(distanceComparator);
+        directResults.sort(journeyComparator);
+        connectedResults.sort(journeyComparator);
 
         List<RouteOption> results = new ArrayList<>();
 
@@ -127,7 +128,7 @@ public class RouteSearchRepository {
 
             results.addAll(connectedResults);
             results.addAll(directResults);
-            results.sort(distanceComparator);
+            results.sort(journeyComparator);
 
         } else {
 
@@ -602,29 +603,40 @@ public class RouteSearchRepository {
             RouteOption candidate,
             RouteOption existing) {
 
-        // First priority: shortest walk from the starting location.
+        return compareRouteOptions(candidate, existing) < 0;
+    }
+
+    private int compareRouteOptions(
+            RouteOption first,
+            RouteOption second) {
+
+        // First priority: shortest walk from the starting location
+        // to the boarding stop.
         int comparison = Double.compare(
-                candidate.walkingToBusKm,
-                existing.walkingToBusKm
+                first.walkingToBusKm,
+                second.walkingToBusKm
         );
 
         if (comparison != 0) {
-            return comparison < 0;
+            return comparison;
         }
 
-        // Second priority: shortest overall journey.
+        // Second priority: shortest walk from the final drop-off stop
+        // to the destination.
         comparison = Double.compare(
-                candidate.totalDistanceKm,
-                existing.totalDistanceKm
+                first.walkingFromBusKm,
+                second.walkingFromBusKm
         );
 
         if (comparison != 0) {
-            return comparison < 0;
+            return comparison;
         }
 
-        // Third priority: shortest walk after leaving the bus.
-        return candidate.walkingFromBusKm
-                < existing.walkingFromBusKm;
+        // Third priority: shortest total journey distance.
+        return Double.compare(
+                first.totalDistanceKm,
+                second.totalDistanceKm
+        );
     }
 
     private static class RouteDirection {

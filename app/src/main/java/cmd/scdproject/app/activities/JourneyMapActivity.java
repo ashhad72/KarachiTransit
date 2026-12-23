@@ -249,19 +249,45 @@ public class JourneyMapActivity extends AppCompatActivity {
 
                 for (RouteOption.RouteSegment segment : segments) {
 
-                    if (segment.busStops == null
-                            || segment.busStops.size() < 2) {
+                    // Use only the bus boarding and drop-off coordinates for
+                    // map geometry. Intermediate stops remain untouched in
+                    // RouteOption and are still used by journey calculations.
+                    if (!isValidCoordinate(
+                            segment.boardingLatitude,
+                            segment.boardingLongitude
+                    ) || !isValidCoordinate(
+                            segment.dropoffLatitude,
+                            segment.dropoffLongitude
+                    )) {
 
                         errors.add(
-                                "Missing stops for " + segment.routeCode
+                                "Invalid boarding/drop-off coordinates for "
+                                        + segment.routeCode
                         );
 
                         continue;
                     }
 
-                    busStopLists.add(
-                            new ArrayList<>(segment.busStops)
+                    ArrayList<RouteOption.CoordinatePoint> busEndpoints =
+                            new ArrayList<>();
+
+                    busEndpoints.add(
+                            new RouteOption.CoordinatePoint(
+                                    segment.boardingStop,
+                                    segment.boardingLatitude,
+                                    segment.boardingLongitude
+                            )
                     );
+
+                    busEndpoints.add(
+                            new RouteOption.CoordinatePoint(
+                                    segment.destinationStop,
+                                    segment.dropoffLatitude,
+                                    segment.dropoffLongitude
+                            )
+                    );
+
+                    busStopLists.add(busEndpoints);
 
                     busColors.add(
                             getRouteColor(
@@ -280,16 +306,42 @@ public class JourneyMapActivity extends AppCompatActivity {
 
                 // BACKWARD COMPATIBILITY FOR OLDER DIRECT ROUTES
 
-                if (routeOption.busStops != null
-                        && routeOption.busStops.size() >= 2) {
+                if (isValidCoordinate(
+                        routeOption.boardingLatitude,
+                        routeOption.boardingLongitude
+                ) && isValidCoordinate(
+                        routeOption.dropoffLatitude,
+                        routeOption.dropoffLongitude
+                )) {
 
-                    busStopLists.add(
-                            new ArrayList<>(routeOption.busStops)
+                    ArrayList<RouteOption.CoordinatePoint> busEndpoints =
+                            new ArrayList<>();
+
+                    busEndpoints.add(
+                            new RouteOption.CoordinatePoint(
+                                    routeOption.boardingStop,
+                                    routeOption.boardingLatitude,
+                                    routeOption.boardingLongitude
+                            )
                     );
+
+                    busEndpoints.add(
+                            new RouteOption.CoordinatePoint(
+                                    routeOption.destinationStop,
+                                    routeOption.dropoffLatitude,
+                                    routeOption.dropoffLongitude
+                            )
+                    );
+
+                    busStopLists.add(busEndpoints);
 
                     busColors.add(getRouteColor());
 
                     busRouteLabels.add(routeOption.routeCode);
+
+                } else {
+                    errors.add("Invalid boarding/drop-off coordinates for "
+                            + routeOption.routeCode);
                 }
             }
 
@@ -354,7 +406,7 @@ public class JourneyMapActivity extends AppCompatActivity {
 
                     android.util.Log.d(
                             TAG,
-                            "Total stops: " + busStops.size()
+                            "Bus geometry endpoints: " + busStops.size()
                     );
 
                     ArrayList<RouteOption.CoordinatePoint> geometry =
@@ -381,7 +433,8 @@ public class JourneyMapActivity extends AppCompatActivity {
                             e
                     );
 
-                    // FALLBACK: DRAW A LINE THROUGH THE BUS STOPS
+                    // FALLBACK: DRAW ONLY THE ENDPOINT-TO-ENDPOINT LINE.
+                    // Never fall back to the inaccurate intermediate stops.
 
                     busGeometries.add(
                             new ArrayList<>(busStops)
@@ -390,7 +443,7 @@ public class JourneyMapActivity extends AppCompatActivity {
                     errors.add(
                             "Road geometry unavailable for "
                                     + routeLabel
-                                    + "; showing stop-to-stop line"
+                                    + "; showing endpoint line"
                     );
                 }
             }
@@ -528,6 +581,17 @@ public class JourneyMapActivity extends AppCompatActivity {
                     Toast.LENGTH_LONG
             ).show();
         }
+    }
+
+    private boolean isValidCoordinate(double latitude, double longitude) {
+
+        return Double.isFinite(latitude)
+                && Double.isFinite(longitude)
+                && latitude >= -90.0
+                && latitude <= 90.0
+                && longitude >= -180.0
+                && longitude <= 180.0
+                && !(latitude == 0.0 && longitude == 0.0);
     }
 
     private void addLine(

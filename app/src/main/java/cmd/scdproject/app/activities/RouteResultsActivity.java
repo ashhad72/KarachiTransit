@@ -14,6 +14,7 @@ import cmd.scdproject.app.R;
 import cmd.scdproject.app.fare.FareCalculator;
 import cmd.scdproject.app.fare.FareLeg;
 import cmd.scdproject.app.fare.FareQuote;
+import cmd.scdproject.app.estimation.JourneyTimeEstimation;
 import cmd.scdproject.app.routing.RouteOption;
 
 import java.util.ArrayList;
@@ -103,6 +104,8 @@ public class RouteResultsActivity extends AppCompatActivity {
         );
 
         FareQuote fareQuote = FareCalculator.estimate(route);
+        JourneyTimeEstimation.Estimate timeEstimate =
+                JourneyTimeEstimation.estimate(route);
 
         if (route.segments != null && !route.segments.isEmpty()) {
 
@@ -160,6 +163,18 @@ public class RouteResultsActivity extends AppCompatActivity {
                         card,
                         "Bus distance: "
                                 + formatDistance(segment.busDistanceKm),
+                        14,
+                        0xFF68756D,
+                        false
+                );
+
+                addText(
+                        card,
+                        "Estimated bus travel time: "
+                                + formatMinutes(
+                                JourneyTimeEstimation
+                                        .estimateBusSegmentMinutes(segment)
+                        ),
                         14,
                         0xFF68756D,
                         false
@@ -271,6 +286,55 @@ public class RouteResultsActivity extends AppCompatActivity {
 
         addText(
                 card,
+                "ESTIMATED JOURNEY TIME",
+                13,
+                0xFF167D55,
+                true
+        );
+
+        addText(
+                card,
+                "Total time: " + formatMinutes(timeEstimate.totalMinutes),
+                20,
+                0xFF202B25,
+                true
+        );
+
+        addText(
+                card,
+                "Walking: "
+                        + formatMinutes(
+                        timeEstimate.walkingToMinutes
+                                + timeEstimate.walkingFromMinutes
+                )
+                        + " · Bus travel: "
+                        + formatMinutes(timeEstimate.busTravelMinutes),
+                14,
+                0xFF68756D,
+                false
+        );
+
+        addText(
+                card,
+                "Waiting: "
+                        + formatMinutes(timeEstimate.waitingMinutes)
+                        + " · Transfers: "
+                        + formatMinutes(timeEstimate.transferMinutes),
+                14,
+                0xFF68756D,
+                false
+        );
+
+        addText(
+                card,
+                "Approximate estimate; actual time depends on traffic and bus frequency.",
+                12,
+                0xFF87928B,
+                false
+        );
+
+        addText(
+                card,
                 fareQuote.isConnectingJourney()
                         ? "Estimated total fare: Rs "
                         + fareQuote.fareRupees
@@ -354,6 +418,22 @@ public class RouteResultsActivity extends AppCompatActivity {
         textView.setPadding(0, 5, 0, 8);
 
         parent.addView(textView);
+    }
+
+    private String formatMinutes(int minutes) {
+
+        if (minutes < 60) {
+            return minutes + " min";
+        }
+
+        int hours = minutes / 60;
+        int remainingMinutes = minutes % 60;
+
+        if (remainingMinutes == 0) {
+            return hours + " hr";
+        }
+
+        return hours + " hr " + remainingMinutes + " min";
     }
 
     private String formatDistance(double distance) {
