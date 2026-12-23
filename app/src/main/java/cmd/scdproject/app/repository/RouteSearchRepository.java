@@ -602,16 +602,8 @@ public class RouteSearchRepository {
             RouteOption candidate,
             RouteOption existing) {
 
+        // First priority: shortest walk from the starting location.
         int comparison = Double.compare(
-                candidate.totalDistanceKm,
-                existing.totalDistanceKm
-        );
-
-        if (comparison != 0) {
-            return comparison < 0;
-        }
-
-        comparison = Double.compare(
                 candidate.walkingToBusKm,
                 existing.walkingToBusKm
         );
@@ -620,6 +612,17 @@ public class RouteSearchRepository {
             return comparison < 0;
         }
 
+        // Second priority: shortest overall journey.
+        comparison = Double.compare(
+                candidate.totalDistanceKm,
+                existing.totalDistanceKm
+        );
+
+        if (comparison != 0) {
+            return comparison < 0;
+        }
+
+        // Third priority: shortest walk after leaving the bus.
         return candidate.walkingFromBusKm
                 < existing.walkingFromBusKm;
     }

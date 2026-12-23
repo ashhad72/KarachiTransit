@@ -23,6 +23,8 @@ import org.maplibre.android.style.layers.SymbolLayer;
 import org.maplibre.android.style.sources.GeoJsonSource;
 
 import cmd.scdproject.app.R;
+import cmd.scdproject.app.fare.FareCalculator;
+import cmd.scdproject.app.fare.FareQuote;
 import cmd.scdproject.app.routing.RouteOption;
 import cmd.scdproject.app.routing.ValhallaRoutingService;
 import cmd.scdproject.app.routing.OSRMRoutingService;
@@ -139,6 +141,8 @@ public class JourneyMapActivity extends AppCompatActivity {
 
     private void setupJourneyInformation() {
 
+        FareQuote fareQuote = FareCalculator.estimate(routeOption);
+
         if (routeOption.isConnected
                 && routeOption.segments != null
                 && routeOption.segments.size() > 1) {
@@ -174,6 +178,7 @@ public class JourneyMapActivity extends AppCompatActivity {
                             routeOption.walkingFromBusKm,
                             routeOption.totalDistanceKm
                     )
+                            + formatFareDetails(fareQuote)
             );
 
         } else {
@@ -194,8 +199,31 @@ public class JourneyMapActivity extends AppCompatActivity {
                             routeOption.busDistanceKm,
                             routeOption.walkingFromBusKm
                     )
+                            + formatFareDetails(fareQuote)
             );
         }
+    }
+
+    private String formatFareDetails(FareQuote fareQuote) {
+
+        if (!fareQuote.isConnectingJourney()) {
+            return "\nEstimated fare: Rs " + fareQuote.fareRupees
+                    + " (" + fareQuote.category.getDisplayName()
+                    + " - " + fareQuote.ruleDescription + ")";
+        }
+
+        StringBuilder details = new StringBuilder();
+        details.append("\nEstimated total fare: Rs ")
+                .append(fareQuote.fareRupees)
+                .append(" (")
+                .append(fareQuote.legs.size())
+                .append(" buses, paid per bus)");
+
+        for (String legDescription : fareQuote.getLegDescriptions()) {
+            details.append("\n").append(legDescription);
+        }
+
+        return details.toString();
     }
 
     private void loadJourneyGeometry() {

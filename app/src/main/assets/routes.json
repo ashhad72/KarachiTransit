@@ -3936,11 +3936,11 @@
     "repositoryStatus": "operational",
     "listedStopCount": 24,
     "extractedStopCount": 24,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       2
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -3959,8 +3959,8 @@
       {
         "sequence": 3,
         "name": "Social Security Hospital",
-        "latitude": 24.8445,
-        "longitude": 67.213,
+        "latitude": 24.842285,
+        "longitude": 67.218639,
         "coordinateStatus": "ESTIMATED"
       },
       {
@@ -3987,8 +3987,8 @@
       {
         "sequence": 7,
         "name": "Malir 15",
-        "latitude": 24.891308,
-        "longitude": 67.198219,
+        "latitude": 24.879024,
+        "longitude": 67.188264,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4001,15 +4001,15 @@
       {
         "sequence": 9,
         "name": "Malir Halt",
-        "latitude": 24.884732,
-        "longitude": 67.175308,
+        "latitude": 24.884427,
+        "longitude": 67.174553,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 10,
         "name": "Airport",
-        "latitude": 24.886503,
-        "longitude": 67.144077,
+        "latitude": 24.886118,
+        "longitude": 67.144085,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4036,8 +4036,8 @@
       {
         "sequence": 14,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4050,8 +4050,8 @@
       {
         "sequence": 16,
         "name": "Johar Mor",
-        "latitude": 24.910077,
-        "longitude": 67.114401,
+        "latitude": 24.904667,
+        "longitude": 67.113586,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4071,29 +4071,29 @@
       {
         "sequence": 19,
         "name": "Gulshan Chorangi",
-        "latitude": 24.924613,
-        "longitude": 67.091285,
+        "latitude": 24.924388,
+        "longitude": 67.091563,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 20,
         "name": "Fazal Mill / Lucky One",
-        "latitude": 24.84714,
-        "longitude": 67.171371,
-        "coordinateStatus": "ALIAS_FROM_PDF"
+        "latitude": 24.93789,
+        "longitude": 67.08546,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 21,
         "name": "Sohrab Goth",
-        "latitude": 24.943684,
-        "longitude": 67.084346,
+        "latitude": 24.945051,
+        "longitude": 67.085713,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 22,
         "name": "Al-Asif Square",
-        "latitude": 24.951021,
-        "longitude": 67.091568,
+        "latitude": 24.948826,
+        "longitude": 67.090951,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4106,8 +4106,8 @@
       {
         "sequence": 24,
         "name": "New Sabzi Mandi",
-        "latitude": 24.993896,
-        "longitude": 67.156361,
+        "latitude": 24.993403,
+        "longitude": 67.154325,
         "coordinateStatus": "AVAILABLE"
       }
     ]
@@ -4122,32 +4122,32 @@
     "repositoryStatus": "operational",
     "listedStopCount": 34,
     "extractedStopCount": 34,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       2,
       3
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "Qayoomabad",
-        "latitude": 24.829302,
-        "longitude": 67.080917,
+        "latitude": 24.829419,
+        "longitude": 67.080768,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 2,
-        "name": "Bilal Chorangi",
-        "latitude": 24.843127,
-        "longitude": 67.14166,
+        "name": "Chamra Chorangi",
+        "latitude": 24.838803,
+        "longitude": 67.120853,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 3,
-        "name": "Chamra Chorangi",
-        "latitude": 24.838803,
-        "longitude": 67.120853,
+        "name": "Bilal Chorangi",
+        "latitude": 24.843127,
+        "longitude": 67.14166,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4188,8 +4188,8 @@
       {
         "sequence": 9,
         "name": "Malir 15",
-        "latitude": 24.891308,
-        "longitude": 67.198219,
+        "latitude": 24.879024,
+        "longitude": 67.188264,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4202,15 +4202,15 @@
       {
         "sequence": 11,
         "name": "Malir Halt",
-        "latitude": 24.884732,
-        "longitude": 67.175308,
+        "latitude": 24.884427,
+        "longitude": 67.174553,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 12,
         "name": "Airport",
-        "latitude": 24.886503,
-        "longitude": 67.144077,
+        "latitude": 24.886118,
+        "longitude": 67.144085,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4237,22 +4237,22 @@
       {
         "sequence": 16,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 17,
         "name": "Karsaz",
-        "latitude": 24.872488,
-        "longitude": 67.09162,
+        "latitude": 24.87616,
+        "longitude": 67.10106,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 18,
         "name": "National Stadium",
-        "latitude": 24.894646,
-        "longitude": 67.081609,
+        "latitude": 24.892804,
+        "longitude": 67.082938,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4272,15 +4272,15 @@
       {
         "sequence": 21,
         "name": "Liaquatabad 10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 22,
         "name": "No. 4",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4300,8 +4300,8 @@
       {
         "sequence": 25,
         "name": "Habib Bank",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
+        "latitude": 24.912,
+        "longitude": 67.005,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4321,22 +4321,22 @@
       {
         "sequence": 28,
         "name": "College Mor",
-        "latitude": 24.918,
-        "longitude": 66.988,
+        "latitude": 24.905586,
+        "longitude": 66.990191,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 29,
         "name": "Labour Square",
-        "latitude": 24.838444,
-        "longitude": 67.148503,
+        "latitude": 24.904342,
+        "longitude": 66.983509,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 30,
         "name": "Rasheedabad",
-        "latitude": 24.98344,
-        "longitude": 67.047218,
+        "latitude": 24.90461,
+        "longitude": 66.97184,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4379,12 +4379,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 28,
     "extractedStopCount": 28,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       3,
       4
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -4417,8 +4417,8 @@
       {
         "sequence": 5,
         "name": "Malir 15",
-        "latitude": 24.891308,
-        "longitude": 67.198219,
+        "latitude": 24.879024,
+        "longitude": 67.188264,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4431,15 +4431,15 @@
       {
         "sequence": 7,
         "name": "Malir Halt",
-        "latitude": 24.884732,
-        "longitude": 67.175308,
+        "latitude": 24.884427,
+        "longitude": 67.174553,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "Airport",
-        "latitude": 24.886503,
-        "longitude": 67.144077,
+        "latitude": 24.886118,
+        "longitude": 67.144085,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4466,22 +4466,22 @@
       {
         "sequence": 12,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Karsaz",
-        "latitude": 24.872488,
-        "longitude": 67.09162,
+        "latitude": 24.87616,
+        "longitude": 67.10106,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "National Stadium",
-        "latitude": 24.894646,
-        "longitude": 67.081609,
+        "latitude": 24.892804,
+        "longitude": 67.082938,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4494,15 +4494,15 @@
       {
         "sequence": 16,
         "name": "Liaquatabad 10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 17,
         "name": "No. 4",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4522,50 +4522,50 @@
       {
         "sequence": 20,
         "name": "Habib Bank",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
+        "latitude": 24.912,
+        "longitude": 67.005,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 21,
         "name": "Habib Chorangi",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
-        "coordinateStatus": "ALIAS_FROM_PDF"
+        "latitude": 24.912,
+        "longitude": 67.005,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 22,
         "name": "Frontier Mor",
-        "latitude": 24.926,
-        "longitude": 67.002,
+        "latitude": 24.915,
+        "longitude": 66.9975,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 23,
         "name": "Metroville",
-        "latitude": 24.918,
-        "longitude": 66.99,
+        "latitude": 24.9225,
+        "longitude": 66.99775,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 24,
         "name": "Frontier Colony",
-        "latitude": 24.93,
-        "longitude": 66.998,
+        "latitude": 24.923224,
+        "longitude": 66.988541,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 25,
         "name": "Mominabad",
-        "latitude": 24.903841,
-        "longitude": 67.220718,
+        "latitude": 24.923948,
+        "longitude": 66.979332,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 26,
         "name": "Abidabad",
-        "latitude": 24.912,
-        "longitude": 66.972,
+        "latitude": 24.936048,
+        "longitude": 66.963028,
         "coordinateStatus": "ESTIMATED"
       },
       {
@@ -4578,9 +4578,9 @@
       {
         "sequence": 28,
         "name": "Baldia",
-        "latitude": 24.922,
-        "longitude": 66.966,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.905843,
+        "longitude": 66.962194,
+        "coordinateStatus": "AVAILABLE"
       }
     ]
   },
@@ -4594,18 +4594,18 @@
     "repositoryStatus": "operational",
     "listedStopCount": 29,
     "extractedStopCount": 29,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       4,
       5
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "Ahsanabad",
-        "latitude": 24.997737,
-        "longitude": 67.114495,
+        "latitude": 25.001066,
+        "longitude": 67.112643,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4618,9 +4618,9 @@
       {
         "sequence": 3,
         "name": "5 Number Stop",
-        "latitude": 24.976,
-        "longitude": 67.069,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.97254,
+        "longitude": 67.06695,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 4,
@@ -4632,8 +4632,8 @@
       {
         "sequence": 5,
         "name": "Shafiq Mor",
-        "latitude": 24.856447,
-        "longitude": 67.000172,
+        "latitude": 24.957265,
+        "longitude": 67.076203,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4646,29 +4646,29 @@
       {
         "sequence": 7,
         "name": "Sohrab Goth",
-        "latitude": 24.943684,
-        "longitude": 67.084346,
+        "latitude": 24.945051,
+        "longitude": 67.085713,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "Ancholi",
-        "latitude": 24.936,
-        "longitude": 67.069,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.944775,
+        "longitude": 67.079533,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 9,
         "name": "Water Pump",
-        "latitude": 24.874899,
-        "longitude": 67.1673,
+        "latitude": 24.936888,
+        "longitude": 67.075982,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 10,
         "name": "Ayesha Manzil",
-        "latitude": 24.855799,
-        "longitude": 67.015414,
+        "latitude": 24.927679,
+        "longitude": 67.064016,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4681,8 +4681,8 @@
       {
         "sequence": 12,
         "name": "Liaquatabad 10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4695,29 +4695,29 @@
       {
         "sequence": 14,
         "name": "Teen Hatti",
-        "latitude": 24.893768,
-        "longitude": 67.043705,
+        "latitude": 24.892254,
+        "longitude": 67.043495,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 15,
         "name": "Jahangir Road",
-        "latitude": 24.930094,
-        "longitude": 67.042784,
+        "latitude": 24.888177,
+        "longitude": 67.038606,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 16,
         "name": "Guru Mandar",
-        "latitude": 24.881404,
-        "longitude": 67.039253,
+        "latitude": 24.88136,
+        "longitude": 67.038008,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 17,
         "name": "Numaish",
-        "latitude": 24.873363,
-        "longitude": 67.035994,
+        "latitude": 24.873017,
+        "longitude": 67.036194,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4751,22 +4751,22 @@
       {
         "sequence": 22,
         "name": "Light House",
-        "latitude": 24.8549,
-        "longitude": 67.010664,
+        "latitude": 24.854438,
+        "longitude": 67.007072,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 23,
         "name": "City Court",
-        "latitude": 24.855839,
-        "longitude": 67.005472,
+        "latitude": 24.85593,
+        "longitude": 67.005774,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 24,
         "name": "Bolton Market",
-        "latitude": 24.852078,
-        "longitude": 67.001736,
+        "latitude": 24.85074,
+        "longitude": 67.000143,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4779,8 +4779,8 @@
       {
         "sequence": 26,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4793,15 +4793,15 @@
       {
         "sequence": 28,
         "name": "Jackson Market",
-        "latitude": 24.815,
-        "longitude": 66.978,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.823979,
+        "longitude": 66.978456,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 29,
         "name": "Keamari",
-        "latitude": 24.800239,
-        "longitude": 66.971685,
+        "latitude": 24.821889,
+        "longitude": 66.984053,
         "coordinateStatus": "AVAILABLE"
       }
     ]
@@ -4816,11 +4816,11 @@
     "repositoryStatus": "operational",
     "listedStopCount": 23,
     "extractedStopCount": 23,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       5
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -4853,8 +4853,8 @@
       {
         "sequence": 5,
         "name": "Baradari",
-        "latitude": 24.905959,
-        "longitude": 67.111676,
+        "latitude": 24.9745,
+        "longitude": 67.0575,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4867,8 +4867,8 @@
       {
         "sequence": 7,
         "name": "UP Mor",
-        "latitude": 24.972761,
-        "longitude": 67.066711,
+        "latitude": 24.972253,
+        "longitude": 67.066678,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4881,8 +4881,8 @@
       {
         "sequence": 9,
         "name": "Sohrab Goth",
-        "latitude": 24.943684,
-        "longitude": 67.084346,
+        "latitude": 24.945051,
+        "longitude": 67.085713,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4902,15 +4902,15 @@
       {
         "sequence": 12,
         "name": "Millennium Mall",
-        "latitude": 24.901245,
-        "longitude": 67.115741,
+        "latitude": 24.900609,
+        "longitude": 67.115707,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4930,15 +4930,15 @@
       {
         "sequence": 16,
         "name": "Airport",
-        "latitude": 24.886503,
-        "longitude": 67.144077,
+        "latitude": 24.886118,
+        "longitude": 67.144085,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 17,
         "name": "Malir Halt",
-        "latitude": 24.884732,
-        "longitude": 67.175308,
+        "latitude": 24.884427,
+        "longitude": 67.174553,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -4995,12 +4995,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 31,
     "extractedStopCount": 31,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       5,
       6
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -5040,8 +5040,8 @@
       {
         "sequence": 6,
         "name": "Baradari",
-        "latitude": 24.905959,
-        "longitude": 67.111676,
+        "latitude": 24.9745,
+        "longitude": 67.0575,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5068,8 +5068,8 @@
       {
         "sequence": 10,
         "name": "Qalandria Chowk",
-        "latitude": 24.959657,
-        "longitude": 67.049989,
+        "latitude": 24.959539,
+        "longitude": 67.050025,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5089,15 +5089,15 @@
       {
         "sequence": 13,
         "name": "Abdullah College",
-        "latitude": 24.856743,
-        "longitude": 66.991669,
+        "latitude": 24.928699,
+        "longitude": 67.025396,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "Board Office",
-        "latitude": 24.853884,
-        "longitude": 67.024273,
+        "latitude": 24.92662,
+        "longitude": 67.033248,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5117,8 +5117,8 @@
       {
         "sequence": 17,
         "name": "Liaquatabad 4,10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5159,29 +5159,29 @@
       {
         "sequence": 23,
         "name": "Allah Waali Chorangi",
-        "latitude": 24.922077,
-        "longitude": 67.063911,
+        "latitude": 24.878,
+        "longitude": 67.056,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 24,
         "name": "Nursery",
-        "latitude": 24.916387,
-        "longitude": 67.122426,
+        "latitude": 24.860189,
+        "longitude": 67.062246,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 25,
         "name": "Gora Qabristan",
-        "latitude": 24.854723,
-        "longitude": 67.050545,
+        "latitude": 24.855567,
+        "longitude": 67.049874,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 26,
         "name": "Kala Pul",
-        "latitude": 24.848059,
-        "longitude": 67.048538,
+        "latitude": 24.850382,
+        "longitude": 67.053626,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5194,15 +5194,15 @@
       {
         "sequence": 28,
         "name": "Akhtar Colony",
-        "latitude": 24.834048,
-        "longitude": 67.074277,
+        "latitude": 24.834537,
+        "longitude": 67.07255,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 29,
         "name": "Qayoomabad",
-        "latitude": 24.829302,
-        "longitude": 67.080917,
+        "latitude": 24.829419,
+        "longitude": 67.080768,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5231,12 +5231,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 25,
     "extractedStopCount": 25,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       6,
       7
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -5248,15 +5248,15 @@
       {
         "sequence": 2,
         "name": "Sindhi Hotel",
-        "latitude": 24.904524,
-        "longitude": 67.096334,
+        "latitude": 24.98,
+        "longitude": 67.074,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 3,
         "name": "5 Number",
-        "latitude": 24.972536,
-        "longitude": 67.066952,
+        "latitude": 24.97254,
+        "longitude": 67.06695,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5283,15 +5283,15 @@
       {
         "sequence": 7,
         "name": "Bismillah Hotel",
-        "latitude": 24.814336,
-        "longitude": 67.036568,
+        "latitude": 24.9705,
+        "longitude": 67.07,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "UP Mor",
-        "latitude": 24.972761,
-        "longitude": 67.066711,
+        "latitude": 24.972253,
+        "longitude": 67.066678,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5304,8 +5304,8 @@
       {
         "sequence": 10,
         "name": "Sakhi Hasan",
-        "latitude": 24.95578,
-        "longitude": 67.054759,
+        "latitude": 24.954877,
+        "longitude": 67.058054,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5318,29 +5318,29 @@
       {
         "sequence": 12,
         "name": "Board Office",
-        "latitude": 24.853884,
-        "longitude": 67.024273,
+        "latitude": 24.92662,
+        "longitude": 67.033248,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Abdullah College",
-        "latitude": 24.856743,
-        "longitude": 66.991669,
+        "latitude": 24.928699,
+        "longitude": 67.025396,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "Banaras",
-        "latitude": 24.932502,
-        "longitude": 67.015388,
+        "latitude": 24.9325,
+        "longitude": 67.01539,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 15,
         "name": "Metro",
-        "latitude": 24.935848,
-        "longitude": 67.009426,
+        "latitude": 24.93585,
+        "longitude": 67.00943,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5367,8 +5367,8 @@
       {
         "sequence": 19,
         "name": "Islam Chowk",
-        "latitude": 24.955288,
-        "longitude": 66.990092,
+        "latitude": 24.95529,
+        "longitude": 66.99009,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5395,15 +5395,15 @@
       {
         "sequence": 23,
         "name": "Khyber Chowk",
-        "latitude": 24.961,
-        "longitude": 66.962,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.96535,
+        "longitude": 66.959494,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 24,
         "name": "Qabail Chowk",
-        "latitude": 24.963,
-        "longitude": 66.964,
+        "latitude": 24.96535,
+        "longitude": 66.959494,
         "coordinateStatus": "ESTIMATED"
       },
       {
@@ -5423,171 +5423,178 @@
     "mode": "bus",
     "womenOnly": false,
     "repositoryStatus": "operational",
-    "listedStopCount": 23,
-    "extractedStopCount": 23,
-    "stopConfidence": null,
+    "listedStopCount": 24,
+    "extractedStopCount": 24,
+    "stopConfidence": "low",
     "sourcePages": [
       7,
       8
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
+        "name": "Gulshan-e-Maymar",
+        "latitude": 25.022141,
+        "longitude": 67.132004,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 2,
         "name": "Abdullah Gabol Goth",
         "latitude": 24.996,
         "longitude": 67.148,
         "coordinateStatus": "ESTIMATED"
       },
       {
-        "sequence": 2,
+        "sequence": 3,
         "name": "New Sabzi Mandi",
-        "latitude": 24.993896,
-        "longitude": 67.156361,
+        "latitude": 24.993403,
+        "longitude": 67.154325,
         "coordinateStatus": "AVAILABLE"
       },
       {
-        "sequence": 3,
+        "sequence": 4,
         "name": "Punjab Adda",
         "latitude": 24.96,
         "longitude": 67.105,
         "coordinateStatus": "ESTIMATED"
       },
       {
-        "sequence": 4,
-        "name": "Al-Asif Square",
-        "latitude": 24.951021,
-        "longitude": 67.091568,
-        "coordinateStatus": "AVAILABLE"
-      },
-      {
         "sequence": 5,
-        "name": "Sohrab Goth",
-        "latitude": 24.943684,
-        "longitude": 67.084346,
+        "name": "Al-Asif Square",
+        "latitude": 24.948826,
+        "longitude": 67.090951,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 6,
-        "name": "Water Pump",
-        "latitude": 24.874899,
-        "longitude": 67.1673,
+        "name": "Sohrab Goth",
+        "latitude": 24.945051,
+        "longitude": 67.085713,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 7,
-        "name": "Ayesha Manzil",
-        "latitude": 24.855799,
-        "longitude": 67.015414,
+        "name": "Water Pump",
+        "latitude": 24.936888,
+        "longitude": 67.075982,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
+        "name": "Ayesha Manzil",
+        "latitude": 24.927679,
+        "longitude": 67.064016,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 9,
         "name": "Karimabad",
         "latitude": 24.919553,
         "longitude": 67.055681,
         "coordinateStatus": "AVAILABLE"
       },
       {
-        "sequence": 9,
-        "name": "Liaquatabad 10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
-        "coordinateStatus": "AVAILABLE"
-      },
-      {
         "sequence": 10,
-        "name": "No. 4",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "name": "Liaquatabad 10",
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 11,
+        "name": "No. 4",
+        "latitude": 24.904136,
+        "longitude": 67.053271,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 12,
         "name": "Petrol Pump",
         "latitude": 24.910498,
         "longitude": 67.031778,
         "coordinateStatus": "AVAILABLE"
       },
       {
-        "sequence": 12,
+        "sequence": 13,
         "name": "Nazimabad 2",
         "latitude": 24.916181,
         "longitude": 67.034588,
         "coordinateStatus": "AVAILABLE"
       },
       {
-        "sequence": 13,
+        "sequence": 14,
         "name": "Habib Bank",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
+        "latitude": 24.912,
+        "longitude": 67.005,
         "coordinateStatus": "AVAILABLE"
       },
       {
-        "sequence": 14,
+        "sequence": 15,
         "name": "Valika",
         "latitude": 24.927223,
         "longitude": 67.015567,
         "coordinateStatus": "AVAILABLE"
       },
       {
-        "sequence": 15,
+        "sequence": 16,
         "name": "SITE Thana",
         "latitude": 24.90683,
         "longitude": 66.996873,
-        "coordinateStatus": "ALIAS_FROM_PDF"
-      },
-      {
-        "sequence": 16,
-        "name": "Labour Square",
-        "latitude": 24.838444,
-        "longitude": 67.148503,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 17,
-        "name": "Rasheedabad",
-        "latitude": 24.98344,
-        "longitude": 67.047218,
+        "name": "Labour Square",
+        "latitude": 24.904342,
+        "longitude": 66.983509,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 18,
+        "name": "Rasheedabad",
+        "latitude": 24.90461,
+        "longitude": 66.97184,
+        "coordinateStatus": "AVAILABLE"
+      },
+      {
+        "sequence": 19,
         "name": "Muhajir Camp 7",
         "latitude": 24.915,
         "longitude": 66.96,
         "coordinateStatus": "ESTIMATED"
       },
       {
-        "sequence": 19,
+        "sequence": 20,
         "name": "19/D",
-        "latitude": 24.948,
-        "longitude": 66.968,
+        "latitude": 24.9215,
+        "longitude": 66.956,
         "coordinateStatus": "ESTIMATED"
       },
       {
-        "sequence": 20,
+        "sequence": 21,
         "name": "Roobi Cinema",
         "latitude": 24.928,
         "longitude": 66.952,
         "coordinateStatus": "ESTIMATED"
       },
       {
-        "sequence": 21,
+        "sequence": 22,
         "name": "Mwach Goth",
         "latitude": 24.94,
         "longitude": 66.942,
         "coordinateStatus": "ESTIMATED"
       },
       {
-        "sequence": 22,
+        "sequence": 23,
         "name": "Naval Colony",
-        "latitude": 24.942165,
-        "longitude": 66.934826,
+        "latitude": 24.944208,
+        "longitude": 66.93383,
         "coordinateStatus": "AVAILABLE"
       },
       {
-        "sequence": 23,
+        "sequence": 24,
         "name": "Yousaf Goth",
         "latitude": 24.968,
         "longitude": 66.935,
@@ -5605,17 +5612,17 @@
     "repositoryStatus": "operational",
     "listedStopCount": 26,
     "extractedStopCount": 26,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       8
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "New Sabzi Mandi",
-        "latitude": 24.993896,
-        "longitude": 67.156361,
+        "latitude": 24.993403,
+        "longitude": 67.154325,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5649,8 +5656,8 @@
       {
         "sequence": 6,
         "name": "Gulshan Chorangi",
-        "latitude": 24.924613,
-        "longitude": 67.091285,
+        "latitude": 24.924388,
+        "longitude": 67.091563,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5677,8 +5684,8 @@
       {
         "sequence": 10,
         "name": "Essa Nagri",
-        "latitude": 24.890809,
-        "longitude": 67.060843,
+        "latitude": 24.90253,
+        "longitude": 67.066384,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5691,15 +5698,15 @@
       {
         "sequence": 12,
         "name": "Liaquatabad 10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "No. 4",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5719,8 +5726,8 @@
       {
         "sequence": 16,
         "name": "Habib Bank",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
+        "latitude": 24.912,
+        "longitude": 67.005,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5733,16 +5740,16 @@
       {
         "sequence": 18,
         "name": "Sher Shah",
-        "latitude": 24.884004,
-        "longitude": 66.993004,
+        "latitude": 24.889438,
+        "longitude": 66.983087,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 19,
         "name": "Gulbai Chowk",
-        "latitude": 24.882676,
-        "longitude": 67.031075,
-        "coordinateStatus": "ALIAS_FROM_PDF"
+        "latitude": 24.876587,
+        "longitude": 66.969813,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 20,
@@ -5754,8 +5761,8 @@
       {
         "sequence": 21,
         "name": "Agrah Taj",
-        "latitude": 24.87142,
-        "longitude": 66.982611,
+        "latitude": 24.876354,
+        "longitude": 66.988103,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5775,8 +5782,8 @@
       {
         "sequence": 24,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5789,8 +5796,8 @@
       {
         "sequence": 26,
         "name": "Dockyard",
-        "latitude": 24.832801,
-        "longitude": 66.971794,
+        "latitude": 24.833299,
+        "longitude": 66.971925,
         "coordinateStatus": "AVAILABLE"
       }
     ]
@@ -5805,12 +5812,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 30,
     "extractedStopCount": 30,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       8,
       9
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -5885,8 +5892,8 @@
       {
         "sequence": 11,
         "name": "New Town",
-        "latitude": 24.883963,
-        "longitude": 67.055433,
+        "latitude": 24.889467,
+        "longitude": 67.060792,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5906,22 +5913,22 @@
       {
         "sequence": 14,
         "name": "Guru Mandar",
-        "latitude": 24.881404,
-        "longitude": 67.039253,
+        "latitude": 24.88136,
+        "longitude": 67.038008,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 15,
         "name": "Numaish",
-        "latitude": 24.873363,
-        "longitude": 67.035994,
+        "latitude": 24.873017,
+        "longitude": 67.036194,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 16,
         "name": "Taj Complex",
-        "latitude": 24.868315,
-        "longitude": 67.030696,
+        "latitude": 24.868511,
+        "longitude": 67.031199,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5948,36 +5955,36 @@
       {
         "sequence": 20,
         "name": "Civil Hospital",
-        "latitude": 24.858516,
-        "longitude": 67.010576,
+        "latitude": 24.859315,
+        "longitude": 67.010401,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 21,
         "name": "Light House",
-        "latitude": 24.8549,
-        "longitude": 67.010664,
+        "latitude": 24.854438,
+        "longitude": 67.007072,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 22,
         "name": "City Court",
-        "latitude": 24.855839,
-        "longitude": 67.005472,
+        "latitude": 24.85593,
+        "longitude": 67.005774,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 23,
         "name": "Bolton Market",
-        "latitude": 24.852078,
-        "longitude": 67.001736,
+        "latitude": 24.85074,
+        "longitude": 67.000143,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 24,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -5990,8 +5997,8 @@
       {
         "sequence": 26,
         "name": "Agrah Taj",
-        "latitude": 24.87142,
-        "longitude": 66.982611,
+        "latitude": 24.876354,
+        "longitude": 66.988103,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6004,15 +6011,15 @@
       {
         "sequence": 28,
         "name": "Gulbai",
-        "latitude": 24.882676,
-        "longitude": 67.031075,
+        "latitude": 24.876587,
+        "longitude": 66.969813,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 29,
         "name": "Sher Shah",
-        "latitude": 24.884004,
-        "longitude": 66.993004,
+        "latitude": 24.889438,
+        "longitude": 66.983087,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6034,12 +6041,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 21,
     "extractedStopCount": 21,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       9,
       10
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -6058,8 +6065,8 @@
       {
         "sequence": 3,
         "name": "Saeedabad",
-        "latitude": 24.879299,
-        "longitude": 66.999896,
+        "latitude": 24.923672,
+        "longitude": 66.945714,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6093,15 +6100,15 @@
       {
         "sequence": 8,
         "name": "Abdullah College",
-        "latitude": 24.856743,
-        "longitude": 66.991669,
+        "latitude": 24.928699,
+        "longitude": 67.025396,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 9,
         "name": "Board Office",
-        "latitude": 24.853884,
-        "longitude": 67.024273,
+        "latitude": 24.92662,
+        "longitude": 67.033248,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6114,8 +6121,8 @@
       {
         "sequence": 11,
         "name": "Sakhi Hasan",
-        "latitude": 24.95578,
-        "longitude": 67.054759,
+        "latitude": 24.954877,
+        "longitude": 67.058054,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6128,22 +6135,22 @@
       {
         "sequence": 13,
         "name": "Shafiq Mor",
-        "latitude": 24.856447,
-        "longitude": 67.000172,
+        "latitude": 24.957265,
+        "longitude": 67.076203,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "Sohrab Goth",
-        "latitude": 24.943684,
-        "longitude": 67.084346,
+        "latitude": 24.945051,
+        "longitude": 67.085713,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 15,
         "name": "Al-Asif Square",
-        "latitude": 24.951021,
-        "longitude": 67.091568,
+        "latitude": 24.948826,
+        "longitude": 67.090951,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6200,17 +6207,17 @@
     "repositoryStatus": "operational",
     "listedStopCount": 25,
     "extractedStopCount": 25,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       10
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "Gulshan Ghazi",
-        "latitude": 24.903841,
-        "longitude": 67.220718,
+        "latitude": 24.923948,
+        "longitude": 66.979332,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6230,15 +6237,15 @@
       {
         "sequence": 4,
         "name": "Sher Shah",
-        "latitude": 24.884004,
-        "longitude": 66.993004,
+        "latitude": 24.889438,
+        "longitude": 66.983087,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 5,
         "name": "Gulbai",
-        "latitude": 24.882676,
-        "longitude": 67.031075,
+        "latitude": 24.876587,
+        "longitude": 66.969813,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6251,15 +6258,15 @@
       {
         "sequence": 7,
         "name": "Agrah Taj",
-        "latitude": 24.87142,
-        "longitude": 66.982611,
+        "latitude": 24.876354,
+        "longitude": 66.988103,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6279,8 +6286,8 @@
       {
         "sequence": 11,
         "name": "Numaish",
-        "latitude": 24.873363,
-        "longitude": 67.035994,
+        "latitude": 24.873017,
+        "longitude": 67.036194,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6314,8 +6321,8 @@
       {
         "sequence": 16,
         "name": "New Town",
-        "latitude": 24.883963,
-        "longitude": 67.055433,
+        "latitude": 24.889467,
+        "longitude": 67.060792,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6393,11 +6400,11 @@
     "repositoryStatus": "operational",
     "listedStopCount": 30,
     "extractedStopCount": 30,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       11
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -6472,36 +6479,36 @@
       {
         "sequence": 11,
         "name": "Orangi 4,5",
-        "latitude": 24.946106,
-        "longitude": 67.012881,
+        "latitude": 24.94611,
+        "longitude": 67.01288,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 12,
         "name": "Metro",
-        "latitude": 24.935848,
-        "longitude": 67.009426,
+        "latitude": 24.93585,
+        "longitude": 67.00943,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Banaras",
-        "latitude": 24.932502,
-        "longitude": 67.015388,
+        "latitude": 24.9325,
+        "longitude": 67.01539,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "Abdullah College",
-        "latitude": 24.856743,
-        "longitude": 66.991669,
+        "latitude": 24.928699,
+        "longitude": 67.025396,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 15,
         "name": "Board Office",
-        "latitude": 24.853884,
-        "longitude": 67.024273,
+        "latitude": 24.92662,
+        "longitude": 67.033248,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6514,8 +6521,8 @@
       {
         "sequence": 17,
         "name": "Ziauddin Hospital",
-        "latitude": 24.8164,
-        "longitude": 67.003391,
+        "latitude": 24.936,
+        "longitude": 67.038,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6535,36 +6542,36 @@
       {
         "sequence": 20,
         "name": "Ayesha Manzil",
-        "latitude": 24.855799,
-        "longitude": 67.015414,
+        "latitude": 24.927679,
+        "longitude": 67.064016,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 21,
         "name": "Water Pump",
-        "latitude": 24.874899,
-        "longitude": 67.1673,
+        "latitude": 24.936888,
+        "longitude": 67.075982,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 22,
         "name": "KMC Cardio Hospital",
-        "latitude": 24.922,
-        "longitude": 67.058,
+        "latitude": 24.937389,
+        "longitude": 67.080721,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 23,
         "name": "Fazal Mill",
-        "latitude": 24.84714,
-        "longitude": 67.171371,
+        "latitude": 24.93789,
+        "longitude": 67.08546,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 24,
         "name": "Gulshan Chorangi",
-        "latitude": 24.924613,
-        "longitude": 67.091285,
+        "latitude": 24.924388,
+        "longitude": 67.091563,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6621,12 +6628,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 26,
     "extractedStopCount": 26,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       11,
       12
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -6666,8 +6673,8 @@
       {
         "sequence": 6,
         "name": "Banaras",
-        "latitude": 24.932502,
-        "longitude": 67.015388,
+        "latitude": 24.9325,
+        "longitude": 67.01539,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6680,8 +6687,8 @@
       {
         "sequence": 8,
         "name": "Habib Bank",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
+        "latitude": 24.912,
+        "longitude": 67.005,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6701,8 +6708,8 @@
       {
         "sequence": 11,
         "name": "Khamosh Colony",
-        "latitude": 24.841931,
-        "longitude": 67.028791,
+        "latitude": 24.881172,
+        "longitude": 67.008344,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6715,8 +6722,8 @@
       {
         "sequence": 13,
         "name": "Liaquatabad 10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6757,15 +6764,15 @@
       {
         "sequence": 19,
         "name": "Johar Mor",
-        "latitude": 24.910077,
-        "longitude": 67.114401,
+        "latitude": 24.904667,
+        "longitude": 67.113586,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 20,
         "name": "Johar Chorangi",
-        "latitude": 24.910077,
-        "longitude": 67.114401,
+        "latitude": 24.904667,
+        "longitude": 67.113586,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6822,12 +6829,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 25,
     "extractedStopCount": 25,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       12,
       13
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -6846,8 +6853,8 @@
       {
         "sequence": 3,
         "name": "Pehlwan Goth",
-        "latitude": 24.918,
-        "longitude": 67.126,
+        "latitude": 24.910646,
+        "longitude": 67.141222,
         "coordinateStatus": "ESTIMATED"
       },
       {
@@ -6860,8 +6867,8 @@
       {
         "sequence": 5,
         "name": "Johar Chorangi",
-        "latitude": 24.910077,
-        "longitude": 67.114401,
+        "latitude": 24.904667,
+        "longitude": 67.113586,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6888,43 +6895,43 @@
       {
         "sequence": 9,
         "name": "Gulshan Chorangi",
-        "latitude": 24.924613,
-        "longitude": 67.091285,
+        "latitude": 24.924388,
+        "longitude": 67.091563,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 10,
         "name": "Fazal Mill",
-        "latitude": 24.84714,
-        "longitude": 67.171371,
+        "latitude": 24.93789,
+        "longitude": 67.08546,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 11,
         "name": "Sohrab Goth",
-        "latitude": 24.943684,
-        "longitude": 67.084346,
+        "latitude": 24.945051,
+        "longitude": 67.085713,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 12,
         "name": "Shafiq Mor",
-        "latitude": 24.856447,
-        "longitude": 67.000172,
+        "latitude": 24.957265,
+        "longitude": 67.076203,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Bufferzone",
-        "latitude": 24.952923,
-        "longitude": 67.077485,
+        "latitude": 24.95292,
+        "longitude": 67.07748,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "Peoples Chorangi",
-        "latitude": 24.852699,
-        "longitude": 67.0153,
+        "latitude": 24.947828,
+        "longitude": 67.065878,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6944,8 +6951,8 @@
       {
         "sequence": 17,
         "name": "Ziauddin Hospital",
-        "latitude": 24.8164,
-        "longitude": 67.003391,
+        "latitude": 24.936,
+        "longitude": 67.038,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -6958,15 +6965,15 @@
       {
         "sequence": 19,
         "name": "Board Office",
-        "latitude": 24.853884,
-        "longitude": 67.024273,
+        "latitude": 24.92662,
+        "longitude": 67.033248,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 20,
         "name": "Abdullah College",
-        "latitude": 24.856743,
-        "longitude": 66.991669,
+        "latitude": 24.928699,
+        "longitude": 67.025396,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7016,12 +7023,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 27,
     "extractedStopCount": 27,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       13,
       14
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -7040,8 +7047,8 @@
       {
         "sequence": 3,
         "name": "Regent Plaza",
-        "latitude": 24.854869,
-        "longitude": 67.040186,
+        "latitude": 24.854851,
+        "longitude": 67.039915,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7054,8 +7061,8 @@
       {
         "sequence": 5,
         "name": "Kala Pul",
-        "latitude": 24.848059,
-        "longitude": 67.048538,
+        "latitude": 24.850382,
+        "longitude": 67.053626,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7068,15 +7075,15 @@
       {
         "sequence": 7,
         "name": "Akhtar Colony",
-        "latitude": 24.834048,
-        "longitude": 67.074277,
+        "latitude": 24.834537,
+        "longitude": 67.07255,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "Qayoomabad",
-        "latitude": 24.829302,
-        "longitude": 67.080917,
+        "latitude": 24.829419,
+        "longitude": 67.080768,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7145,9 +7152,9 @@
       {
         "sequence": 18,
         "name": "Zamanabad",
-        "latitude": 24.8415,
-        "longitude": 67.179,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.842449,
+        "longitude": 67.181196,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 19,
@@ -7159,8 +7166,8 @@
       {
         "sequence": 20,
         "name": "Babar Market",
-        "latitude": 24.858606,
-        "longitude": 67.003844,
+        "latitude": 24.841708,
+        "longitude": 67.191155,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7194,8 +7201,8 @@
       {
         "sequence": 25,
         "name": "Bhens Colony Mor",
-        "latitude": 24.834584,
-        "longitude": 67.071978,
+        "latitude": 24.839417,
+        "longitude": 67.253267,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7208,8 +7215,8 @@
       {
         "sequence": 27,
         "name": "Abdullah Goth",
-        "latitude": 24.86654,
-        "longitude": 67.283672,
+        "latitude": 24.864376,
+        "longitude": 67.284839,
         "coordinateStatus": "AVAILABLE"
       }
     ]
@@ -7224,18 +7231,18 @@
     "repositoryStatus": "operational",
     "listedStopCount": 39,
     "extractedStopCount": 39,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       14,
       15
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "Bhens Colony",
-        "latitude": 24.834584,
-        "longitude": 67.071978,
+        "latitude": 24.839417,
+        "longitude": 67.253267,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7262,15 +7269,15 @@
       {
         "sequence": 5,
         "name": "Korangi",
-        "latitude": 24.83,
-        "longitude": 67.15,
+        "latitude": 24.836696,
+        "longitude": 67.18066,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 6,
         "name": "Korangi 6",
-        "latitude": 24.82741,
-        "longitude": 67.170388,
+        "latitude": 24.829391,
+        "longitude": 67.169321,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7304,22 +7311,22 @@
       {
         "sequence": 11,
         "name": "Crossing",
-        "latitude": 24.817189,
-        "longitude": 67.10778,
-        "coordinateStatus": "ALIAS_FROM_PDF"
+        "latitude": 24.817025,
+        "longitude": 67.107953,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 12,
         "name": "Qayoomabad",
-        "latitude": 24.829302,
-        "longitude": 67.080917,
+        "latitude": 24.829419,
+        "longitude": 67.080768,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Akhtar Colony",
-        "latitude": 24.834048,
-        "longitude": 67.074277,
+        "latitude": 24.834537,
+        "longitude": 67.07255,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7332,22 +7339,22 @@
       {
         "sequence": 15,
         "name": "Kala Pul",
-        "latitude": 24.848059,
-        "longitude": 67.048538,
+        "latitude": 24.850382,
+        "longitude": 67.053626,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 16,
         "name": "Gora Qabristan",
-        "latitude": 24.854723,
-        "longitude": 67.050545,
+        "latitude": 24.855567,
+        "longitude": 67.049874,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 17,
         "name": "Nursery",
-        "latitude": 24.916387,
-        "longitude": 67.122426,
+        "latitude": 24.860189,
+        "longitude": 67.062246,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7395,29 +7402,29 @@
       {
         "sequence": 24,
         "name": "Gulshan Chorangi",
-        "latitude": 24.924613,
-        "longitude": 67.091285,
+        "latitude": 24.924388,
+        "longitude": 67.091563,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 25,
         "name": "Fazal Mill / Lucky One",
-        "latitude": 24.84714,
-        "longitude": 67.171371,
-        "coordinateStatus": "ALIAS_FROM_PDF"
+        "latitude": 24.93789,
+        "longitude": 67.08546,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 26,
         "name": "KMC Cardio Hospital",
-        "latitude": 24.922,
-        "longitude": 67.058,
+        "latitude": 24.937389,
+        "longitude": 67.080721,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 27,
         "name": "Water Pump",
-        "latitude": 24.874899,
-        "longitude": 67.1673,
+        "latitude": 24.936888,
+        "longitude": 67.075982,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7437,8 +7444,8 @@
       {
         "sequence": 30,
         "name": "Peoples Chorangi",
-        "latitude": 24.852699,
-        "longitude": 67.0153,
+        "latitude": 24.947828,
+        "longitude": 67.065878,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7451,15 +7458,15 @@
       {
         "sequence": 32,
         "name": "Sakhi Hasan",
-        "latitude": 24.95578,
-        "longitude": 67.054759,
+        "latitude": 24.954877,
+        "longitude": 67.058054,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 33,
         "name": "Qalandaria Chowk",
-        "latitude": 24.959657,
-        "longitude": 67.049989,
+        "latitude": 24.959539,
+        "longitude": 67.050025,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7472,8 +7479,8 @@
       {
         "sequence": 35,
         "name": "Mianwali Colony",
-        "latitude": 24.88068,
-        "longitude": 67.008323,
+        "latitude": 24.955,
+        "longitude": 67.025,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7516,18 +7523,18 @@
     "repositoryStatus": "operational",
     "listedStopCount": 32,
     "extractedStopCount": 32,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       15,
       16
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "Naval Colony",
-        "latitude": 24.942165,
-        "longitude": 66.934826,
+        "latitude": 24.944208,
+        "longitude": 66.93383,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7547,22 +7554,22 @@
       {
         "sequence": 4,
         "name": "Orangi 4,5",
-        "latitude": 24.946106,
-        "longitude": 67.012881,
+        "latitude": 24.94611,
+        "longitude": 67.01288,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 5,
         "name": "Metro",
-        "latitude": 24.935848,
-        "longitude": 67.009426,
+        "latitude": 24.93585,
+        "longitude": 67.00943,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 6,
         "name": "Banaras",
-        "latitude": 24.932502,
-        "longitude": 67.015388,
+        "latitude": 24.9325,
+        "longitude": 67.01539,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7575,8 +7582,8 @@
       {
         "sequence": 8,
         "name": "Habib Bank",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
+        "latitude": 24.912,
+        "longitude": 67.005,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7589,15 +7596,15 @@
       {
         "sequence": 10,
         "name": "Sher Shah",
-        "latitude": 24.884004,
-        "longitude": 66.993004,
+        "latitude": 24.889438,
+        "longitude": 66.983087,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 11,
         "name": "Gulbai",
-        "latitude": 24.882676,
-        "longitude": 67.031075,
+        "latitude": 24.876587,
+        "longitude": 66.969813,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7610,30 +7617,30 @@
       {
         "sequence": 13,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "Shaheen Complex",
-        "latitude": 24.850815,
-        "longitude": 67.01951,
+        "latitude": 24.850852,
+        "longitude": 67.01952,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 15,
         "name": "Arts Council",
-        "latitude": 24.852507,
-        "longitude": 67.020207,
+        "latitude": 24.852914,
+        "longitude": 67.021185,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 16,
         "name": "Press Club",
-        "latitude": 24.854,
-        "longitude": 67.0235,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.856251,
+        "longitude": 67.01953,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 17,
@@ -7666,8 +7673,8 @@
       {
         "sequence": 21,
         "name": "Metropole",
-        "latitude": 24.851197,
-        "longitude": 67.030395,
+        "latitude": 24.851552,
+        "longitude": 67.031196,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7694,8 +7701,8 @@
       {
         "sequence": 25,
         "name": "Kala Pul",
-        "latitude": 24.848059,
-        "longitude": 67.048538,
+        "latitude": 24.850382,
+        "longitude": 67.053626,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7708,15 +7715,15 @@
       {
         "sequence": 27,
         "name": "Akhtar Colony",
-        "latitude": 24.834048,
-        "longitude": 67.074277,
+        "latitude": 24.834537,
+        "longitude": 67.07255,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 28,
         "name": "Qayoomabad",
-        "latitude": 24.829302,
-        "longitude": 67.080917,
+        "latitude": 24.829419,
+        "longitude": 67.080768,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7759,11 +7766,11 @@
     "repositoryStatus": "operational",
     "listedStopCount": 18,
     "extractedStopCount": 18,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       16
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -7782,36 +7789,36 @@
       {
         "sequence": 3,
         "name": "Gora Qabristan",
-        "latitude": 24.854723,
-        "longitude": 67.050545,
+        "latitude": 24.855567,
+        "longitude": 67.049874,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 4,
         "name": "Nursery",
-        "latitude": 24.916387,
-        "longitude": 67.122426,
+        "latitude": 24.860189,
+        "longitude": 67.062246,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 5,
         "name": "Baloch Colony",
-        "latitude": 24.87176,
-        "longitude": 67.079797,
+        "latitude": 24.867295,
+        "longitude": 67.082761,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 6,
         "name": "Karsaz",
-        "latitude": 24.872488,
-        "longitude": 67.09162,
+        "latitude": 24.87616,
+        "longitude": 67.10106,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 7,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7838,15 +7845,15 @@
       {
         "sequence": 11,
         "name": "Airport",
-        "latitude": 24.886503,
-        "longitude": 67.144077,
+        "latitude": 24.886118,
+        "longitude": 67.144085,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 12,
         "name": "Malir Halt",
-        "latitude": 24.884732,
-        "longitude": 67.175308,
+        "latitude": 24.884427,
+        "longitude": 67.174553,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7859,8 +7866,8 @@
       {
         "sequence": 14,
         "name": "Malir 15",
-        "latitude": 24.891308,
-        "longitude": 67.198219,
+        "latitude": 24.879024,
+        "longitude": 67.188264,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7880,8 +7887,8 @@
       {
         "sequence": 17,
         "name": "Bhens Colony Mor",
-        "latitude": 24.834584,
-        "longitude": 67.071978,
+        "latitude": 24.839417,
+        "longitude": 67.253267,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7903,12 +7910,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 20,
     "extractedStopCount": 20,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       16,
       17
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -7920,22 +7927,22 @@
       {
         "sequence": 2,
         "name": "5 Number",
-        "latitude": 24.972536,
-        "longitude": 67.066952,
+        "latitude": 24.955,
+        "longitude": 67.012,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 3,
         "name": "Banaras",
-        "latitude": 24.932502,
-        "longitude": 67.015388,
+        "latitude": 24.9325,
+        "longitude": 67.01539,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 4,
         "name": "Habib Bank",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
+        "latitude": 24.912,
+        "longitude": 67.005,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7955,15 +7962,15 @@
       {
         "sequence": 7,
         "name": "Liaquatabad 4",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "No. 10",
-        "latitude": 24.902977,
-        "longitude": 67.038628,
+        "latitude": 24.904136,
+        "longitude": 67.053271,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -7983,22 +7990,22 @@
       {
         "sequence": 11,
         "name": "National Stadium",
-        "latitude": 24.894646,
-        "longitude": 67.081609,
+        "latitude": 24.892804,
+        "longitude": 67.082938,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 12,
         "name": "Karsaz",
-        "latitude": 24.872488,
-        "longitude": 67.09162,
+        "latitude": 24.87616,
+        "longitude": 67.10106,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8011,8 +8018,8 @@
       {
         "sequence": 15,
         "name": "Airport",
-        "latitude": 24.886503,
-        "longitude": 67.144077,
+        "latitude": 24.886118,
+        "longitude": 67.144085,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8062,12 +8069,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 33,
     "extractedStopCount": 33,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       17,
       18
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -8086,9 +8093,9 @@
       {
         "sequence": 3,
         "name": "Gulshan Ghazi Mor",
-        "latitude": 24.938,
-        "longitude": 66.96,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.923948,
+        "longitude": 66.979332,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 4,
@@ -8107,15 +8114,15 @@
       {
         "sequence": 6,
         "name": "Jangal School",
-        "latitude": 24.926,
-        "longitude": 66.962,
+        "latitude": 24.939391,
+        "longitude": 66.959723,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 7,
         "name": "19-D",
-        "latitude": 24.948,
-        "longitude": 66.968,
+        "latitude": 24.930695,
+        "longitude": 66.962862,
         "coordinateStatus": "ESTIMATED"
       },
       {
@@ -8135,15 +8142,15 @@
       {
         "sequence": 10,
         "name": "Sher Shah",
-        "latitude": 24.884004,
-        "longitude": 66.993004,
+        "latitude": 24.889438,
+        "longitude": 66.983087,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 11,
         "name": "Gulbai",
-        "latitude": 24.882676,
-        "longitude": 67.031075,
+        "latitude": 24.876587,
+        "longitude": 66.969813,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8156,8 +8163,8 @@
       {
         "sequence": 13,
         "name": "Agrah Taj",
-        "latitude": 24.87142,
-        "longitude": 66.982611,
+        "latitude": 24.876354,
+        "longitude": 66.988103,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8177,8 +8184,8 @@
       {
         "sequence": 16,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8219,30 +8226,30 @@
       {
         "sequence": 22,
         "name": "Akhtar Colony",
-        "latitude": 24.834048,
-        "longitude": 67.074277,
+        "latitude": 24.834537,
+        "longitude": 67.07255,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 23,
         "name": "Qayoomabad",
-        "latitude": 24.829302,
-        "longitude": 67.080917,
+        "latitude": 24.829419,
+        "longitude": 67.080768,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 24,
         "name": "Korangi Crossing",
-        "latitude": 24.817189,
-        "longitude": 67.10778,
+        "latitude": 24.817025,
+        "longitude": 67.107953,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 25,
         "name": "Nasir Jump",
-        "latitude": 24.824,
-        "longitude": 67.125,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.820463,
+        "longitude": 67.125114,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 26,
@@ -8268,8 +8275,8 @@
       {
         "sequence": 29,
         "name": "Babar Market",
-        "latitude": 24.858606,
-        "longitude": 67.003844,
+        "latitude": 24.841708,
+        "longitude": 67.191155,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8312,18 +8319,18 @@
     "repositoryStatus": "operational",
     "listedStopCount": 29,
     "extractedStopCount": 29,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       18
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "Steel Town",
-        "latitude": 24.8615,
-        "longitude": 67.345,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.86002,
+        "longitude": 67.336187,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 2,
@@ -8335,8 +8342,8 @@
       {
         "sequence": 3,
         "name": "FAST University",
-        "latitude": 24.85749,
-        "longitude": 67.264538,
+        "latitude": 24.856921,
+        "longitude": 67.264637,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8356,36 +8363,36 @@
       {
         "sequence": 6,
         "name": "Malir 15",
-        "latitude": 24.891308,
-        "longitude": 67.198219,
+        "latitude": 24.879024,
+        "longitude": 67.188264,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 7,
         "name": "Malir Halt",
-        "latitude": 24.884732,
-        "longitude": 67.175308,
+        "latitude": 24.884427,
+        "longitude": 67.174553,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "Airport",
-        "latitude": 24.886503,
-        "longitude": 67.144077,
+        "latitude": 24.886118,
+        "longitude": 67.144085,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 9,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 10,
         "name": "Karsaz",
-        "latitude": 24.872488,
-        "longitude": 67.09162,
+        "latitude": 24.87616,
+        "longitude": 67.10106,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8398,22 +8405,22 @@
       {
         "sequence": 12,
         "name": "Nursery",
-        "latitude": 24.916387,
-        "longitude": 67.122426,
+        "latitude": 24.860189,
+        "longitude": 67.062246,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 13,
         "name": "Gora Qabristan",
-        "latitude": 24.854723,
-        "longitude": 67.050545,
+        "latitude": 24.855567,
+        "longitude": 67.049874,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 14,
         "name": "Regent Plaza",
-        "latitude": 24.854869,
-        "longitude": 67.040186,
+        "latitude": 24.854851,
+        "longitude": 67.039915,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8440,23 +8447,23 @@
       {
         "sequence": 18,
         "name": "Shaheen Complex",
-        "latitude": 24.850815,
-        "longitude": 67.01951,
+        "latitude": 24.850852,
+        "longitude": 67.01952,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 19,
         "name": "Arts Council",
-        "latitude": 24.852507,
-        "longitude": 67.020207,
+        "latitude": 24.852914,
+        "longitude": 67.021185,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 20,
         "name": "Press Club",
-        "latitude": 24.854,
-        "longitude": 67.0235,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.856251,
+        "longitude": 67.01953,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 21,
@@ -8489,37 +8496,37 @@
       {
         "sequence": 25,
         "name": "Light House",
-        "latitude": 24.8549,
-        "longitude": 67.010664,
+        "latitude": 24.854438,
+        "longitude": 67.007072,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 26,
         "name": "City Court",
-        "latitude": 24.855839,
-        "longitude": 67.005472,
+        "latitude": 24.85593,
+        "longitude": 67.005774,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 27,
         "name": "Bolton Market",
-        "latitude": 24.852078,
-        "longitude": 67.001736,
+        "latitude": 24.85074,
+        "longitude": 67.000143,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 28,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 29,
         "name": "Shireen Jinnah Colony",
-        "latitude": 24.8165,
-        "longitude": 67.008,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.817357,
+        "longitude": 66.995781,
+        "coordinateStatus": "AVAILABLE"
       }
     ]
   },
@@ -8533,13 +8540,13 @@
     "repositoryStatus": "operational",
     "listedStopCount": 48,
     "extractedStopCount": 48,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       18,
       19,
       20
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -8572,8 +8579,8 @@
       {
         "sequence": 5,
         "name": "Gulbai",
-        "latitude": 24.882676,
-        "longitude": 67.031075,
+        "latitude": 24.876587,
+        "longitude": 66.969813,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8586,15 +8593,15 @@
       {
         "sequence": 7,
         "name": "ICI Bridge",
-        "latitude": 24.862,
-        "longitude": 66.988,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.851857,
+        "longitude": 66.988031,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 8,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8607,22 +8614,22 @@
       {
         "sequence": 10,
         "name": "Bolton Market",
-        "latitude": 24.852078,
-        "longitude": 67.001736,
+        "latitude": 24.85074,
+        "longitude": 67.000143,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 11,
         "name": "Light House",
-        "latitude": 24.8549,
-        "longitude": 67.010664,
+        "latitude": 24.854438,
+        "longitude": 67.007072,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 12,
         "name": "Civil Hospital",
-        "latitude": 24.858516,
-        "longitude": 67.010576,
+        "latitude": 24.859315,
+        "longitude": 67.010401,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8649,8 +8656,8 @@
       {
         "sequence": 16,
         "name": "Numaish",
-        "latitude": 24.873363,
-        "longitude": 67.035994,
+        "latitude": 24.873017,
+        "longitude": 67.036194,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8670,15 +8677,15 @@
       {
         "sequence": 19,
         "name": "Allah Wali Chorangi",
-        "latitude": 24.922077,
-        "longitude": 67.063911,
+        "latitude": 24.878,
+        "longitude": 67.056,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 20,
         "name": "Nursery",
-        "latitude": 24.916387,
-        "longitude": 67.122426,
+        "latitude": 24.860189,
+        "longitude": 67.062246,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8698,36 +8705,36 @@
       {
         "sequence": 23,
         "name": "Karsaz Mor",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.87616,
+        "longitude": 67.10106,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 24,
         "name": "Karsaz Market",
-        "latitude": 24.875,
-        "longitude": 67.093,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.876449,
+        "longitude": 67.101194,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 25,
         "name": "Drigh Road",
-        "latitude": 24.886686,
-        "longitude": 67.12584,
+        "latitude": 24.887237,
+        "longitude": 67.127541,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 26,
         "name": "Malir Halt",
-        "latitude": 24.884732,
-        "longitude": 67.175308,
+        "latitude": 24.884427,
+        "longitude": 67.174553,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 27,
         "name": "Malir 15",
-        "latitude": 24.891308,
-        "longitude": 67.198219,
+        "latitude": 24.879024,
+        "longitude": 67.188264,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8754,9 +8761,9 @@
       {
         "sequence": 31,
         "name": "Future Colony",
-        "latitude": 24.849,
-        "longitude": 67.193,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.85588,
+        "longitude": 67.20357,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 32,
@@ -8810,15 +8817,15 @@
       {
         "sequence": 39,
         "name": "Qayumabad",
-        "latitude": 24.829302,
-        "longitude": 67.080917,
+        "latitude": 24.829419,
+        "longitude": 67.080768,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 40,
         "name": "Akhtar Colony",
-        "latitude": 24.834048,
-        "longitude": 67.074277,
+        "latitude": 24.834537,
+        "longitude": 67.07255,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8852,9 +8859,9 @@
       {
         "sequence": 45,
         "name": "Abdullah Shah Ghazi",
-        "latitude": 24.814,
-        "longitude": 67.0285,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.811617,
+        "longitude": 67.032001,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 46,
@@ -8873,9 +8880,9 @@
       {
         "sequence": 48,
         "name": "Shireen Jinnah Colony",
-        "latitude": 24.8165,
-        "longitude": 67.008,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.817357,
+        "longitude": 66.995781,
+        "coordinateStatus": "AVAILABLE"
       }
     ]
   },
@@ -8889,12 +8896,12 @@
     "repositoryStatus": "operational",
     "listedStopCount": 30,
     "extractedStopCount": 30,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       20,
       21
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
@@ -8920,8 +8927,8 @@
       {
         "sequence": 4,
         "name": "Hospital Chorangi",
-        "latitude": 24.944364,
-        "longitude": 67.063704,
+        "latitude": 24.8515,
+        "longitude": 67.191,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -8969,8 +8976,8 @@
       {
         "sequence": 11,
         "name": "KPT Interchange",
-        "latitude": 24.831265,
-        "longitude": 67.08096,
+        "latitude": 24.831314,
+        "longitude": 67.079999,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9011,8 +9018,8 @@
       {
         "sequence": 17,
         "name": "Tower",
-        "latitude": 24.848751,
-        "longitude": 66.996677,
+        "latitude": 24.847935,
+        "longitude": 66.99537,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9053,8 +9060,8 @@
       {
         "sequence": 23,
         "name": "Rasheedabad",
-        "latitude": 24.98344,
-        "longitude": 67.047218,
+        "latitude": 24.90461,
+        "longitude": 66.97184,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9067,9 +9074,9 @@
       {
         "sequence": 25,
         "name": "Habib Bank Chorangi",
-        "latitude": 24.936541,
-        "longitude": 67.065662,
-        "coordinateStatus": "ALIAS_FROM_PDF"
+        "latitude": 24.912,
+        "longitude": 67.005,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 26,
@@ -9081,15 +9088,15 @@
       {
         "sequence": 27,
         "name": "Khyber Gate",
-        "latitude": 24.914,
-        "longitude": 66.985,
+        "latitude": 24.920974,
+        "longitude": 66.984666,
         "coordinateStatus": "ESTIMATED"
       },
       {
         "sequence": 28,
         "name": "Mominabad",
-        "latitude": 24.903841,
-        "longitude": 67.220718,
+        "latitude": 24.923948,
+        "longitude": 66.979332,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9102,8 +9109,8 @@
       {
         "sequence": 30,
         "name": "Gulshan-e-Ghazi",
-        "latitude": 24.903841,
-        "longitude": 67.220718,
+        "latitude": 24.923948,
+        "longitude": 66.979332,
         "coordinateStatus": "AVAILABLE"
       }
     ]
@@ -9118,17 +9125,17 @@
     "repositoryStatus": "operational",
     "listedStopCount": 22,
     "extractedStopCount": 22,
-    "stopConfidence": null,
+    "stopConfidence": "low",
     "sourcePages": [
       21
     ],
-    "dataNote": "Appended from karachi_25_bus_routes_stop_coordinates (1).pdf. Missing coordinates filled via PDF alias cross-match (ALIAS_FROM_PDF) or corridor estimation (ESTIMATED).",
+    "dataNote": "Local Bus Service route. Coordinates rebuilt from verified landmark stops, OSM/Photon geocoding and DARL node data using route-aware candidate selection; stop sequence is from the unreviewed 25-route stop list and should be treated as low confidence.",
     "stops": [
       {
         "sequence": 1,
         "name": "New Sabzi Mandi",
-        "latitude": 24.993896,
-        "longitude": 67.156361,
+        "latitude": 24.993403,
+        "longitude": 67.154325,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9141,29 +9148,29 @@
       {
         "sequence": 3,
         "name": "Maymar Mor",
-        "latitude": 24.972,
-        "longitude": 67.12,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.985716,
+        "longitude": 67.130305,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 4,
         "name": "Sohrab Goth",
-        "latitude": 24.943684,
-        "longitude": 67.084346,
+        "latitude": 24.945051,
+        "longitude": 67.085713,
         "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 5,
         "name": "Lucky One",
-        "latitude": 24.84714,
-        "longitude": 67.171371,
-        "coordinateStatus": "ALIAS_FROM_PDF"
+        "latitude": 24.93283,
+        "longitude": 67.08614,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 6,
         "name": "Gulshan Chorangi",
-        "latitude": 24.924613,
-        "longitude": 67.091285,
+        "latitude": 24.924388,
+        "longitude": 67.091563,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9211,8 +9218,8 @@
       {
         "sequence": 13,
         "name": "Nursery",
-        "latitude": 24.916387,
-        "longitude": 67.122426,
+        "latitude": 24.860189,
+        "longitude": 67.062246,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9225,8 +9232,8 @@
       {
         "sequence": 15,
         "name": "FTC",
-        "latitude": 24.8583,
-        "longitude": 67.052203,
+        "latitude": 24.858705,
+        "longitude": 67.050093,
         "coordinateStatus": "AVAILABLE"
       },
       {
@@ -9246,16 +9253,16 @@
       {
         "sequence": 18,
         "name": "Teen Talwar",
-        "latitude": 24.834,
-        "longitude": 67.034,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.833818,
+        "longitude": 67.033666,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 19,
         "name": "Do Talwar",
-        "latitude": 24.825,
-        "longitude": 67.029,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.821338,
+        "longitude": 67.034114,
+        "coordinateStatus": "AVAILABLE"
       },
       {
         "sequence": 20,
@@ -9274,9 +9281,9 @@
       {
         "sequence": 22,
         "name": "Shireen Jinnah Colony",
-        "latitude": 24.8165,
-        "longitude": 67.008,
-        "coordinateStatus": "ESTIMATED"
+        "latitude": 24.817357,
+        "longitude": 66.995781,
+        "coordinateStatus": "AVAILABLE"
       }
     ]
   }

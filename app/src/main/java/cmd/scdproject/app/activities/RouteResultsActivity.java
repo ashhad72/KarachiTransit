@@ -11,6 +11,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.button.MaterialButton;
 
 import cmd.scdproject.app.R;
+import cmd.scdproject.app.fare.FareCalculator;
+import cmd.scdproject.app.fare.FareLeg;
+import cmd.scdproject.app.fare.FareQuote;
 import cmd.scdproject.app.routing.RouteOption;
 
 import java.util.ArrayList;
@@ -35,11 +38,9 @@ public class RouteResultsActivity extends AppCompatActivity {
                         .getSerializableExtra("ROUTE_OPTIONS");
 
         if (routes == null || routes.isEmpty()) {
-
             tvResultSummary.setText(
                     "No direct or connecting bus routes were found for these locations."
             );
-
             return;
         }
 
@@ -68,7 +69,6 @@ public class RouteResultsActivity extends AppCompatActivity {
     private void addRouteCard(RouteOption route, int number) {
 
         LinearLayout card = new LinearLayout(this);
-
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(20, 18, 20, 18);
         card.setBackgroundColor(0xFFFFFFFF);
@@ -82,13 +82,7 @@ public class RouteResultsActivity extends AppCompatActivity {
         cardParams.bottomMargin = 18;
         card.setLayoutParams(cardParams);
 
-        addText(
-                card,
-                "OPTION " + number,
-                12,
-                0xFF167D55,
-                true
-        );
+        addText(card, "OPTION " + number, 12, 0xFF167D55, true);
 
         addText(
                 card,
@@ -107,6 +101,8 @@ public class RouteResultsActivity extends AppCompatActivity {
                 0xFF202B25,
                 true
         );
+
+        FareQuote fareQuote = FareCalculator.estimate(route);
 
         if (route.segments != null && !route.segments.isEmpty()) {
 
@@ -169,6 +165,29 @@ public class RouteResultsActivity extends AppCompatActivity {
                         false
                 );
 
+                if (route.segments.size() > 1) {
+
+                    FareLeg legFare = FareCalculator.calculateLeg(
+                            segment.system,
+                            segment.routeCode,
+                            segment.busDistanceKm
+                    );
+
+                    addText(
+                            card,
+                            "Bus fare: Rs "
+                                    + legFare.fareRupees
+                                    + " ("
+                                    + legFare.category.getDisplayName()
+                                    + " - "
+                                    + legFare.ruleDescription
+                                    + ")",
+                            14,
+                            0xFF167D55,
+                            true
+                    );
+                }
+
                 if (i < route.segments.size() - 1) {
 
                     addText(
@@ -183,6 +202,28 @@ public class RouteResultsActivity extends AppCompatActivity {
             }
 
         } else {
+
+            String routeTitle = route.routeCode;
+
+            if (routeTitle == null || routeTitle.trim().isEmpty()) {
+                routeTitle = route.routeName;
+            }
+
+            addText(
+                    card,
+                    routeTitle == null ? "Bus Route" : routeTitle,
+                    20,
+                    0xFF202B25,
+                    true
+            );
+
+            addText(
+                    card,
+                    route.system == null ? "" : route.system,
+                    13,
+                    0xFF68756D,
+                    false
+            );
 
             addText(
                     card,
@@ -230,6 +271,26 @@ public class RouteResultsActivity extends AppCompatActivity {
 
         addText(
                 card,
+                fareQuote.isConnectingJourney()
+                        ? "Estimated total fare: Rs "
+                        + fareQuote.fareRupees
+                        + " ("
+                        + fareQuote.legs.size()
+                        + " buses, paid per bus)"
+                        : "Estimated fare: Rs "
+                        + fareQuote.fareRupees
+                        + " ("
+                        + fareQuote.category.getDisplayName()
+                        + " - "
+                        + fareQuote.ruleDescription
+                        + ")",
+                14,
+                0xFF167D55,
+                true
+        );
+
+        addText(
+                card,
                 "Total estimated distance: "
                         + formatDistance(route.totalDistanceKm),
                 17,
@@ -252,7 +313,6 @@ public class RouteResultsActivity extends AppCompatActivity {
                 );
 
         buttonParams.topMargin = 12;
-
         btnViewRoute.setLayoutParams(buttonParams);
 
         btnViewRoute.setOnClickListener(v -> {
@@ -268,7 +328,6 @@ public class RouteResultsActivity extends AppCompatActivity {
         });
 
         card.addView(btnViewRoute);
-
         routesContainer.addView(card);
     }
 

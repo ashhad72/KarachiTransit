@@ -32,7 +32,7 @@ public class RouteDataImporter {
     private static final String IMPORT_VERSION_KEY = "routes_import_version";
 
     // Increase this number whenever routes.json is modified.
-    private static final int DATA_VERSION = 7;
+    private static final int DATA_VERSION = 9;
 
     private final ExecutorService executor =
             Executors.newSingleThreadExecutor();
