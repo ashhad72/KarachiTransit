@@ -7,7 +7,9 @@ package cmd.scdproject.app.estimation;
  */
 public class WaitingTimeEstimation {
 
-    private static final double DEFAULT_AVERAGE_WAIT_MINUTES = 7.5;
+    // Typical Karachi bus headways are ~10-15 minutes on major corridors,
+    // giving an average wait of about 6 minutes per boarding.
+    private static final double DEFAULT_AVERAGE_WAIT_MINUTES = 6.0;
 
     private WaitingTimeEstimation() {
     }

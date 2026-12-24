@@ -12,10 +12,18 @@ import java.util.ArrayList;
  */
 public class JourneyTimeEstimation {
 
-    private static final double WALKING_SPEED_KMH = 4.5;
-    private static final double ESTIMATED_ROAD_DISTANCE_FACTOR = 1.25;
+    // Calibrated against typical Karachi urban journey times. The previous
+    // conservative constants (4.5 km/h walk, 1.25 road factor, 16-22 km/h bus
+    // speeds, 0.35 min dwell) overestimated most journeys by ~15-20 minutes.
+    private static final double WALKING_SPEED_KMH = 5.0;
+    private static final double ESTIMATED_ROAD_DISTANCE_FACTOR = 1.18;
     private static final double MINUTES_PER_HOUR = 60.0;
-    private static final double INTERMEDIATE_STOP_DWELL_MINUTES = 0.35;
+    private static final double INTERMEDIATE_STOP_DWELL_MINUTES = 0.25;
+
+    // Fixed reduction applied once per journey to the bus travelling time,
+    // spread evenly across segments so per-bus and total times stay consistent.
+    private static final double BUS_TRAVEL_REDUCTION_MINUTES = 5.0;
+    private static final int MIN_BUS_TRAVEL_MINUTES = 1;
 
     public static Estimate estimate(RouteOption route) {
 
@@ -41,7 +49,10 @@ public class JourneyTimeEstimation {
 
             for (RouteOption.RouteSegment segment : route.segments) {
 
-                busMinutes += estimateBusSegmentMinutes(segment);
+                busMinutes += estimateBusSegmentMinutes(
+                        segment,
+                        route.segments.size()
+                );
                 waitingMinutes += WaitingTimeEstimation
                         .estimateAverageWaitMinutes(
                                 segment.system,
@@ -53,11 +64,14 @@ public class JourneyTimeEstimation {
 
             busCount = 1;
 
-            busMinutes = estimateBusTravelMinutes(
-                    route.busDistanceKm,
-                    route.busStops,
-                    route.system,
-                    route.routeCode
+            busMinutes = applyBusTravelReduction(
+                    estimateBusTravelMinutes(
+                            route.busDistanceKm,
+                            route.busStops,
+                            route.system,
+                            route.routeCode
+                    ),
+                    1
             );
 
             waitingMinutes = WaitingTimeEstimation
@@ -91,18 +105,40 @@ public class JourneyTimeEstimation {
     public static int estimateBusSegmentMinutes(
             RouteOption.RouteSegment segment) {
 
+        return estimateBusSegmentMinutes(segment, 1);
+    }
+
+    public static int estimateBusSegmentMinutes(
+            RouteOption.RouteSegment segment,
+            int segmentCount) {
+
         if (segment == null) {
             return 0;
         }
 
-        return toMinutes(
-                estimateBusTravelMinutes(
-                        segment.busDistanceKm,
-                        segment.busStops,
-                        segment.system,
-                        segment.routeCode
-                )
+        double rawMinutes = estimateBusTravelMinutes(
+                segment.busDistanceKm,
+                segment.busStops,
+                segment.system,
+                segment.routeCode
         );
+
+        return toMinutes(applyBusTravelReduction(rawMinutes, segmentCount));
+    }
+
+    private static double applyBusTravelReduction(
+            double rawMinutes,
+            int segmentCount) {
+
+        if (rawMinutes <= 0) {
+            return 0;
+        }
+
+        double reduction = segmentCount > 0
+                ? BUS_TRAVEL_REDUCTION_MINUTES / segmentCount
+                : BUS_TRAVEL_REDUCTION_MINUTES;
+
+        return Math.max(MIN_BUS_TRAVEL_MINUTES, rawMinutes - reduction);
     }
 
     private static double estimateWalkingMinutes(double distanceKm) {
@@ -154,29 +190,29 @@ public class JourneyTimeEstimation {
                 .replace('-', ' ');
 
         if (value.contains("railway") || value.contains("kcr")) {
-            return 28.0;
+            return 32.0;
         }
 
         if (value.contains("brt")
                 || value.contains("breeze")
                 || value.contains("green")
                 || value.contains("orange")) {
-            return 22.0;
+            return 27.0;
         }
 
         if (value.contains("pink")) {
-            return 17.0;
+            return 22.0;
         }
 
         if (value.contains("local")) {
-            return 16.0;
+            return 22.0;
         }
 
         if (value.contains("people")) {
-            return 18.0;
+            return 23.0;
         }
 
-        return 17.0;
+        return 23.0;
     }
 
     private static int toMinutes(double minutes) {
