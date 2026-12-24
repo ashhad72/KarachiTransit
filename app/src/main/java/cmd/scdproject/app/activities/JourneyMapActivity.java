@@ -16,72 +16,42 @@ import org.maplibre.android.geometry.LatLngBounds;
 import org.maplibre.android.maps.MapLibreMap;
 import org.maplibre.android.maps.MapView;
 import org.maplibre.android.maps.Style;
-import org.maplibre.android.style.layers.CircleLayer;
-import org.maplibre.android.style.layers.LineLayer;
-import org.maplibre.android.style.layers.PropertyFactory;
-import org.maplibre.android.style.layers.SymbolLayer;
 import org.maplibre.android.style.sources.GeoJsonSource;
 
 import cmd.scdproject.app.R;
-import cmd.scdproject.app.fare.FareCalculator;
-import cmd.scdproject.app.fare.FareQuote;
+import cmd.scdproject.app.maps.MapManager;
+import cmd.scdproject.app.maps.JourneyMarkers;
+import cmd.scdproject.app.ui.JourneySummary;
+import cmd.scdproject.app.ui.Ui;
 import cmd.scdproject.app.routing.RouteOption;
 import cmd.scdproject.app.routing.ValhallaRoutingService;
 import cmd.scdproject.app.routing.OSRMRoutingService;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import cmd.scdproject.app.routing.RouteOption.CoordinatePoint;
+import cmd.scdproject.app.routing.RouteOption.RouteSegment;
 import java.util.List;
-import java.util.Locale;
 
 public class JourneyMapActivity extends AppCompatActivity {
 
     private static final String TAG = "KARACHI_TRANSIT";
-
-    private static final String OSM_STYLE_JSON =
-            "{"
-                    + "\"version\":8,"
-                    + "\"sources\":{"
-                    + "\"osm\":{"
-                    + "\"type\":\"raster\","
-                    + "\"tiles\":[\"https://tile.openstreetmap.org/{z}/{x}/{y}.png\"],"
-                    + "\"tileSize\":256,"
-                    + "\"attribution\":\"© OpenStreetMap contributors\""
-                    + "}"
-                    + "},"
-                    + "\"layers\":["
-                    + "{"
-                    + "\"id\":\"osm-layer\","
-                    + "\"type\":\"raster\","
-                    + "\"source\":\"osm\""
-                    + "}"
-                    + "]"
-                    + "}";
 
     private MapView mapView;
     private MapLibreMap mapLibreMap;
 
     private TextView tvJourneyTitle;
     private TextView tvJourneyRoute;
-    private TextView tvJourneyDetails;
+    private MapManager theme;
     private TextView tvMapStatus;
 
     private RouteOption routeOption;
 
-    private ArrayList<RouteOption.CoordinatePoint> walkingToBus;
-    private ArrayList<RouteOption.CoordinatePoint> walkingFromBus;
-
-    private ArrayList<ArrayList<RouteOption.CoordinatePoint>> busGeometries =
-            new ArrayList<>();
-
-    private ArrayList<ArrayList<RouteOption.CoordinatePoint>> busStopLists =
-            new ArrayList<>();
-
-    private ArrayList<String> busColors = new ArrayList<>();
-    private ArrayList<String> busRouteLabels = new ArrayList<>();
-
-    private boolean mapStyleReady = false;
-    private boolean routesReady = false;
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final ArrayList<ArrayList<CoordinatePoint>> busGeometries = new ArrayList<>();
+    private ArrayList<CoordinatePoint> walkingToBus, walkingFromBus;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,13 +61,16 @@ public class JourneyMapActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_journey_map);
 
+        Ui.insets(this,findViewById(R.id.journeyRoot),null);
+        findViewById(R.id.closeJourney).setOnClickListener(v -> finish());
         mapView = findViewById(R.id.journeyMapView);
 
         tvJourneyTitle = findViewById(R.id.tvJourneyTitle);
         tvJourneyRoute = findViewById(R.id.tvJourneyRoute);
-        tvJourneyDetails = findViewById(R.id.tvJourneyDetails);
+        theme = MapManager.current(this);
         tvMapStatus = findViewById(R.id.tvMapStatus);
 
+        mapView.onCreate(savedInstanceState);
         routeOption = (RouteOption) getIntent()
                 .getSerializableExtra("ROUTE_OPTION");
 
@@ -113,492 +86,103 @@ public class JourneyMapActivity extends AppCompatActivity {
             return;
         }
 
-        tvJourneyTitle.setText("Your Journey");
+        tvJourneyTitle.setText("Journey map");
 
-        setupJourneyInformation();
-
-        mapView.onCreate(savedInstanceState);
+        RouteOption r = routeOption;
+        tvJourneyRoute.setText(r.isConnected ? r.boardingStop + "  →  " + r.destinationStop
+                : r.routeCode + "  ·  " + r.routeName);
+        JourneySummary.itinerary(findViewById(R.id.journeySummary), r);
 
         mapView.getMapAsync(map -> {
-
+            if (isFinishing() || isDestroyed()) return;
             mapLibreMap = map;
-
-            map.setStyle(
-                    new Style.Builder().fromJson(OSM_STYLE_JSON),
-                    style -> {
-
-                        mapStyleReady = true;
-
-                        tvMapStatus.setText("Preparing journey routes...");
-
-                        drawRoutesWhenReady();
-                    }
-            );
+            mapLibreMap.setCameraPosition(new org.maplibre.android.camera.CameraPosition.Builder()
+                    .target(new LatLng(routeOption.boardingLatitude, routeOption.boardingLongitude))
+                    .zoom(12).build());
+            theme.apply(this, map, this::preview);
         });
-
-        loadJourneyGeometry();
     }
 
-    private void setupJourneyInformation() {
-
-        FareQuote fareQuote = FareCalculator.estimate(routeOption);
-
-        if (routeOption.isConnected
-                && routeOption.segments != null
-                && routeOption.segments.size() > 1) {
-
-            StringBuilder routeNames = new StringBuilder();
-
-            for (int i = 0; i < routeOption.segments.size(); i++) {
-
-                RouteOption.RouteSegment segment =
-                        routeOption.segments.get(i);
-
-                if (i > 0) {
-                    routeNames.append(" → ");
-                }
-
-                routeNames.append(segment.routeCode);
-            }
-
-            tvJourneyRoute.setText(routeNames.toString());
-
-            tvJourneyDetails.setText(
-                    "Board first bus at: " + routeOption.boardingStop
-                            + "\nChange bus at: " + routeOption.transferStop
-                            + "\nFinal drop-off: " + routeOption.destinationStop
-                            + String.format(
-                            Locale.US,
-                            "\nWalk to first bus: %.2f km"
-                                    + "\nTotal bus journey: %.2f km"
-                                    + "\nWalk to destination: %.2f km"
-                                    + "\nTotal distance: %.2f km",
-                            routeOption.walkingToBusKm,
-                            routeOption.busDistanceKm,
-                            routeOption.walkingFromBusKm,
-                            routeOption.totalDistanceKm
-                    )
-                            + formatFareDetails(fareQuote)
-            );
-
-        } else {
-
-            tvJourneyRoute.setText(
-                    routeOption.routeName + " (" + routeOption.routeCode + ")"
-            );
-
-            tvJourneyDetails.setText(
-                    "Board at: " + routeOption.boardingStop
-                            + "\nGet off at: " + routeOption.destinationStop
-                            + String.format(
-                            Locale.US,
-                            "\nWalk to bus: %.2f km"
-                                    + "\nBus journey: %.2f km"
-                                    + "\nWalk to destination: %.2f km",
-                            routeOption.walkingToBusKm,
-                            routeOption.busDistanceKm,
-                            routeOption.walkingFromBusKm
-                    )
-                            + formatFareDetails(fareQuote)
-            );
+    private ArrayList<CoordinatePoint> walk(double lat, double lon, double endLat, double endLon) {
+        ArrayList<CoordinatePoint> pair = new ArrayList<>();
+        if (lat != endLat || lon != endLon) {
+            pair.add(new CoordinatePoint("Start",lat,lon));
+            pair.add(new CoordinatePoint("End",endLat,endLon));
         }
+        return pair;
     }
 
-    private String formatFareDetails(FareQuote fareQuote) {
-
-        if (!fareQuote.isConnectingJourney()) {
-            return "\nEstimated fare: Rs " + fareQuote.fareRupees
-                    + " (" + fareQuote.category.getDisplayName()
-                    + " - " + fareQuote.ruleDescription + ")";
+    /** Show an immediate schematic. Road lookups are optional and never gate map display. */
+    private void preview(Style style) {
+        if (isFinishing() || isDestroyed()) return;
+        RouteOption r = routeOption;
+        walkingToBus = walk(r.startLatitude,r.startLongitude,r.boardingLatitude,r.boardingLongitude);
+        walkingFromBus = walk(r.dropoffLatitude,r.dropoffLongitude,r.destinationLatitude,r.destinationLongitude);
+        if (r.segments == null) r.segments = new ArrayList<>();
+        if (r.segments.isEmpty()) {
+            r.segments.add(new RouteSegment(r.routeId,r.system,r.routeCode,r.routeName,
+                    r.boardingStop,r.destinationStop,r.busDistanceKm,r.boardingLatitude,
+                    r.boardingLongitude,r.dropoffLatitude,r.dropoffLongitude,r.busStops));
         }
-
-        StringBuilder details = new StringBuilder();
-        details.append("\nEstimated total fare: Rs ")
-                .append(fareQuote.fareRupees)
-                .append(" (")
-                .append(fareQuote.legs.size())
-                .append(" buses, paid per bus)");
-
-        for (String legDescription : fareQuote.getLegDescriptions()) {
-            details.append("\n").append(legDescription);
-        }
-
-        return details.toString();
-    }
-
-    private void loadJourneyGeometry() {
-
-        new Thread(() -> {
-
-            walkingToBus = new ArrayList<>();
-            walkingFromBus = new ArrayList<>();
-
-            busGeometries.clear();
-            busStopLists.clear();
-            busColors.clear();
-            busRouteLabels.clear();
-
-            ArrayList<String> errors = new ArrayList<>();
-
-            // PREPARE BUS SEGMENTS
-
-            List<RouteOption.RouteSegment> segments =
-                    routeOption.segments;
-
-            if (segments != null && !segments.isEmpty()) {
-
-                for (RouteOption.RouteSegment segment : segments) {
-
-                    // Use only the bus boarding and drop-off coordinates for
-                    // map geometry. Intermediate stops remain untouched in
-                    // RouteOption and are still used by journey calculations.
-                    if (!isValidCoordinate(
-                            segment.boardingLatitude,
-                            segment.boardingLongitude
-                    ) || !isValidCoordinate(
-                            segment.dropoffLatitude,
-                            segment.dropoffLongitude
-                    )) {
-
-                        errors.add(
-                                "Invalid boarding/drop-off coordinates for "
-                                        + segment.routeCode
-                        );
-
-                        continue;
-                    }
-
-                    ArrayList<RouteOption.CoordinatePoint> busEndpoints =
-                            new ArrayList<>();
-
-                    busEndpoints.add(
-                            new RouteOption.CoordinatePoint(
-                                    segment.boardingStop,
-                                    segment.boardingLatitude,
-                                    segment.boardingLongitude
-                            )
-                    );
-
-                    busEndpoints.add(
-                            new RouteOption.CoordinatePoint(
-                                    segment.destinationStop,
-                                    segment.dropoffLatitude,
-                                    segment.dropoffLongitude
-                            )
-                    );
-
-                    busStopLists.add(busEndpoints);
-
-                    busColors.add(
-                            getRouteColor(
-                                    segment.system,
-                                    segment.routeName,
-                                    segment.routeCode
-                            )
-                    );
-
-                    busRouteLabels.add(
-                            segment.routeCode
-                    );
-                }
-
-            } else {
-
-                // BACKWARD COMPATIBILITY FOR OLDER DIRECT ROUTES
-
-                if (isValidCoordinate(
-                        routeOption.boardingLatitude,
-                        routeOption.boardingLongitude
-                ) && isValidCoordinate(
-                        routeOption.dropoffLatitude,
-                        routeOption.dropoffLongitude
-                )) {
-
-                    ArrayList<RouteOption.CoordinatePoint> busEndpoints =
-                            new ArrayList<>();
-
-                    busEndpoints.add(
-                            new RouteOption.CoordinatePoint(
-                                    routeOption.boardingStop,
-                                    routeOption.boardingLatitude,
-                                    routeOption.boardingLongitude
-                            )
-                    );
-
-                    busEndpoints.add(
-                            new RouteOption.CoordinatePoint(
-                                    routeOption.destinationStop,
-                                    routeOption.dropoffLatitude,
-                                    routeOption.dropoffLongitude
-                            )
-                    );
-
-                    busStopLists.add(busEndpoints);
-
-                    busColors.add(getRouteColor());
-
-                    busRouteLabels.add(routeOption.routeCode);
-
-                } else {
-                    errors.add("Invalid boarding/drop-off coordinates for "
-                            + routeOption.routeCode);
-                }
-            }
-
-            // WALKING ROUTE TO FIRST BUS STOP
-
-            try {
-
-                RouteOption.CoordinatePoint start =
-                        new RouteOption.CoordinatePoint(
-                                "Starting location",
-                                routeOption.startLatitude,
-                                routeOption.startLongitude
-                        );
-
-                RouteOption.CoordinatePoint boarding =
-                        new RouteOption.CoordinatePoint(
-                                routeOption.boardingStop,
-                                routeOption.boardingLatitude,
-                                routeOption.boardingLongitude
-                        );
-
-                walkingToBus = ValhallaRoutingService.getRoute(
-                        Arrays.asList(start, boarding),
-                        "pedestrian"
-                );
-
-                if (walkingToBus == null || walkingToBus.size() < 2) {
-                    throw new Exception("Invalid walking geometry.");
-                }
-
-            } catch (Exception e) {
-
-                errors.add("Starting walking route unavailable");
-
-                android.util.Log.e(
-                        TAG,
-                        "Walking route to bus failed",
-                        e
-                );
-            }
-
-            // BUS ROAD GEOMETRY FOR EVERY SEGMENT
-
-            for (int i = 0; i < busStopLists.size(); i++) {
-
-                List<RouteOption.CoordinatePoint> busStops =
-                        busStopLists.get(i);
-
-                String routeLabel = busRouteLabels.get(i);
-
-                try {
-
-                    android.util.Log.d(
-                            TAG,
-                            "========== OSRM BUS ROUTE DEBUG =========="
-                    );
-
-                    android.util.Log.d(
-                            TAG,
-                            "Bus route: " + routeLabel
-                    );
-
-                    android.util.Log.d(
-                            TAG,
-                            "Bus geometry endpoints: " + busStops.size()
-                    );
-
-                    ArrayList<RouteOption.CoordinatePoint> geometry =
-                            OSRMRoutingService.getRoute(busStops);
-
-                    if (geometry == null || geometry.size() < 2) {
-                        throw new Exception(
-                                "OSRM returned invalid geometry."
-                        );
-                    }
-
-                    busGeometries.add(geometry);
-
-                    android.util.Log.d(
-                            TAG,
-                            "OSRM geometry points: " + geometry.size()
-                    );
-
-                } catch (Exception e) {
-
-                    android.util.Log.e(
-                            TAG,
-                            "OSRM failed for " + routeLabel,
-                            e
-                    );
-
-                    // FALLBACK: DRAW ONLY THE ENDPOINT-TO-ENDPOINT LINE.
-                    // Never fall back to the inaccurate intermediate stops.
-
-                    busGeometries.add(
-                            new ArrayList<>(busStops)
-                    );
-
-                    errors.add(
-                            "Road geometry unavailable for "
-                                    + routeLabel
-                                    + "; showing endpoint line"
-                    );
-                }
-            }
-
-            // WALKING ROUTE FROM FINAL BUS STOP TO DESTINATION
-
-            try {
-
-                RouteOption.CoordinatePoint dropoff =
-                        new RouteOption.CoordinatePoint(
-                                routeOption.destinationStop,
-                                routeOption.dropoffLatitude,
-                                routeOption.dropoffLongitude
-                        );
-
-                RouteOption.CoordinatePoint destination =
-                        new RouteOption.CoordinatePoint(
-                                "Destination",
-                                routeOption.destinationLatitude,
-                                routeOption.destinationLongitude
-                        );
-
-                walkingFromBus = ValhallaRoutingService.getRoute(
-                        Arrays.asList(dropoff, destination),
-                        "pedestrian"
-                );
-
-                if (walkingFromBus == null
-                        || walkingFromBus.size() < 2) {
-
-                    throw new Exception("Invalid walking geometry.");
-                }
-
-            } catch (Exception e) {
-
-                errors.add("Final walking route unavailable");
-
-                android.util.Log.e(
-                        TAG,
-                        "Walking route from final bus failed",
-                        e
-                );
-            }
-
-            routesReady = true;
-
-            runOnUiThread(() -> {
-
-                if (errors.isEmpty()) {
-
-                    tvMapStatus.setText("Journey map ready.");
-
-                } else {
-
-                    tvMapStatus.setText(
-                            "Some route sections could not be loaded: "
-                                    + String.join(", ", errors)
-                    );
-
-                    Toast.makeText(
-                            this,
-                            "Some map routes could not be loaded. Check your internet connection.",
-                            Toast.LENGTH_LONG
-                    ).show();
-                }
-
-                drawRoutesWhenReady();
-            });
-
-        }).start();
-    }
-
-    private void drawRoutesWhenReady() {
-
-        if (!mapStyleReady || !routesReady || mapLibreMap == null) {
-            return;
-        }
-
-        Style style = mapLibreMap.getStyle();
-
-        if (style == null) {
-            return;
-        }
-
         try {
-
-            // WALKING TO FIRST BUS
-
-            addLine(
-                    style,
-                    "walking-to-bus",
-                    walkingToBus,
-                    "#2878D0",
-                    true
-            );
-
-            // DRAW EVERY BUS SEGMENT SEPARATELY
-
-            for (int i = 0; i < busGeometries.size(); i++) {
-
-                addLine(
-                        style,
-                        "bus-journey-" + i,
-                        busGeometries.get(i),
-                        busColors.get(i),
-                        false
-                );
+            for (int i=0;i<r.segments.size();i++) {
+                RouteSegment s = r.segments.get(i);
+                // Estimated intermediate coordinates are unreliable as road waypoints.
+                ArrayList<CoordinatePoint> pair = new ArrayList<>(Arrays.asList(
+                        new CoordinatePoint(s.boardingStop,s.boardingLatitude,s.boardingLongitude),
+                        new CoordinatePoint(s.destinationStop,s.dropoffLatitude,s.dropoffLongitude)));
+                busGeometries.add(pair);
+                addLine(style,"bus-"+i,pair,false);
             }
-
-            // WALKING FROM FINAL BUS
-
-            addLine(
-                    style,
-                    "walking-from-bus",
-                    walkingFromBus,
-                    "#2878D0",
-                    true
-            );
-
-            addMarkers(style);
-
+            addLine(style,"walk-in",walkingToBus,true);
+            addLine(style,"walk-out",walkingFromBus,true);
+            JourneyMarkers.add(this, style, r, theme);
             zoomToJourney();
-
+            tvMapStatus.setText("Straight-line preview. Loading suggested paths…");
+            worker.execute(() -> loadPaths(style));
         } catch (Exception e) {
-
-            android.util.Log.e(
-                    TAG,
-                    "Could not draw journey map",
-                    e
-            );
-
-            Toast.makeText(
-                    this,
-                    "Could not display the journey on the map.",
-                    Toast.LENGTH_LONG
-            ).show();
+            tvMapStatus.setText("Map preview unavailable. Your boarding and drop-off details are below.");
         }
     }
 
-    private boolean isValidCoordinate(double latitude, double longitude) {
+    private void loadPaths(Style style) {
+        int missing = 0;
+        for (int i=0; i<busGeometries.size(); i++) {
+            if (Thread.currentThread().isInterrupted()) return;
+            try {
+                updatePath(style,"bus-"+i,OSRMRoutingService.getRoute(busGeometries.get(i)));
+            } catch (Exception e) { missing++; }
+        }
+        for (int i=0; i<2; i++) {
+            if (Thread.currentThread().isInterrupted()) return;
+            ArrayList<CoordinatePoint> points = i==0 ? walkingToBus : walkingFromBus;
+            if (points.isEmpty()) continue;
+            try {
+                updatePath(style,i==0 ? "walk-in" : "walk-out",
+                        ValhallaRoutingService.getRoute(points,"pedestrian"));
+            } catch (Exception e) { missing++; }
+        }
+        int failures = missing;
+        runOnUiThread(() -> {
+            if (isDestroyed() || isFinishing()) return;
+            tvMapStatus.setText(failures == 0 ? "Suggested paths between boarding and drop-off points."
+                    : "Some online paths are unavailable. Straight lines connect those points.");
+        });
+    }
 
-        return Double.isFinite(latitude)
-                && Double.isFinite(longitude)
-                && latitude >= -90.0
-                && latitude <= 90.0
-                && longitude >= -180.0
-                && longitude <= 180.0
-                && !(latitude == 0.0 && longitude == 0.0);
+    private void updatePath(Style style, String name, ArrayList<CoordinatePoint> points) throws Exception {
+        String json = createLineGeoJson(points);
+        runOnUiThread(() -> {
+            if (isDestroyed() || isFinishing() || mapLibreMap.getStyle() != style) return;
+            GeoJsonSource source = style.getSourceAs(name);
+            if (source != null) source.setGeoJson(json);
+        });
     }
 
     private void addLine(
             Style style,
             String sourceId,
             List<RouteOption.CoordinatePoint> points,
-            String color,
             boolean dotted) throws Exception {
 
         if (points == null || points.size() < 2) {
@@ -611,32 +195,7 @@ public class JourneyMapActivity extends AppCompatActivity {
 
         style.addSource(source);
 
-        LineLayer layer = new LineLayer(
-                sourceId + "-layer",
-                sourceId
-        );
-
-        if (dotted) {
-
-            layer.withProperties(
-                    PropertyFactory.lineColor(color),
-                    PropertyFactory.lineWidth(5f),
-                    PropertyFactory.lineDasharray(new Float[]{2f, 2f}),
-                    PropertyFactory.lineCap("round"),
-                    PropertyFactory.lineJoin("round")
-            );
-
-        } else {
-
-            layer.withProperties(
-                    PropertyFactory.lineColor(color),
-                    PropertyFactory.lineWidth(6f),
-                    PropertyFactory.lineCap("round"),
-                    PropertyFactory.lineJoin("round")
-            );
-        }
-
-        style.addLayer(layer);
+        theme.path(style, sourceId, dotted);
     }
 
     private String createLineGeoJson(
@@ -672,132 +231,6 @@ public class JourneyMapActivity extends AppCompatActivity {
         collection.put("features", features);
 
         return collection.toString();
-    }
-
-    private void addMarkers(Style style) throws Exception {
-
-        JSONArray features = new JSONArray();
-
-        addMarkerFeature(
-                features,
-                "Starting location",
-                routeOption.startLatitude,
-                routeOption.startLongitude
-        );
-
-        if (routeOption.segments != null
-                && !routeOption.segments.isEmpty()) {
-
-            for (int i = 0; i < routeOption.segments.size(); i++) {
-
-                RouteOption.RouteSegment segment =
-                        routeOption.segments.get(i);
-
-                addMarkerFeature(
-                        features,
-                        "Board: " + segment.boardingStop,
-                        segment.boardingLatitude,
-                        segment.boardingLongitude
-                );
-
-                addMarkerFeature(
-                        features,
-                        "Get off: " + segment.destinationStop,
-                        segment.dropoffLatitude,
-                        segment.dropoffLongitude
-                );
-            }
-
-        } else {
-
-            addMarkerFeature(
-                    features,
-                    "Boarding: " + routeOption.boardingStop,
-                    routeOption.boardingLatitude,
-                    routeOption.boardingLongitude
-            );
-
-            addMarkerFeature(
-                    features,
-                    "Drop-off: " + routeOption.destinationStop,
-                    routeOption.dropoffLatitude,
-                    routeOption.dropoffLongitude
-            );
-        }
-
-        addMarkerFeature(
-                features,
-                "Destination",
-                routeOption.destinationLatitude,
-                routeOption.destinationLongitude
-        );
-
-        JSONObject collection = new JSONObject();
-        collection.put("type", "FeatureCollection");
-        collection.put("features", features);
-
-        style.addSource(
-                new GeoJsonSource(
-                        "journey-markers",
-                        collection.toString()
-                )
-        );
-
-        CircleLayer circles = new CircleLayer(
-                "journey-marker-circles",
-                "journey-markers"
-        );
-
-        circles.withProperties(
-                PropertyFactory.circleRadius(7f),
-                PropertyFactory.circleColor("#FFFFFF"),
-                PropertyFactory.circleStrokeColor("#202124"),
-                PropertyFactory.circleStrokeWidth(2f)
-        );
-
-        style.addLayer(circles);
-
-        SymbolLayer labels = new SymbolLayer(
-                "journey-marker-labels",
-                "journey-markers"
-        );
-
-        labels.withProperties(
-                PropertyFactory.textField("{name}"),
-                PropertyFactory.textSize(11f),
-                PropertyFactory.textColor("#202124"),
-                PropertyFactory.textHaloColor("#FFFFFF"),
-                PropertyFactory.textHaloWidth(2f),
-                PropertyFactory.textOffset(new Float[]{0f, 1.5f})
-        );
-
-        style.addLayer(labels);
-    }
-
-    private void addMarkerFeature(
-            JSONArray features,
-            String name,
-            double latitude,
-            double longitude) throws Exception {
-
-        JSONArray coordinates = new JSONArray();
-
-        coordinates.put(longitude);
-        coordinates.put(latitude);
-
-        JSONObject geometry = new JSONObject();
-        geometry.put("type", "Point");
-        geometry.put("coordinates", coordinates);
-
-        JSONObject properties = new JSONObject();
-        properties.put("name", name);
-
-        JSONObject feature = new JSONObject();
-        feature.put("type", "Feature");
-        feature.put("geometry", geometry);
-        feature.put("properties", properties);
-
-        features.put(feature);
     }
 
     private void zoomToJourney() {
@@ -859,12 +292,12 @@ public class JourneyMapActivity extends AppCompatActivity {
                 }
             }
 
-            mapLibreMap.animateCamera(
-                    CameraUpdateFactory.newLatLngBounds(
-                            builder.build(),
-                            100
-                    )
-            );
+            // Leave room for the marker badges, legend and attribution at the edges.
+            int side = Math.min(Ui.dp(this, 92), mapView.getWidth() / 4);
+            int top = Math.min(Ui.dp(this, 64), mapView.getHeight() / 4);
+            int bottom = Math.min(Ui.dp(this, 82), mapView.getHeight() / 4);
+            mapLibreMap.animateCamera(CameraUpdateFactory.newLatLngBounds(
+                    builder.build(), side, top, side, bottom));
 
         } catch (Exception e) {
 
@@ -874,55 +307,6 @@ public class JourneyMapActivity extends AppCompatActivity {
                     e
             );
         }
-    }
-
-    private String getRouteColor() {
-
-        return getRouteColor(
-                routeOption.system,
-                routeOption.routeName,
-                routeOption.routeCode
-        );
-    }
-
-    private String getRouteColor(
-            String systemName,
-            String routeName,
-            String routeCode) {
-
-        String system = (
-                String.valueOf(systemName) + " "
-                        + String.valueOf(routeName) + " "
-                        + String.valueOf(routeCode)
-        ).toUpperCase(Locale.ROOT);
-
-        if (system.contains("GREEN")) {
-            return "#168A45";
-        }
-
-        if (system.contains("ORANGE")) {
-            return "#F28C28";
-        }
-
-        if (system.contains("PINK")) {
-            return "#E65AA7";
-        }
-
-        if (system.contains("EV")) {
-            return "#168C9A";
-        }
-
-        if (system.contains("DOUBLE")) {
-            return "#8054B8";
-        }
-
-        if (system.contains("PEOPLES")
-                || system.contains("RED BUS")
-                || system.contains("PBS")) {
-            return "#D93636";
-        }
-
-        return "#2878D0";
     }
 
     @Override
@@ -966,6 +350,7 @@ public class JourneyMapActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
 
+        worker.shutdownNow();
         if (mapView != null) {
             mapView.onDestroy();
         }

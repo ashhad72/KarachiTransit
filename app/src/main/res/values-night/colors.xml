@@ -1,0 +1,19 @@
+<resources>
+    <color name="paper">#101113</color>
+    <color name="ink">#FAFAFA</color>
+    <color name="muted">#B4B7BF</color>
+    <color name="surface">#1D1F22</color>
+    <color name="raised">#25272B</color>
+    <color name="line">#393B41</color>
+    <color name="soft">#303237</color>
+    <color name="track">#18191C</color>
+    <color name="pink">#FFADCF</color>
+    <color name="pinkBg">#472337</color>
+    <color name="ripple">#30FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="fadeStart">#00101113</color>
+    <color name="fadeCenter">#F2101113</color>
+    <color name="map_ink">#FFFFFF</color>
+    <color name="map_paper">#000000</color>
+</resources>

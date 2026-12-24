@@ -53,8 +53,7 @@ public class ValhallaRoutingService {
         requestBody.put("locations", locationArray);
         android.util.Log.d("KARACHI_TRANSIT", "Valhalla costing mode: " + costing);
         requestBody.put("costing", costing);
-        android.util.Log.d("KARACHI_TRANSIT",
-                "Valhalla request: " + requestBody);
+
         requestBody.put("units", "kilometers");
         requestBody.put("format", "osrm");
         requestBody.put("shape_format", "geojson");
@@ -68,8 +67,8 @@ public class ValhallaRoutingService {
             connection = (HttpURLConnection) url.openConnection();
 
             connection.setRequestMethod("POST");
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(20000);
+            connection.setConnectTimeout(5500);
+            connection.setReadTimeout(8000);
             connection.setDoOutput(true);
 
             connection.setRequestProperty(

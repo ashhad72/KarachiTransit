@@ -1,0 +1,5 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:layout_gravity="bottom|end" android:layout_margin="8dp" android:gravity="center"
+    android:background="@drawable/bg_floating" android:padding="6dp"
+    android:text="@string/ui_openstreetmap_contributors" android:textColor="@color/ink" android:textSize="11sp"/>

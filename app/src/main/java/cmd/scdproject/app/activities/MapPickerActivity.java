@@ -15,33 +15,14 @@ import org.maplibre.android.camera.CameraPosition;
 import org.maplibre.android.geometry.LatLng;
 import org.maplibre.android.maps.MapLibreMap;
 import org.maplibre.android.maps.MapView;
-import org.maplibre.android.maps.Style;
 
 import cmd.scdproject.app.R;
+import cmd.scdproject.app.maps.MapManager;
+import cmd.scdproject.app.ui.Ui;
 
 import java.util.Locale;
 
 public class MapPickerActivity extends AppCompatActivity {
-
-    private static final String OSM_STYLE_JSON =
-            "{"
-                    + "\"version\":8,"
-                    + "\"sources\":{"
-                    +   "\"osm\":{"
-                    +       "\"type\":\"raster\","
-                    +       "\"tiles\":[\"https://tile.openstreetmap.org/{z}/{x}/{y}.png\"],"
-                    +       "\"tileSize\":256,"
-                    +       "\"attribution\":\"© OpenStreetMap contributors\""
-                    +   "}"
-                    + "},"
-                    + "\"layers\":["
-                    +   "{"
-                    +       "\"id\":\"osm-layer\","
-                    +       "\"type\":\"raster\","
-                    +       "\"source\":\"osm\""
-                    +   "}"
-                    + "]"
-                    + "}";
 
     private MapView mapView;
     private MapLibreMap mapLibreMap;
@@ -60,6 +41,11 @@ public class MapPickerActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_map_picker);
 
+        Ui.insets(this,findViewById(R.id.pickerRoot),null);
+        findViewById(R.id.closePicker).setOnClickListener(v -> finish());
+        ((TextView)findViewById(R.id.pickerTitle)).setText(
+                "START".equals(getIntent().getStringExtra("LOCATION_TYPE"))
+                        ? "Choose starting point" : "Choose destination");
         mapView = findViewById(R.id.mapView);
         tvCoordinates = findViewById(R.id.tvCoordinates);
 
@@ -76,17 +62,19 @@ public class MapPickerActivity extends AppCompatActivity {
                 67.0334
         );
 
+        if (savedInstanceState != null) {
+            selectedLatitude = savedInstanceState.getDouble("pinLat",selectedLatitude);
+            selectedLongitude = savedInstanceState.getDouble("pinLon",selectedLongitude);
+        }
         mapView.onCreate(savedInstanceState);
 
         mapView.getMapAsync(map -> {
 
+            if (isFinishing() || isDestroyed()) return;
             mapLibreMap = map;
 
-            Style.Builder styleBuilder =
-                    new Style.Builder().fromJson(OSM_STYLE_JSON);
-
-            map.setStyle(styleBuilder, style -> {
-
+            MapManager.current(this).apply(this, map, style -> {
+                if (isFinishing() || isDestroyed()) return;
                 CameraPosition cameraPosition =
                         new CameraPosition.Builder()
                                 .target(new LatLng(
@@ -160,6 +148,7 @@ public class MapPickerActivity extends AppCompatActivity {
 
     private void updateCoordinates(LatLng position) {
 
+        if (position == null) return;
         selectedLatitude = position.getLatitude();
         selectedLongitude = position.getLongitude();
 
@@ -203,9 +192,16 @@ public class MapPickerActivity extends AppCompatActivity {
         mapView.onLowMemory();
     }
 
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putDouble("pinLat",selectedLatitude);
+        out.putDouble("pinLon",selectedLongitude);
+        mapView.onSaveInstanceState(out);
+    }
+
     @Override
     protected void onDestroy() {
-        super.onDestroy();
         mapView.onDestroy();
+        super.onDestroy();
     }
 }

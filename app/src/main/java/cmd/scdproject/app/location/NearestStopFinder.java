@@ -5,12 +5,32 @@ import cmd.scdproject.app.database.entities.BusStopEntity;
 import cmd.scdproject.app.utils.DistanceUtils;
 import cmd.scdproject.app.database.entities.BusRouteEntity;
 
+import cmd.scdproject.app.models.Place;
+import cmd.scdproject.app.models.TransitNetwork;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
 public class NearestStopFinder {
 
+
+    /** Inspect every occurrence because the same name may have several platforms. */
+    public static Place nearest(TransitNetwork data, double lat, double lon, String source) {
+        if (!TransitNetwork.valid(lat, lon)) return null;
+        TransitNetwork.Stop best = null;
+        double min = Double.POSITIVE_INFINITY;
+        for (TransitNetwork.Route route : data.routes) {
+            for (TransitNetwork.Stop stop : route.stops) {
+                if (!stop.mapped) continue;
+                double km = DistanceUtils.calculateDistance(lat, lon, stop.lat, stop.lon);
+                if (km < min) {
+                    best = stop;
+                    min = km;
+                }
+            }
+        }
+        return best == null ? null : new Place(best, source, lat, lon, min);
+    }
 
     public static class NearbyStop {
 
@@ -34,7 +54,9 @@ public class NearestStopFinder {
 
         List<NearbyStop> nearbyStops = new ArrayList<>();
 
+        if (limit < 1 || !TransitNetwork.valid(userLatitude, userLongitude)) return nearbyStops;
         for (BusStopEntity stop : stops) {
+            if (!TransitNetwork.valid(stop.latitude, stop.longitude)) continue;
 
             double distance = DistanceUtils.calculateDistance(
                     userLatitude,

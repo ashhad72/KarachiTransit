@@ -26,7 +26,7 @@ public class GeocodingRepository {
 
     private final SharedPreferences preferences;
 
-    private long lastRequestTime = 0;
+    private static long lastRequestTime = 0;
 
     public GeocodingRepository(Context context) {
         preferences = context.getApplicationContext()
@@ -83,7 +83,7 @@ public class GeocodingRepository {
         return results;
     }
 
-    private synchronized JSONArray makeRequest(String urlString)
+    private static synchronized JSONArray makeRequest(String urlString)
             throws Exception {
 
         HttpURLConnection connection = null;
@@ -104,8 +104,8 @@ public class GeocodingRepository {
             connection = (HttpURLConnection) url.openConnection();
 
             connection.setRequestMethod("GET");
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(20000);
+            connection.setConnectTimeout(7000);
+            connection.setReadTimeout(9000);
 
             connection.setRequestProperty(
                     "User-Agent",

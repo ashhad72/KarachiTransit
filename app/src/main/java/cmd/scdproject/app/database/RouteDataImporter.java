@@ -1,321 +1,78 @@
-
 package cmd.scdproject.app.database;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
 
-import androidx.room.Room;
-
-import cmd.scdproject.app.database.entities.BusStopEntity;
-import cmd.scdproject.app.database.entities.BusRouteEntity;
-import cmd.scdproject.app.database.entities.RouteStopEntity;
-
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.Map;
+import java.util.zip.CRC32;
 
-public class RouteDataImporter {
+import cmd.scdproject.app.database.entities.BusRouteEntity;
+import cmd.scdproject.app.database.entities.BusStopEntity;
+import cmd.scdproject.app.database.entities.RouteStopEntity;
+import cmd.scdproject.app.models.TransitNetwork;
+import cmd.scdproject.app.models.TransitNetwork.Route;
+import cmd.scdproject.app.models.TransitNetwork.Stop;
 
-    private static final String TAG = "ROUTE_IMPORT";
+/** Worker-thread import. The full catalog stays available even when Room cannot index it. */
+public final class RouteDataImporter {
+    private final Context app;
+    private final long revision;
+    public final TransitNetwork network;
 
-    private static final String PREFS_NAME = "transit_import";
-    private static final String IMPORT_VERSION_KEY = "routes_import_version";
-
-    // Increase this number whenever routes.json is modified.
-    private static final int DATA_VERSION = 9;
-
-    private final ExecutorService executor =
-            Executors.newSingleThreadExecutor();
-
-    private final Handler mainHandler =
-            new Handler(Looper.getMainLooper());
-
-    public interface ImportCallback {
-        void onComplete(
-                boolean success,
-                String message,
-                int routes,
-                int stops,
-                int routeStops
-        );
+    public RouteDataImporter(Context context) throws Exception {
+        app = context.getApplicationContext();
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        try (InputStream input = app.getAssets().open("routes.json")) {
+            byte[] bytes = new byte[8192];
+            int length;
+            while ((length = input.read(bytes)) != -1) buffer.write(bytes, 0, length);
+        }
+        byte[] source = buffer.toByteArray();
+        CRC32 checksum = new CRC32();
+        checksum.update(source);
+        revision = checksum.getValue();
+        network = new TransitNetwork(new String(source, StandardCharsets.UTF_8));
     }
 
-    public void importRoutes(Context context, ImportCallback callback) {
-
-        Context appContext = context.getApplicationContext();
-
-        executor.execute(() -> {
-
-            try {
-
-                SharedPreferences preferences =
-                        appContext.getSharedPreferences(
-                                PREFS_NAME,
-                                Context.MODE_PRIVATE
-                        );
-
-                TransitDatabase database =
-                        DatabaseInitializer.getDatabase(appContext);
-
-                int importedVersion =
-                        preferences.getInt(IMPORT_VERSION_KEY, 0);
-
-                if (importedVersion == DATA_VERSION) {
-
-                    int routes = database.busRouteDao().getRouteCount();
-                    int stops = database.busStopDao().getStopCount();
-                    int routeStops = database.routeStopDao().getRouteStopCount();
-
-                    Log.d(TAG, "Dataset already up to date.");
-
-                    mainHandler.post(() -> callback.onComplete(
-                            true,
-                            "Route data is already up to date.",
-                            routes,
-                            stops,
-                            routeStops
-                    ));
-
-                    return;
-                }
-
-                Log.d(TAG, "Starting dataset import. Version: " + DATA_VERSION);
-
-                StringBuilder jsonBuilder = new StringBuilder();
-
-                try (
-                        InputStream inputStream =
-                                appContext.getAssets().open("routes.json");
-
-                        BufferedReader reader =
-                                new BufferedReader(
-                                        new InputStreamReader(inputStream)
-                                )
-                ) {
-
-                    String line;
-
-                    while ((line = reader.readLine()) != null) {
-                        jsonBuilder.append(line);
-                    }
-                }
-
-                JSONArray routesArray =
-                        new JSONArray(jsonBuilder.toString());
-
-                database.runInTransaction(() -> {
-
-                    try {
-
-                        // Delete old records in foreign-key-safe order.
-                        database.routeStopDao().deleteAll();
-                        database.busRouteDao().deleteAll();
-                        database.busStopDao().deleteAll();
-
-                        for (int i = 0; i < routesArray.length(); i++) {
-
-                            JSONObject routeObject =
-                                    routesArray.getJSONObject(i);
-
-                            String routeId =
-                                    routeObject.optString("routeId", "").trim();
-
-                            if (routeId.isEmpty()) {
-                                continue;
-                            }
-
-                            BusRouteEntity route = new BusRouteEntity(
-                                    routeId,
-                                    routeObject.optString("system", ""),
-                                    routeObject.optString("routeCode", ""),
-                                    routeObject.optString("routeName", ""),
-                                    routeObject.optString("mode", ""),
-                                    routeObject.optBoolean("womenOnly", false),
-                                    routeObject.optString("repositoryStatus", ""),
-                                    routeObject.optString("stopConfidence", ""),
-                                    routeObject.optInt("listedStopCount", 0)
-                            );
-
-                            database.busRouteDao().insert(route);
-
-                            JSONArray stopsArray =
-                                    routeObject.optJSONArray("stops");
-
-                            if (stopsArray == null) {
-                                continue;
-                            }
-
-                            for (int j = 0; j < stopsArray.length(); j++) {
-
-                                JSONObject stopObject =
-                                        stopsArray.getJSONObject(j);
-
-                                String stopName =
-                                        stopObject.optString("name", "").trim();
-
-                                if (stopName.isEmpty()
-                                        || stopObject.isNull("latitude")
-                                        || stopObject.isNull("longitude")) {
-                                    continue;
-                                }
-
-                                double latitude =
-                                        stopObject.optDouble("latitude", Double.NaN);
-
-                                double longitude =
-                                        stopObject.optDouble("longitude", Double.NaN);
-
-                                if (!Double.isFinite(latitude)
-                                        || !Double.isFinite(longitude)
-                                        || latitude < -90
-                                        || latitude > 90
-                                        || longitude < -180
-                                        || longitude > 180) {
-                                    continue;
-                                }
-
-                                String stopKey = createStopKey(
-                                        stopName,
-                                        latitude,
-                                        longitude
-                                );
-
-                                BusStopEntity existingStop =
-                                        database.busStopDao().getStopByKey(stopKey);
-
-                                int stopId;
-
-                                if (existingStop == null) {
-
-                                    BusStopEntity newStop =
-                                            new BusStopEntity(
-                                                    stopKey,
-                                                    stopName,
-                                                    "",
-                                                    latitude,
-                                                    longitude
-                                            );
-
-                                    long insertedId =
-                                            database.busStopDao().insert(newStop);
-
-                                    if (insertedId == -1) {
-
-                                        existingStop =
-                                                database.busStopDao()
-                                                        .getStopByKey(stopKey);
-
-                                        if (existingStop == null) {
-                                            throw new IllegalStateException(
-                                                    "Could not insert stop: " + stopName
-                                            );
-                                        }
-
-                                        stopId = existingStop.stopId;
-
-                                    } else {
-
-                                        stopId = (int) insertedId;
-                                    }
-
-                                } else {
-
-                                    stopId = existingStop.stopId;
-                                }
-
-                                int sequence =
-                                        stopObject.optInt("sequence", j + 1);
-
-                                RouteStopEntity routeStop =
-                                        new RouteStopEntity(
-                                                routeId,
-                                                stopId,
-                                                sequence
-                                        );
-
-                                database.routeStopDao().insert(routeStop);
-                            }
+    public void syncRoom() {
+        synchronized (RouteDataImporter.class) {
+            TransitDatabase db = DatabaseInitializer.getDatabase(app);
+            SharedPreferences prefs = app.getSharedPreferences("transit_import", Context.MODE_PRIVATE);
+            String key = "clean_names_v1_crc";
+            if (prefs.getLong(key, -1) == revision
+                    && db.busRouteDao().getRouteCount() == network.routes.size()
+                    && db.routeStopDao().getRouteStopCount() == network.mapped
+                    && (network.mapped == 0 || db.busStopDao().getStopCount() > 0)) return;
+            db.runInTransaction(() -> {
+                db.routeStopDao().deleteAll();
+                db.busRouteDao().deleteAll();
+                db.busStopDao().deleteAll();
+                Map<String,Integer> ids = new HashMap<>();
+                for (Route r : network.routes) {
+                    db.busRouteDao().insert(new BusRouteEntity(r.id, r.service, r.code, r.name, r.mode,
+                            r.womenOnly, r.status, r.confidence, r.listed));
+                    for (Stop s : r.stops) {
+                        // Room's spatial planner requires real coordinates. The directory does not.
+                        if (!s.mapped) continue;
+                        String id = String.format(Locale.US, "%s_%.6f_%.6f", s.key, s.lat, s.lon);
+                        if (!ids.containsKey(id)) {
+                            long inserted = db.busStopDao().insert(new BusStopEntity(id, s.name, "", s.lat, s.lon));
+                            if (inserted < 0) throw new IllegalStateException("Stop insert failed");
+                            ids.put(id, (int) inserted);
                         }
-
-                    } catch (JSONException e) {
-
-                        throw new RuntimeException(
-                                "Invalid routes.json data",
-                                e
-                        );
+                        db.routeStopDao().insert(new RouteStopEntity(r.id, ids.get(id), s.sequence));
                     }
-                });
-
-                // Save the version only after the transaction succeeds.
-                preferences.edit()
-                        .putInt(IMPORT_VERSION_KEY, DATA_VERSION)
-                        .remove("routes_imported")
-                        .apply();
-
-                int routeCount =
-                        database.busRouteDao().getRouteCount();
-
-                int stopCount =
-                        database.busStopDao().getStopCount();
-
-                int routeStopCount =
-                        database.routeStopDao().getRouteStopCount();
-
-                Log.d(TAG, "Import completed successfully.");
-                Log.d(TAG, "Routes: " + routeCount);
-                Log.d(TAG, "Stops: " + stopCount);
-                Log.d(TAG, "Connections: " + routeStopCount);
-
-                mainHandler.post(() -> callback.onComplete(
-                        true,
-                        "Updated route data imported successfully!",
-                        routeCount,
-                        stopCount,
-                        routeStopCount
-                ));
-
-            } catch (Exception e) {
-
-                Log.e(TAG, "Route import failed", e);
-
-                mainHandler.post(() -> callback.onComplete(
-                        false,
-                        e.getMessage(),
-                        0,
-                        0,
-                        0
-                ));
-            }
-        });
-    }
-
-    private String createStopKey(
-            String stopName,
-            double latitude,
-            double longitude
-    ) {
-
-        String normalizedName = stopName
-                .toLowerCase(Locale.ROOT)
-                .trim()
-                .replaceAll("[^a-z0-9]+", "_");
-
-        return String.format(
-                Locale.US,
-                "%s_%.6f_%.6f",
-                normalizedName,
-                latitude,
-                longitude
-        );
+                }
+                if (db.routeStopDao().getRouteStopCount() != network.mapped) {
+                    throw new IllegalStateException("Check for duplicate sequence numbers.");
+                }
+            });
+            prefs.edit().putLong(key, revision).apply();
+        }
     }
 }

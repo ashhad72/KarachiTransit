@@ -186,7 +186,7 @@ public class JourneyTimeEstimation {
 
         String value = ((system == null ? "" : system) + " "
                 + (routeCode == null ? "" : routeCode))
-                .toLowerCase()
+                .toLowerCase(java.util.Locale.ROOT)
                 .replace('-', ' ');
 
         if (value.contains("railway") || value.contains("kcr")) {

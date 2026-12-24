@@ -1,3 +1,54 @@
 <resources>
-    <string name="app_name">SCDProject</string>
+    <string name="app_name">KarachiTransit</string>
+    <string-array name="tabs"><item>Home</item><item>Search</item><item>Bus Routes</item><item>About</item></string-array>
+    <string-array name="appearance"><item>System</item><item>Light</item><item>Dark</item></string-array>
+    <string-array name="slide_titles">
+        <item>Karachi, by bus</item><item>Start where you are</item>
+        <item>Follow every stop</item><item>Look for the Pink Bus</item>
+    </string-array>
+    <string-array name="slide_captions">
+        <item>Explore the city’s services in one directory.</item>
+        <item>Use GPS to find your nearest stop.</item>
+        <item>See the stops in the direction you travel.</item>
+        <item>Women-only routes carry a pink badge.</item>
+    </string-array>
+    <string name="ui_about">About</string>
+    <string name="ui_back_to_planner">Back to planner</string>
+    <string name="ui_back_to_results">Back to results</string>
+    <string name="ui_bus_routes">Bus Routes</string>
+    <string name="ui_change_theme">Change theme</string>
+    <string name="ui_clear_filter">Clear filter</string>
+    <string name="ui_clear_from">Clear FROM</string>
+    <string name="ui_clear_to">Clear TO</string>
+    <string name="ui_dashed_lines_show_walks_solid">Dashed lines show walks. Solid lines show suggested bus paths. Distances are straight-line estimates. Actual paths may differ.</string>
+    <string name="ui_destination">Destination</string>
+    <string name="ui_explore_bus_routes">Explore Bus Routes</string>
+    <string name="ui_find_routes">Find Routes</string>
+    <string name="ui_find_your_route">Find Your Route</string>
+    <string name="ui_from">FROM</string>
+    <string name="ui_karachitransit_helps_you_find_a">KarachiTransit helps you find a bus, check where to board and follow your journey stop by stop.</string>
+    <string name="ui_loading_map">Loading map…</string>
+    <string name="ui_move_the_map_to_position_the_pin">Move the map to position the pin</string>
+    <string name="ui_nearby_journeys">Nearby journeys</string>
+    <string name="ui_openstreetmap_contributors">MapLibre  ·  © OpenStreetMap contributors</string>
+    <string name="ui_pick_from_on_map">Pick FROM on map</string>
+    <string name="ui_pick_to_on_map">Pick TO on map</string>
+    <string name="ui_plan_a_journey">Plan a journey</string>
+    <string name="ui_plan_your_journey_across_karachi">Plan your journey across Karachi.</string>
+    <string name="ui_route_service_or_stop">Route, service or stop</string>
+    <string name="ui_search_by_stop_or_pick">Type 3 letters for saved places or pick a map point.</string>
+    <string name="ui_selected_map_point">Selected map point</string>
+    <string name="ui_starting_stop">Starting location</string>
+    <string name="ui_swap_starting_stop_and_destination">Swap starting location and destination</string>
+    <string name="ui_to">TO</string>
+    <string name="ui_use_my_location">Use my location</string>
+    <string name="ui_use_nearest_stop">Use this point</string>
+    <string name="estimated_journey_time">Estimated journey time</string>
+    <string name="journey_fare">Rs %1$d</string>
+    <string name="time_walking">Walking</string>
+    <string name="time_riding">Bus ride</string>
+    <string name="time_waiting">Waiting</string>
+    <string name="time_transfer">Transfer</string>
+    <string name="map_bus">Bus</string>
+    <string name="map_walk">Walk</string>
 </resources>

@@ -1,6 +1,54 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/searchScroll" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:scrollbars="none" android:fillViewport="true">
+    <LinearLayout style="@style/Content" android:id="@+id/searchBody">
+        <TextView style="@style/Heading" android:text="@string/ui_plan_a_journey"/>
+        <TextView style="@style/Detail" android:text="@string/ui_search_by_stop_or_pick" android:layout_marginTop="6dp"/>
+        <TextView style="@style/Detail" android:text="@string/ui_from" android:textSize="12sp" android:textStyle="bold"
+            android:letterSpacing="0.09" android:layout_marginTop="18dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:background="@drawable/bg_field" android:gravity="center_vertical">
+            <ImageView android:contentDescription="@null" android:layout_width="40dp" android:layout_height="22dp" android:src="@drawable/ic_start"/>
+            <EditText android:id="@+id/etStartingLocation" style="@style/Input" android:hint="@string/ui_starting_stop" android:maxLength="150"/>
+            <ImageButton android:id="@+id/clearStart" style="@style/IconAction" android:src="@drawable/ic_close"
+                android:contentDescription="@string/ui_clear_from" android:visibility="gone"/>
+            <ImageButton android:id="@+id/btnPickStartMap" style="@style/IconAction" android:src="@drawable/ic_map"
+                android:contentDescription="@string/ui_pick_from_on_map"/>
+        </LinearLayout>
+        <TextView android:id="@+id/detailStart" style="@style/Detail" android:layout_marginTop="5dp"
+            android:textSize="13sp" android:visibility="gone"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/btnCurrentLocation" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:minHeight="48dp" android:textColor="@color/ink"
+                android:textSize="14sp" android:textStyle="bold" android:gravity="center_vertical"
+                app:drawableStartCompat="@drawable/ic_gps" android:drawablePadding="8dp"
+                android:background="?attr/selectableItemBackground" android:focusable="true"
+                android:text="@string/ui_use_my_location"/>
+            <ImageButton android:id="@+id/btnSwapLocations" style="@style/IconAction" android:src="@drawable/ic_swap"
+                android:contentDescription="@string/ui_swap_starting_stop_and_destination"/>
+        </LinearLayout>
+        <TextView style="@style/Detail" android:text="@string/ui_to" android:textSize="12sp" android:textStyle="bold"
+            android:letterSpacing="0.09" android:layout_marginTop="0dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:background="@drawable/bg_field" android:gravity="center_vertical">
+            <ImageView android:contentDescription="@null" android:layout_width="40dp" android:layout_height="22dp" android:src="@drawable/ic_pin"/>
+            <EditText android:id="@+id/etDestination" style="@style/Input" android:hint="@string/ui_destination" android:maxLength="150"/>
+            <ImageButton android:id="@+id/clearDestination" style="@style/IconAction" android:src="@drawable/ic_close"
+                android:contentDescription="@string/ui_clear_to" android:visibility="gone"/>
+            <ImageButton android:id="@+id/btnPickDestinationMap" style="@style/IconAction" android:src="@drawable/ic_map"
+                android:contentDescription="@string/ui_pick_to_on_map"/>
+        </LinearLayout>
+        <TextView android:id="@+id/detailDestination" style="@style/Detail" android:layout_marginTop="5dp"
+            android:textSize="13sp" android:visibility="gone"/>
+        <TextView android:id="@+id/btnFindRoutes" style="@style/Action" android:layout_marginTop="18dp"
+            android:text="@string/ui_find_routes" app:drawableStartCompat="@drawable/ic_search"
+            app:drawableEndCompat="@drawable/ic_arrow" app:drawableTint="@color/paper"/>
+        <TextView android:id="@+id/status" style="@style/Detail" android:layout_marginTop="12dp"
+            android:visibility="gone" android:accessibilityLiveRegion="polite"/>
+        <LinearLayout android:id="@+id/results" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+        <LinearLayout android:id="@+id/tips" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+</ScrollView>

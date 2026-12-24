@@ -46,7 +46,7 @@ public class OSRMRoutingService {
                 + coordinates
                 + "?overview=full&geometries=geojson&steps=false";
 
-        Log.d(TAG, "OSRM request: " + requestUrl);
+
 
         HttpURLConnection connection = null;
 
@@ -57,8 +57,8 @@ public class OSRMRoutingService {
             connection = (HttpURLConnection) url.openConnection();
 
             connection.setRequestMethod("GET");
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(20000);
+            connection.setConnectTimeout(5500);
+            connection.setReadTimeout(8000);
             connection.setRequestProperty(
                     "User-Agent",
                     "KarachiTransit-StudentProject"

@@ -5,6 +5,8 @@ import cmd.scdproject.app.database.TransitDatabase;
 import cmd.scdproject.app.database.entities.BusRouteEntity;
 import cmd.scdproject.app.database.entities.BusStopEntity;
 import cmd.scdproject.app.database.entities.RouteStopEntity;
+import cmd.scdproject.app.models.Place;
+import cmd.scdproject.app.models.TransitNetwork;
 import cmd.scdproject.app.routing.RouteOption;
 import cmd.scdproject.app.utils.DistanceUtils;
 
@@ -19,7 +21,6 @@ public class RouteSearchRepository {
 
     private final TransitDatabase database;
 
-    private static final double MAX_WALKING_DISTANCE_KM = 2.0;
     private static final double CONNECTION_PRIORITY_THRESHOLD = 0.80;
     private static final int MAX_CONNECTED_RESULTS = 2;
 
@@ -50,6 +51,17 @@ public class RouteSearchRepository {
             double destinationLongitude,
             int limit) {
 
+        return findRoutes(new Place("", startLatitude, startLongitude),
+                new Place("", destinationLatitude, destinationLongitude), limit);
+    }
+
+    public List<RouteOption> findRoutes(Place origin, Place destination, int limit) {
+        if (!origin.hasPoint() || !destination.hasPoint() || origin.samePoint(destination)) {
+            return Collections.emptyList();
+        }
+        double startLatitude = origin.lat, startLongitude = origin.lon;
+        double destinationLatitude = destination.lat, destinationLongitude = destination.lon;
+
         List<BusStopEntity> allStops =
                 database.busStopDao().getAllStops();
 
@@ -62,6 +74,7 @@ public class RouteSearchRepository {
 
         for (BusStopEntity stop : allStops) {
 
+            if (!TransitNetwork.valid(stop.latitude, stop.longitude)) continue;
             stopMap.put(stop.stopId, stop);
 
             startDistances.put(
@@ -88,15 +101,15 @@ public class RouteSearchRepository {
         List<RouteDirection> directions =
                 buildRouteDirections(allRoutes, stopMap);
 
-        List<RouteOption> directResults = findDirectJourneys(
-                directions,
-                startDistances,
-                destinationDistances,
-                startLatitude,
-                startLongitude,
-                destinationLatitude,
-                destinationLongitude
-        );
+        List<RouteOption> directResults = findDirectJourneys(directions, origin, destination);
+
+        // Only the connection search needs both copies. DirectMatcher already checks both orders.
+        for (int i = directions.size() - 1; i >= 0; i--) {
+            RouteDirection line = directions.get(i);
+            List<BusStopEntity> reverse = new ArrayList<>(line.stops);
+            Collections.reverse(reverse);
+            directions.add(new RouteDirection(line.route, reverse));
+        }
 
         List<RouteOption> connectedResults = findConnectedJourneys(
                 directions,
@@ -219,102 +232,32 @@ public class RouteSearchRepository {
 
             directions.add(new RouteDirection(route, forwardStops));
 
-            List<BusStopEntity> reverseStops =
-                    new ArrayList<>(forwardStops);
-
-            Collections.reverse(reverseStops);
-
-            directions.add(new RouteDirection(route, reverseStops));
         }
 
         return directions;
     }
 
     private List<RouteOption> findDirectJourneys(
-            List<RouteDirection> directions,
-            Map<Integer, Double> startDistances,
-            Map<Integer, Double> destinationDistances,
-            double startLatitude,
-            double startLongitude,
-            double destinationLatitude,
-            double destinationLongitude) {
-
+            List<RouteDirection> directions, Place from, Place to) {
         List<RouteOption> results = new ArrayList<>();
-
         for (RouteDirection direction : directions) {
-
-            RouteOption bestOption = null;
-            List<BusStopEntity> stops = direction.stops;
-
-            for (int i = 0; i < stops.size() - 1; i++) {
-
-                BusStopEntity boardingStop = stops.get(i);
-
-                double walkingToBus =
-                        startDistances.get(boardingStop.stopId);
-
-                if (walkingToBus > MAX_WALKING_DISTANCE_KM) {
-                    continue;
-                }
-
-                double busDistance = 0;
-
-                for (int j = i + 1; j < stops.size(); j++) {
-
-                    BusStopEntity previousStop = stops.get(j - 1);
-                    BusStopEntity currentStop = stops.get(j);
-
-                    busDistance += calculateStopDistance(
-                            previousStop,
-                            currentStop
-                    );
-
-                    double walkingFromBus =
-                            destinationDistances.get(currentStop.stopId);
-
-                    if (walkingFromBus > MAX_WALKING_DISTANCE_KM) {
-                        continue;
-                    }
-
-                    RouteOption option = createRouteOption(
-                            direction.route,
-                            boardingStop,
-                            currentStop,
-                            walkingToBus,
-                            walkingFromBus,
-                            busDistance,
-                            startLatitude,
-                            startLongitude,
-                            destinationLatitude,
-                            destinationLongitude,
-                            stops,
-                            i,
-                            j
-                    );
-
-                    option.segments.add(createSegment(
-                            direction.route,
-                            boardingStop,
-                            currentStop,
-                            busDistance,
-                            stops,
-                            i,
-                            j
-                    ));
-
-                    if (bestOption == null
-                            || isBetterOption(option, bestOption)) {
-
-                        bestOption = option;
-                    }
-                }
+            DirectMatcher matcher = new DirectMatcher(from, to);
+            for (BusStopEntity stop : direction.stops) {
+                matcher.add(TransitNetwork.key(stop.stopName), stop.latitude, stop.longitude);
             }
-
-            if (bestOption != null) {
-                results.add(bestOption);
-            }
+            DirectMatcher.Match match = matcher.best();
+            if (match == null || !Double.isFinite(match.ride)) continue;
+            int low = Math.min(match.board, match.exit);
+            int high = Math.max(match.board, match.exit);
+            List<BusStopEntity> section = new ArrayList<>(direction.stops.subList(low, high + 1));
+            if (match.board > match.exit) Collections.reverse(section);
+            int last = section.size() - 1;
+            BusStopEntity board = section.get(0), exit = section.get(last);
+            RouteOption option = createRouteOption(direction.route, board, exit, match.in, match.out,
+                    match.ride, from.lat, from.lon, to.lat, to.lon, section, 0, last);
+            option.segments.add(createSegment(direction.route, board, exit, match.ride, section, 0, last));
+            results.add(option);
         }
-
         return results;
     }
 
@@ -362,7 +305,7 @@ public class RouteSearchRepository {
                     double walkingToBus =
                             startDistances.get(firstBoardingStop.stopId);
 
-                    if (walkingToBus > MAX_WALKING_DISTANCE_KM) {
+                    if (!DirectMatcher.withinReach(walkingToBus)) {
                         continue;
                     }
 
@@ -414,7 +357,7 @@ public class RouteSearchRepository {
                                 double walkingFromBus =
                                         destinationDistances.get(finalStop.stopId);
 
-                                if (walkingFromBus > MAX_WALKING_DISTANCE_KM) {
+                                if (!DirectMatcher.withinReach(walkingFromBus)) {
                                     continue;
                                 }
 

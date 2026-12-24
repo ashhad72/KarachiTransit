@@ -1,83 +1,40 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFFFFF">
-
-    <TextView
-        android:id="@+id/tvJourneyTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:text="Your Journey"
-        android:textColor="#202124"
-        android:textSize="20sp"
-        android:textStyle="bold" />
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <org.maplibre.android.maps.MapView
-            android:id="@+id/journeyMapView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:layout_margin="8dp"
-            android:background="#FFFFFF"
-            android:padding="5dp"
-            android:text="© OpenStreetMap contributors"
-            android:textColor="#333333"
-            android:textSize="10sp" />
-
-    </FrameLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:id="@+id/tvJourneyRoute"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Bus route"
-            android:textColor="#202124"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvJourneyDetails"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#555555"
-            android:textSize="13sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="● - - - Walking     ━━━ Bus journey"
-            android:textColor="#2878D0"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/tvMapStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Loading map..."
-            android:textColor="#777777"
-            android:textSize="12sp" />
-
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/journeyRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="8dp" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/closeJourney" style="@style/IconAction" android:src="@drawable/ic_back"
+            android:contentDescription="@string/ui_back_to_results"/>
+        <TextView android:id="@+id/tvJourneyTitle" style="@style/Heading" android:textSize="22sp"/>
     </LinearLayout>
-
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3">
+        <org.maplibre.android.maps.MapView android:id="@+id/journeyMapView"
+            android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="top|start" android:layout_margin="12dp"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="8dp" android:paddingBottom="8dp"
+            android:gravity="center_vertical" android:background="@drawable/bg_floating"
+            android:orientation="horizontal" android:elevation="3dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:drawableStartCompat="@drawable/ic_map_bus_line" android:drawablePadding="6dp"
+                android:textColor="@color/map_ink" android:textSize="13sp" android:text="@string/map_bus"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" app:drawableStartCompat="@drawable/ic_map_walk_line"
+                android:drawablePadding="6dp" android:textColor="@color/map_ink"
+                android:textSize="13sp" android:text="@string/map_walk"/>
+        </LinearLayout>
+        <include layout="@layout/map_credit"/>
+    </FrameLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="2" android:scrollbars="vertical">
+        <LinearLayout style="@style/Content" android:paddingBottom="22dp" android:paddingTop="14dp">
+            <TextView android:id="@+id/tvJourneyRoute" style="@style/Heading" android:textSize="18sp"/>
+            <TextView android:id="@+id/tvMapStatus" style="@style/Detail" android:text="@string/ui_loading_map"
+                android:layout_marginTop="8dp" android:textSize="13sp"/>
+            <LinearLayout android:id="@+id/journeySummary" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"/>
+            <TextView style="@style/Detail" android:textSize="13sp" android:layout_marginTop="10dp"
+                android:text="@string/ui_dashed_lines_show_walks_solid"/>
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

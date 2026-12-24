@@ -1,0 +1,9 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/aboutScroll" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:scrollbars="none">
+    <LinearLayout android:id="@+id/aboutBody" style="@style/Content">
+        <TextView style="@style/Heading" android:text="@string/ui_about"/>
+        <TextView style="@style/Detail" android:layout_marginTop="8dp"
+            android:text="@string/ui_karachitransit_helps_you_find_a"/>
+    </LinearLayout>
+</ScrollView>
